@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Boba Royal — Shop</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  
+  <!-- Normalize CSS -->
+  <link href="../styles/normalize.css" rel="stylesheet" />
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ee2b6c",
+            "background-light": "#f8f6f6",
+            "background-dark": "#221016",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "sans-serif"]
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Loading animation for add to cart */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .animate-spin {
+      animation: spin 1s linear infinite;
+    }
+
+    .animate-bounce-in {
+      animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: translate(-50%, 100%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+          <a href="../../index.html" class="text-lg font-bold">Boba Royal</a>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="../../index.html">Home</a>
+          <a class="text-sm font-medium text-primary font-bold" href="shop.html">Shop</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="about.html">About</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="contact.html">Contact</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="faq.html">FAQ</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="loyalty.html">Rewards</a>
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+            <input type="text" placeholder="Search ingredients..." name="search" id="search-shop"
+              class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50" />
+          </div>
+        </div>
+
+        <!-- Icons -->
+        <div class="flex items-center gap-2">
+          <button class="md:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full" aria-label="Search" onclick="toggleMobileSearch()">
+            <span class="material-symbols-outlined">search</span>
+          </button>
+          <a id="auth-profile-link" href="auth.html" class="hidden sm:flex p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full"
+            aria-label="Sign in">
+            <span id="auth-profile-icon" class="material-symbols-outlined">person</span>
+          </a>
+          <a href="cart.html"
+            class="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+            <span class="material-symbols-outlined">shopping_cart</span>
+            <span
+              class="navbar-cart-badge absolute top-0 right-0 h-5 w-5 flex items-center justify-center bg-primary text-white text-[10px] font-bold rounded-full hidden">0</span>
+          </a>
+          <button id="mobile-menu-btn" class="md:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full" aria-label="Menu" onclick="openMobileNav()">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Mobile Search Bar -->
+      <div id="mobile-search" class="hidden md:hidden px-4 pb-4">
+        <div class="relative w-full">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+          <input type="text" placeholder="Search ingredients..." name="mobile-search" id="mobile-search-input"
+            class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay md:hidden" onclick="closeMobileNav()"></div>
+  
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer md:hidden">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-8">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+          <span class="font-bold text-lg">Boba Royal</span>
+        </div>
+        <button onclick="closeMobileNav()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full" aria-label="Close menu">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-4">
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="../../index.html">
+          <span class="material-symbols-outlined">home</span> Home
+        </a>
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-primary font-bold" href="shop.html">
+          <span class="material-symbols-outlined">storefront</span> Shop
+        </a>
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="about.html">
+          <span class="material-symbols-outlined">info</span> About
+        </a>
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="contact.html">
+          <span class="material-symbols-outlined">mail</span> Contact
+        </a>
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="faq.html">
+          <span class="material-symbols-outlined">help</span> FAQ
+        </a>
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="loyalty.html">
+          <span class="material-symbols-outlined">card_giftcard</span> Rewards
+        </a>
+        <hr class="my-4 border-gray-200 dark:border-gray-700">
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="auth.html">
+          <span class="material-symbols-outlined">person</span> Sign In / Register
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <div class="w-full bg-gradient-to-r from-green-900 to-green-700 text-white">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-16 lg:py-20">
+      <div class="max-w-xl">
+        <p class="text-xs font-bold uppercase tracking-wider mb-3">AUTHENTIC QUALITY</p>
+        <h1 class="text-4xl lg:text-5xl font-bold mb-4">Premium Boba<br />Ingredients</h1>
+        <p class="text-base opacity-90">Craft authentic bubble tea at home or for your shop with our curated selection
+          of premium tea leaves, syrups, and tapioca pearls.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-8">
+      <div class="flex flex-col lg:flex-row gap-8">
+
+        <!-- Sidebar Filters -->
+        <aside id="filters-sidebar" class="w-full lg:w-64 flex-shrink-0">
+          <!-- Mobile Filter Toggle -->
+          <button id="mobile-filter-toggle" class="lg:hidden w-full flex items-center justify-between p-4 bg-white dark:bg-gray-900 rounded-xl mb-4">
+            <span class="flex items-center gap-2 font-bold">
+              <span class="material-symbols-outlined">tune</span> Filters
+            </span>
+            <span class="material-symbols-outlined" id="filter-toggle-icon">expand_more</span>
+          </button>
+          
+          <div id="filter-content" class="hidden lg:block bg-white dark:bg-gray-900 rounded-xl p-4 lg:p-6 lg:sticky lg:top-24">
+
+            <!-- Filter Header -->
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-lg font-bold">Filters</h2>
+              <button class="text-xs text-primary font-semibold hover:underline">Reset All</button>
+            </div>
+
+            <!-- Category -->
+            <div class="mb-6">
+              <button class="flex items-center justify-between w-full mb-3 font-bold text-sm">
+                <span>Category</span>
+                <span class="material-symbols-outlined text-lg">expand_less</span>
+              </button>
+              <div class="space-y-2.5">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="category-tea-base" id="category-tea-base" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary/20" />
+                  <span class="text-sm">Tea Base</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="category-topping" id="category-topping" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary/20" />
+                  <span class="text-sm">Topping</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="category-syrup" id="category-syrup" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary/20" />
+                  <span class="text-sm">Syrup</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="category-powder" id="category-powder" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary/20" />
+                  <span class="text-sm">Powder</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="category-equipment" id="category-equipment" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary/20" />
+                  <span class="text-sm">Equipment</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 my-4"></div>
+
+            <!-- Flavor Profile -->
+            <div class="mb-6">
+              <button class="flex items-center justify-between w-full mb-3 font-bold text-sm">
+                <span>Flavor Profile</span>
+                <span class="material-symbols-outlined text-lg">expand_less</span>
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <button class="px-3 py-1.5 rounded-full text-xs font-semibold bg-primary text-white"
+                  data-flavor="All">All</button>
+                <button
+                  class="px-3 py-1.5 rounded-full text-xs font-semibold border border-gray-300 dark:border-gray-700 hover:border-primary transition-colors"
+                  data-flavor="Fruity">Fruity</button>
+                <button
+                  class="px-3 py-1.5 rounded-full text-xs font-semibold border border-gray-300 dark:border-gray-700 hover:border-primary transition-colors"
+                  data-flavor="Earthy">Earthy</button>
+                <button
+                  class="px-3 py-1.5 rounded-full text-xs font-semibold border border-gray-300 dark:border-gray-700 hover:border-primary transition-colors"
+                  data-flavor="Floral">Floral</button>
+                <button
+                  class="px-3 py-1.5 rounded-full text-xs font-semibold border border-gray-300 dark:border-gray-700 hover:border-primary transition-colors"
+                  data-flavor="Sweet">Sweet</button>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 my-4"></div>
+
+            <!-- Price -->
+            <div class="mb-6">
+              <button class="flex items-center justify-between w-full mb-3 font-bold text-sm">
+                <span>Price</span>
+                <span class="material-symbols-outlined text-lg">expand_less</span>
+              </button>
+              <div class="px-2">
+                <div class="relative h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full mb-4">
+                  <div class="absolute left-0 top-0 h-full w-1/2 bg-primary rounded-full"></div>
+                  <div
+                    class="absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 bg-white border-2 border-primary rounded-full shadow cursor-pointer">
+                  </div>
+                </div>
+                <div class="flex justify-between text-xs text-gray-500">
+                  <span>₵0</span>
+                  <span>₵50+</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 my-4"></div>
+
+            <!-- Rating -->
+            <div>
+              <button class="flex items-center justify-between w-full mb-3 font-bold text-sm">
+                <span>Rating</span>
+                <span class="material-symbols-outlined text-lg">expand_more</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="flex-1">
+
+          <!-- Results Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <p class="text-sm"><span class="font-bold">0</span> Results found</p>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-medium">Sort by:</span>
+              <select name="sort-products" id="sort-products" aria-label="Sort products"
+                class="px-3 py-1.5 pr-8 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none bg-right bg-no-repeat">
+                <option>Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Products Grid Container -->
+          <div id="products-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+            <!-- Loading State -->
+            <div class="col-span-full flex items-center justify-center h-64">
+              <div class="flex flex-col items-center gap-4">
+                <div class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                <p class="text-slate-500 font-medium animate-pulse">Brewing fresh products...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Load More Button -->
+          <div class="flex justify-center mt-12">
+            <button
+              class="px-8 py-3 border border-gray-300 dark:border-gray-700 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              Load More Products
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 mt-16">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">local_drink</span>
+          <span class="text-sm font-semibold">Boba Royal © 2024</span>
+        </div>
+        <div class="flex gap-6 text-sm text-gray-500">
+          <a href="#" class="hover:text-primary">Privacy Policy</a>
+          <a href="#" class="hover:text-primary">Terms of Service</a>
+          <a href="#" class="hover:text-primary">Help Center</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- scripts -->
+  <script src="../utils/cartService.js"></script>
+
+  <script type="module">
+    import productService from '../utils/productService.js';
+    import authService from '../utils/authService.js';
+
+    // Wait for cartService to be available
+    function waitForCartService() {
+      return new Promise((resolve) => {
+        if (window.cartService) {
+          console.log('✅ CartService already loaded');
+          resolve();
+        } else {
+          console.log('⏳ Waiting for CartService...');
+          const checkInterval = setInterval(() => {
+            if (window.cartService) {
+              console.log('✅ CartService loaded');
+              clearInterval(checkInterval);
+              resolve();
+            }
+          }, 50);
+        }
+      });
+    }
+
+    // Global state
+    let allProducts = [];
+    let unsubscribeProducts = null;
+
+    // Initialize UI
+    async function initShop() {
+      console.log('🏪 SHOP: Starting initShop()...');
+      
+      // Check auth state
+      authService.subscribe((user, loading) => {
+        console.log('🏪 SHOP: Auth state - User:', user ? user.email : 'Not logged in', 'Loading:', loading);
+      });
+      
+      // Wait for cartService to be ready
+      await waitForCartService();
+      console.log('🏪 SHOP: CartService ready');
+      
+      const productGrid = document.getElementById('products-grid');
+      console.log('🏪 SHOP: Product grid element:', productGrid);
+
+      try {
+        console.log('🏪 SHOP: About to subscribe to products...');
+        console.log('🏪 SHOP: productService object:', productService);
+        
+        // Subscribe to real-time product updates from Firestore
+        unsubscribeProducts = productService.subscribe((products) => {
+          console.log(`📦 SHOP: Received ${products.length} products from Firestore subscription`);
+          console.log('📦 SHOP: First product:', products[0]);
+          console.log('📦 SHOP: All products:', products);
+          allProducts = products;
+          renderProducts(allProducts);
+          console.log('✅ SHOP: Products rendered to grid');
+        });
+
+        // Add a timeout to check if subscription is working
+        setTimeout(() => {
+          console.log('⏰ SHOP: 5 second check - allProducts length:', allProducts.length);
+          if (allProducts.length === 0) {
+            console.warn('⚠️ SHOP: No products received after 5 seconds. Check Firebase connection and authentication.');
+            const grid = document.getElementById('products-grid');
+            if (grid) {
+              grid.innerHTML = `
+                <div class="col-span-full py-32 text-center text-orange-500">
+                  <span class="material-symbols-outlined text-6xl mb-4">warning</span>
+                  <p class="font-bold text-xl">No products found</p>
+                  <p class="text-sm">Check if you're logged in as admin and have added products.</p>
+                  <p class="text-sm mt-2">Open browser console (F12) for debug info.</p>
+                </div>
+              `;
+            }
+          }
+        }, 5000);
+
+        console.log('🏪 SHOP: Subscription set up successfully');
+        // Initialize Filters
+        setupFilters();
+
+      } catch (err) {
+        console.error('❌ SHOP: Failed to load products:', err);
+        productGrid.innerHTML = `
+            <div class="col-span-full py-20 text-center text-red-500 font-bold">
+               <span class="material-symbols-outlined text-5xl mb-2">error</span>
+               <p>Failed to load products. Please refresh.</p>
+               <p class="text-sm mt-2">${err.message}</p>
+            </div>
+        `;
+      }
+
+      // Update badge initially
+      updateNavbarBadge();
+    }
+
+    // Render Function
+    function renderProducts(products) {
+      const grid = document.getElementById('products-grid');
+      const countLabel = document.querySelector('.text-sm span');
+
+      // Update count
+      if (countLabel) countLabel.textContent = `${products.length}`;
+
+      if (products.length === 0) {
+        grid.innerHTML = `
+            <div class="col-span-full py-32 text-center text-slate-400">
+                <span class="material-symbols-outlined text-6xl mb-4">search_off</span>
+                <p class="font-bold text-xl">No products found.</p>
+                <p class="text-sm">Try adjusting your filters.</p>
+            </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = products.map(p => {
+        const isOutOfStock = p.stock <= 0;
+        const isLowStock = p.stock > 0 && p.stock < 20;
+        const rating = p.rating || 5.0;
+        const reviews = p.reviews || Math.floor(Math.random() * 500) + 50;
+        const flavor = p.flavor || (p.description?.toLowerCase().includes('fruit') ? 'Fruity' : 'Sweet');
+        const cartonSize = p.cartonSize || 1;
+        const unitPrice = p.unitPrice || p.price || 0;
+        const cartonPricePerUnit = p.cartonPrice || unitPrice; // Price per unit when buying carton
+        const cartonTotalPrice = cartonPricePerUnit * cartonSize; // Total price for whole carton
+
+        return `
+          <div class="product-item group bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800 flex flex-col"
+               data-category="${p.category}"
+               data-flavor="${flavor}"
+               data-price="${unitPrice}"
+               data-rating="${rating}">
+            <div class="relative w-full aspect-square bg-slate-100 dark:bg-slate-800 overflow-hidden img-loading">
+                <img src="${p.image}" alt="${p.name}" 
+                     loading="lazy"
+                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ${isOutOfStock ? 'grayscale opacity-60' : ''} opacity-0"
+                     onload="this.classList.remove('opacity-0'); this.classList.add('img-loaded'); this.parentElement.classList.remove('img-loading');"
+                     onerror="this.src='https://via.placeholder.com/400x400/f8f8f8/ee2b6c?text=Boba+Royal'; this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-loading');" />
+                ${isOutOfStock ?
+            `<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                     <span class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Sold Out</span>
+                   </div>` :
+            (isLowStock ? `<span class="absolute top-2 left-2 bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">Low Stock</span>` : '')
+          }
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+                <div class="flex items-center gap-1.5 mb-2">
+                    <span class="text-amber-400 text-sm material-symbols-outlined fill-current">star</span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300">${rating}</span>
+                    <span class="text-[10px] text-slate-400 font-medium">(${reviews})</span>
+                </div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-[15px] leading-tight mb-1 group-hover:text-primary transition-colors line-clamp-1" title="${p.name}">${p.name}</h3>
+                <p class="text-[11px] text-slate-400 font-medium mb-3">${cartonSize} pieces per carton</p>
+                <div class="mb-2">
+                  <label for="buyType-${p.id}" class="text-xs text-slate-500">Buy as:</label>
+                  <select id="buyType-${p.id}" class="ml-2 rounded border px-2 pr-6 py-1 text-xs appearance-none bg-white dark:bg-slate-900" onchange="window.updatePriceDisplay('${p.id}')">
+                    <option value="unit">Unit</option>
+                    <option value="carton">Carton</option>
+                  </select>
+                </div>
+                <div class="mt-auto flex items-center justify-between">
+                    <span class="text-lg font-black text-slate-900 dark:text-white">₵<span id="priceDisplay-${p.id}">${unitPrice.toFixed(2)}</span></span>
+                    <button onclick="window.dispatchAddToCart('${p.id}')" 
+                            ${isOutOfStock ? 'disabled' : ''}
+                            class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all
+                            ${isOutOfStock ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-primary text-white shadow-lg shadow-primary/25 hover:bg-green-600 hover:shadow-primary/40 active:scale-95'}">
+                        <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                        ${isOutOfStock ? 'Sold Out' : 'Add'}
+                    </button>
+                </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Add To Cart Global Handler
+    window.dispatchAddToCart = async (productId) => {
+      console.log('🛒 Adding product to cart:', productId);
+      const product = allProducts.find(p => p.id === productId);
+      if (!product) {
+        console.error('Product not found:', productId);
+        alert('Product not found. Please refresh the page.');
+        return;
+      }
+      // Get buy type (unit/carton)
+      const buyTypeSelect = document.getElementById(`buyType-${productId}`);
+      const buyType = buyTypeSelect ? buyTypeSelect.value : 'unit';
+      const unitPrice = product.unitPrice || product.price || 0;
+      const cartonPricePerUnit = product.cartonPrice || unitPrice;
+      const cartonSize = product.cartonSize || 1;
+      let price;
+      const quantity = 1;
+      if (buyType === 'carton') {
+        // Carton total = cartonPrice (per unit in carton) × cartonSize
+        price = cartonPricePerUnit * cartonSize;
+      } else {
+        price = unitPrice;
+      }
+      // Attach buyType and cartonSize to product for cart
+      const cartProduct = {
+        ...product,
+        price,
+        buyType,
+        cartonSize
+      };
+      if (window.cartService) {
+        window.cartService.addToCart(cartProduct, quantity);
+        updateNavbarBadge();
+        showToast(product.name + (buyType === 'carton' ? ' (Carton)' : ' (Unit)'));
+        console.log('✅ Product added to cart successfully');
+      } else {
+        console.error('❌ CartService not found on window object');
+        alert('Cart service not available. Please refresh the page.');
+      }
+    }
+
+    // Update displayed price when user switches between unit and carton
+    window.updatePriceDisplay = (productId) => {
+      const product = allProducts.find(p => p.id === productId);
+      if (!product) return;
+      const select = document.getElementById(`buyType-${productId}`);
+      const display = document.getElementById(`priceDisplay-${productId}`);
+      if (!select || !display) return;
+      const unitPrice = product.unitPrice || product.price || 0;
+      const cartonPricePerUnit = product.cartonPrice || unitPrice;
+      const cartonSize = product.cartonSize || 1;
+      const price = select.value === 'carton'
+        ? cartonPricePerUnit * cartonSize
+        : unitPrice;
+      display.textContent = price.toFixed(2);
+    };
+
+    function showToast(productName) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl z-[100] flex items-center gap-3 animate-bounce-in';
+      toast.innerHTML = `
+            <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-white text-lg">check</span>
+            </div>
+            <div>
+                <p class="font-bold text-sm">Added to Cart!</p>
+                <p class="text-xs text-slate-400">${productName} is now in your cart.</p>
+            </div>
+        `;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, 20px)';
+        toast.style.transition = 'all 0.3s ease-out';
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    function updateNavbarBadge() {
+      const badge = document.querySelector('.navbar-cart-badge');
+      if (badge && window.cartService) {
+        const count = window.cartService.getItemCount();
+        badge.textContent = count > 99 ? '99+' : count;
+        badge.style.display = count > 0 ? 'flex' : 'none';
+      }
+    }
+
+    // Filters
+    function setupFilters() {
+      // Search Inputs
+      const desktopSearch = document.getElementById('search-shop');
+      const mobileSearch = document.getElementById('mobile-search-input');
+      desktopSearch?.addEventListener('input', runFilterLogic);
+      mobileSearch?.addEventListener('input', runFilterLogic);
+
+      // Category Checkboxes
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', runFilterLogic);
+      });
+
+      // Flavor Buttons
+      document.querySelectorAll('[data-flavor]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          // Toggle active state
+          document.querySelectorAll('[data-flavor]').forEach(b => {
+            b.classList.remove('bg-primary', 'text-white');
+            b.classList.add('border-gray-300', 'dark:border-gray-700');
+          });
+          e.target.classList.remove('border-gray-300', 'dark:border-gray-700');
+          e.target.classList.add('bg-primary', 'text-white');
+          runFilterLogic();
+        });
+      });
+
+      // Sort Dropdown
+      const sortSelect = document.querySelector('select');
+      if (sortSelect) sortSelect.addEventListener('change', runFilterLogic);
+
+      // Reset Button
+      document.querySelector('aside button.text-primary')?.addEventListener('click', () => {
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        document.querySelectorAll('[data-flavor]').forEach(b => {
+          b.classList.remove('bg-primary', 'text-white');
+          b.classList.add('border-gray-300', 'dark:border-gray-700');
+        });
+        // Reset sort
+        if (sortSelect) sortSelect.selectedIndex = 0;
+        renderProducts(allProducts);
+        document.querySelector('.text-sm span').textContent = allProducts.length;
+      });
+    }
+
+    function runFilterLogic() {
+      const desktopSearch = document.getElementById('search-shop');
+      const mobileSearch = document.getElementById('mobile-search-input');
+      const searchTerm = (desktopSearch?.value || mobileSearch?.value || '').trim().toLowerCase();
+
+      // Get active filters
+      const selectedCategories = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+        .map(cb => cb.nextElementSibling.textContent.trim());
+
+      const selectedFlavorBtn = document.querySelector('button.bg-primary[data-flavor]');
+      const selectedFlavor = selectedFlavorBtn ? selectedFlavorBtn.dataset.flavor : 'All';
+
+      const sortValue = document.querySelector('select').value;
+
+      // Filter
+      let filtered = allProducts.filter(p => {
+        // Category Match (Exact match with admin categories)
+        let catMatch = true;
+        if (selectedCategories.length > 0) {
+          catMatch = selectedCategories.some(c => p.category === c);
+        }
+
+        // Flavor Match
+        let flavMatch = true;
+        if (selectedFlavor !== 'All') {
+          const pFlavor = p.flavor || (p.description?.toLowerCase().includes('fruit') ? 'Fruity' : 'Sweet');
+          flavMatch = pFlavor === selectedFlavor;
+        }
+
+        return catMatch && flavMatch;
+      });
+
+      // Search: move matches to the top (without hiding non-matches)
+      if (searchTerm) {
+        const getSearchText = (p) => (
+          `${p.name || ''} ${p.category || ''} ${p.description || ''} ${p.sku || ''}`
+        ).toLowerCase();
+
+        filtered = filtered.sort((a, b) => {
+          const aMatch = getSearchText(a).includes(searchTerm) ? 0 : 1;
+          const bMatch = getSearchText(b).includes(searchTerm) ? 0 : 1;
+          if (aMatch !== bMatch) return aMatch - bMatch;
+          return 0;
+        });
+      }
+
+      // Sort
+      if (sortValue === 'Price: Low to High') filtered.sort((a, b) => a.price - b.price);
+      if (sortValue === 'Price: High to Low') filtered.sort((a, b) => b.price - a.price);
+      if (sortValue === 'Newest') filtered.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+      renderProducts(filtered);
+    }
+
+    // Init
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initShop);
+    } else {
+      initShop();
+    }
+
+    // Subscribe to cart changes
+    if (window.cartService) {
+      window.cartService.subscribe(updateNavbarBadge);
+    }
+
+  </script>
+  
+  <!-- Mobile Navigation & Filter Scripts -->
+  <script>
+    // Mobile Navigation Functions
+    function openMobileNav() {
+      document.getElementById('mobile-nav-overlay').classList.add('active');
+      document.getElementById('mobile-nav-drawer').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeMobileNav() {
+      document.getElementById('mobile-nav-overlay').classList.remove('active');
+      document.getElementById('mobile-nav-drawer').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    
+    // Mobile Search Toggle
+    function toggleMobileSearch() {
+      const searchBar = document.getElementById('mobile-search');
+      searchBar.classList.toggle('hidden');
+      if (!searchBar.classList.contains('hidden')) {
+        document.getElementById('mobile-search-input').focus();
+      }
+    }
+    
+    // Mobile Filter Toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterToggle = document.getElementById('mobile-filter-toggle');
+      const filterContent = document.getElementById('filter-content');
+      const toggleIcon = document.getElementById('filter-toggle-icon');
+      
+      if (filterToggle && filterContent) {
+        filterToggle.addEventListener('click', () => {
+          filterContent.classList.toggle('hidden');
+          filterContent.classList.toggle('block');
+          toggleIcon.textContent = filterContent.classList.contains('hidden') ? 'expand_more' : 'expand_less';
+        });
+      }
+    });
+  </script>
+
+  <!-- Auth UI -->
+  <script type="module" src="../utils/authUI.js"></script>
+</body>
+
+</html>

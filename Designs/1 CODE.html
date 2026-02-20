@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Boba Royal Homepage</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ee2b6c",
+              "background-light": "#fdfbf7", /* Slightly warmer cream as requested */
+              "background-dark": "#221016",
+              "surface-light": "#ffffff",
+              "surface-dark": "#331822",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem", 
+              "lg": "0.5rem", 
+              "xl": "0.75rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white overflow-x-hidden transition-colors duration-200">
+<!-- Top Navigation -->
+<div class="relative w-full bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
+<div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
+<!-- Logo area -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+<h1 class="text-xl font-bold tracking-tight text-[#181113] dark:text-white">Boba Royal</h1>
+</div>
+<!-- Desktop Nav Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Ingredients</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Wholesale</a>
+<a class="text-sm font-medium text-primary hover:text-primary/80 transition-colors" href="#">Build Your Own</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<!-- Search Bar (Desktop) -->
+<div class="hidden lg:flex items-center bg-background-light dark:bg-background-dark rounded-full px-3 py-2 w-64 border border-transparent focus-within:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-gray-400 text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full text-[#181113] dark:text-white placeholder-gray-400" placeholder="Search ingredients..." type="text"/>
+</div>
+<!-- Icon Buttons -->
+<button class="p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors lg:hidden">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="relative p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors group">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">shopping_cart</span>
+<span class="navbar-cart-badge absolute top-0 right-0 flex h-5 w-5 items-center justify-center bg-primary text-white text-xs font-bold rounded-full" style="display: none;">0</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content Layout -->
+<div class="flex flex-col items-center w-full">
+<!-- Hero Section -->
+<div class="w-full max-w-[1280px] px-4 md:px-10 py-12 md:py-20">
+<div class="@container">
+<div class="flex flex-col-reverse md:flex-row gap-10 items-center">
+<!-- Text Content -->
+<div class="flex flex-col gap-6 flex-1 text-center md:text-left items-center md:items-start">
+<h1 class="text-4xl md:text-6xl font-black leading-[1.1] tracking-tight text-[#181113] dark:text-white">
+                            Barista Quality Boba, <span class="text-primary">Right at Home.</span>
+</h1>
+<p class="text-lg text-gray-600 dark:text-gray-300 max-w-lg leading-relaxed">
+                            Experience the joy of making authentic, premium brown sugar boba tea in your own kitchen. No experience needed.
+                        </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-3.5 rounded-lg font-bold text-base transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-primary/25">
+                                Shop Starter Kits
+                            </button>
+<button class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-[#181113] dark:text-white px-8 py-3.5 rounded-lg font-bold text-base hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                View Menu
+                            </button>
+</div>
+<!-- Trust badges -->
+<div class="flex items-center gap-6 pt-4 text-sm font-medium text-gray-500 dark:text-gray-400">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+<span>Authentic Taste</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+<span>Ships Fast</span>
+</div>
+</div>
+</div>
+<!-- Hero Image -->
+<div class="flex-1 w-full flex justify-center md:justify-end relative">
+<!-- Decorative blob background -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 rounded-full blur-3xl -z-10"></div>
+<div class="relative w-full aspect-square max-w-[500px] rounded-2xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
+<div class="w-full h-full bg-center bg-cover" data-alt="Close up of brown sugar boba milk tea with dripping syrup" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ6hDVH9tGa0tMI5c85GIfeSTt7c3ZXgzAKJiXxXsH-3mZ6QDCZmW2aIRuvLX4WRt5cmiD33ZV8UeLNHrgwnfL5JDlxPuh9yrkJoFdU_s1ZSD_WerOCzunDZbzkJgur9lBbp0jUL6ojKcY88zttpNdnG3RgObDXhO1ZD2N2nCiSzrcREyrNYC_C336IrwDgHilTIkWmoxvKvMntgNynutwjp7NEQs6Vv7BsnklH4lge1fkaWGb8VpARsVOlbN4SY098P_sILMSHgg');">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Header: Best Sellers -->
+<div class="w-full max-w-[1280px] px-4 md:px-10 pt-10 pb-6 flex items-end justify-between border-b border-gray-100 dark:border-gray-800 mb-8">
+<div class="flex flex-col gap-1">
+<span class="text-primary font-bold tracking-wider text-xs uppercase">Customer Favorites</span>
+<h2 class="text-3xl font-bold text-[#181113] dark:text-white tracking-tight">Best Sellers</h2>
+</div>
+<a class="hidden sm:flex items-center gap-1 text-primary font-bold text-sm hover:underline" href="#">
+                View All Products <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+</div>
+<!-- Featured Products Grid -->
+<div class="w-full max-w-[1280px] px-4 md:px-10 pb-20">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product 1 -->
+<div class="group flex flex-col gap-3 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/10">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+<div class="w-full h-full bg-center bg-cover group-hover:scale-110 transition-transform duration-500" data-alt="Black tapioca pearls texture close up" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKMKGcSEIbHuT_NGFiwo7J3W97NH8UTLT6qIYineumTu5xmfIebwVl5dv1_nXY60LM4cDGWhI5WGYDecCl1oxYrZtO4NwksCs_AnNU3mM5VQEfIPTMOZ-ZOzORP1ZKtIY1Gr2jvRaKdh4g-6SR2cRxzW7DgdMQXnySdStclqzrZ60Jh6T6557DrY1PzhGeEW5t6MsvDDGC6bQjaTRiLx1aI9DDc5T8JAlADXQrKMiTX3doBI9J0l6xg1iimIc6_qC8T0LEeiEBhF8');"></div>
+<div class="absolute top-2 left-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded">Best Seller</div>
+<button class="absolute bottom-3 right-3 bg-white dark:bg-gray-900 text-primary p-2 rounded-full shadow-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-[#181113] dark:text-white leading-tight">Premium Tapioca Pearls</h3>
+<span class="font-bold text-primary">$8.99</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm mt-1">The chewy heart of boba.</p>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="group flex flex-col gap-3 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/10">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+<div class="w-full h-full bg-center bg-cover group-hover:scale-110 transition-transform duration-500" data-alt="Heap of vibrant green matcha powder" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPTxGBjJeTcw6X_1eVznJs3VmGVne965Efqg6bbWyNXJ2Hws50ejAjjUkNPLknDS_L5xhj7274hXBOB-1uekIMQC-O7zW6MmF2ukXPmiXOB7fBeyOwiFrxM6MD-w9EEMA1MJuj61txDczqLEktvJrWDCJxBDq-zZt-ofBeDUqEYiquO0maVAzloS6Ftlk0DiIVIHFLGBS2Qz_b9rAnm6QTfRTYzeffNstS2Po4lSQW23sT3K2sFwdMke5KsUAWSKrXZ-XCLRXIjuY');"></div>
+<button class="absolute bottom-3 right-3 bg-white dark:bg-gray-900 text-primary p-2 rounded-full shadow-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-[#181113] dark:text-white leading-tight">Ceremonial Grade Matcha</h3>
+<span class="font-bold text-primary">$14.50</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Direct from Uji, Japan.</p>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="group flex flex-col gap-3 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/10">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+<div class="w-full h-full bg-center bg-cover group-hover:scale-110 transition-transform duration-500" data-alt="Scoop of milk tea powder" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4qAs58MZRvoyhpIO0Ov8qaA9nx71YVtgZUZMAUBD91dH4_9y3pGh_DEISE5bAtw0tdILtku_HJ6xDhxUocOGihFYhsxRCkJOeFKhW7_DhM5k4e4FjEtf6I5Uy50RrSS_a26kWtgeiFQtgyT8cxSep_U2n9lBj8SJ-NBpmZKYZyaJmbN_elLt-zO8FgPjpWu0FoGBT2W6YMZUaszz_Rq3zHScmbE83ps5S4w0RIjSzppBjAkeIlNMDQ8F126ES14WV67pbHoTD96I');"></div>
+<button class="absolute bottom-3 right-3 bg-white dark:bg-gray-900 text-primary p-2 rounded-full shadow-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-[#181113] dark:text-white leading-tight">Classic Milk Tea Base</h3>
+<span class="font-bold text-primary">$12.00</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Rich, creamy, authentic.</p>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="group flex flex-col gap-3 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/10">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+<div class="w-full h-full bg-center bg-cover group-hover:scale-110 transition-transform duration-500" data-alt="Colorful Taro milk tea with toppings" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAEwJN2R1B-tG07PG1UT1v4j2xF46LsinBO2m0MHDHAuVd6_o6towZHqXdjQAp4wG854YOgVT4ejP6m9DTGRd43O5o4S1vvHIfEfRpH-LjdDzidZtQ8fjd-THbUJ46olJFl_hXJClIAYJRszmKtsDJ2dWRgtfYzSowjCZL_-vbXOUUSy8ESRBwJ-BttmoMMPd6PMrenGFbQ1Dw9BCBFBjPT4k3pS2CeM-BLbr0sLtibyi851uOBbAL_AC8FGq0DfNzxE8nKLfQmQog');"></div>
+<button class="absolute bottom-3 right-3 bg-white dark:bg-gray-900 text-primary p-2 rounded-full shadow-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-[#181113] dark:text-white leading-tight">Taro Lover's Kit</h3>
+<span class="font-bold text-primary">$24.00</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Everything for taro fans.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- How It Works Section -->
+<div class="w-full bg-surface-light dark:bg-surface-dark py-20 my-10 border-y border-[#f4f0f2] dark:border-[#4a2e36]">
+<div class="max-w-[960px] mx-auto px-4 md:px-10 flex flex-col items-center">
+<div class="text-center mb-12 max-w-2xl">
+<h2 class="text-3xl md:text-4xl font-black text-[#181113] dark:text-white mb-4">Boba Made Easy</h2>
+<p class="text-lg text-gray-500 dark:text-gray-400">Making your favorite drink is simpler than you think. Just three steps to happiness.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center p-6 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-800 hover:-translate-y-1 transition-transform duration-300">
+<div class="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined text-4xl">kettle</span>
+</div>
+<h3 class="text-xl font-bold mb-2 text-[#181113] dark:text-white">1. Boil</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Cook the pearls to chewy perfection in just 5 minutes of boiling water.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center p-6 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-800 hover:-translate-y-1 transition-transform duration-300">
+<div class="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined text-4xl">local_cafe</span>
+</div>
+<h3 class="text-xl font-bold mb-2 text-[#181113] dark:text-white">2. Steep</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Brew your tea base. Make it strong for that authentic robust flavor.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center p-6 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-800 hover:-translate-y-1 transition-transform duration-300">
+<div class="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined text-4xl">celebration</span>
+</div>
+<h3 class="text-xl font-bold mb-2 text-[#181113] dark:text-white">3. Enjoy</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Mix it all together, add ice, maybe some extra topping, and sip away!</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Build Your Own Banner -->
+<div class="w-full max-w-[1280px] px-4 md:px-10 pb-20">
+<div class="rounded-3xl bg-primary relative overflow-hidden flex flex-col md:flex-row items-center justify-between p-8 md:p-16 text-white shadow-2xl">
+<!-- Background pattern -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-black/5 rounded-full blur-3xl -ml-10 -mb-10"></div>
+<div class="relative z-10 max-w-lg">
+<h2 class="text-3xl md:text-5xl font-black mb-4 tracking-tight">Custom Boba Box</h2>
+<p class="text-white/90 text-lg mb-8 font-medium">Pick your favorite teas, toppings, and syrups. Create a box that's uniquely yours.</p>
+<button class="bg-white text-primary px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors shadow-lg">
+                        Start Building
+                    </button>
+</div>
+<div class="relative z-10 mt-10 md:mt-0">
+<!-- Decorative icons/illustration -->
+<div class="flex gap-4">
+<div class="bg-white/20 backdrop-blur-sm p-4 rounded-2xl rotate-[-6deg]">
+<span class="material-symbols-outlined text-5xl">inventory_2</span>
+</div>
+<div class="bg-white/20 backdrop-blur-sm p-4 rounded-2xl rotate-[6deg] mt-8">
+<span class="material-symbols-outlined text-5xl">favorite</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full bg-white dark:bg-surface-dark border-t border-gray-100 dark:border-gray-800 pt-16 pb-8">
+<div class="max-w-[1280px] mx-auto px-4 md:px-10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+<h2 class="text-lg font-bold text-[#181113] dark:text-white">Boba Royal</h2>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400">Bringing the joy of boba to homes everywhere. Sip happy.</p>
+</div>
+<div>
+<h3 class="font-bold text-[#181113] dark:text-white mb-4">Shop</h3>
+<ul class="flex flex-col gap-2 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="#">Kits</a></li>
+<li><a class="hover:text-primary" href="#">Teas</a></li>
+<li><a class="hover:text-primary" href="#">Toppings</a></li>
+<li><a class="hover:text-primary" href="#">Accessories</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold text-[#181113] dark:text-white mb-4">Support</h3>
+<ul class="flex flex-col gap-2 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="#">FAQ</a></li>
+<li><a class="hover:text-primary" href="#">Shipping</a></li>
+<li><a class="hover:text-primary" href="#">Returns</a></li>
+<li><a class="hover:text-primary" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold text-[#181113] dark:text-white mb-4">Stay in the loop</h3>
+<div class="flex flex-col gap-3">
+<input class="w-full bg-background-light dark:bg-background-dark border-none rounded-lg px-4 py-2 text-sm focus:ring-1 focus:ring-primary" placeholder="Enter your email" type="email"/>
+<button class="bg-[#181113] dark:bg-white text-white dark:text-[#181113] py-2 rounded-lg text-sm font-bold">Subscribe</button>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-100 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+<p>© 2023 Boba Royal. All rights reserved.</p>
+<div class="flex gap-4 mt-4 md:mt-0">
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- Cart Badge Script -->
+<script src="src/utils/cartService.js"></script>
+<script>
+  function initializeCartBadge() {
+    const cartBadge = document.querySelector('.navbar-cart-badge');
+    if (cartBadge) {
+      updateCartBadgeCount();
+      cartService.subscribe(updateCartBadgeCount);
+    }
+  }
+
+  function updateCartBadgeCount() {
+    const cartBadge = document.querySelector('.navbar-cart-badge');
+    if (!cartBadge) return;
+    const itemCount = cartService.getItemCount();
+    if (itemCount > 0) {
+      cartBadge.textContent = itemCount > 99 ? '99+' : itemCount;
+      cartBadge.style.display = 'flex';
+    } else {
+      cartBadge.style.display = 'none';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initializeCartBadge);
+</script>
+</body></html>

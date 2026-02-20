@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Boba Royal \u2014 Build Your Own</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee2b6c",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221016",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1d5db;
+        }
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        .icon-filled {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-[#f4f0f2] dark:border-gray-800">
+<div class="px-4 md:px-10 py-3 flex items-center justify-between max-w-[1440px] mx-auto w-full">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-2xl">local_drink</span>
+<a href="../../index.html" class="text-[#181113] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]\">Boba Royal</a>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#181113] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-primary text-sm font-bold" href="#">Build a Kit</a>
+<a class="text-[#181113] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors" href="#">About</a>
+<a class="text-[#181113] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors" href="#">Wholesale</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex w-full max-w-xs items-center rounded-full bg-[#f4f0f2] dark:bg-gray-800 px-3 py-2">
+<span class="material-symbols-outlined text-[#89616f] dark:text-gray-400 text-xl">search</span>
+<input class="w-full bg-transparent border-none text-sm px-2 text-[#181113] dark:text-white placeholder:text-[#89616f] focus:ring-0" placeholder="Search ingredients..."/>
+</div>
+<div class="flex gap-2">
+<button class="relative flex items-center justify-center size-10 rounded-full bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-[#181113] dark:text-white group">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span class="navbar-cart-badge absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center bg-primary text-white text-xs font-bold rounded-full" style="display: none;">0</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-full bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-[#181113] dark:text-white">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-white dark:ring-gray-800 shadow-sm" data-alt="User profile avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDX0OERbJfB_cJYdTIqIrSe5ZhZOqCAXLYiUW_LwmFPObdVMVz89nhlJxTTFQgELcM2f1lekKBG3kkSJHcsylL_NtDQSo9DiJQNPrnaKbdSj0TBIAZUeyT5LUMXS0-lUlQq_76TUtOt7mhNPayqCtJe2M8UrLNznGbEbbTIPvwYy_ay8f-HJh0mI3hoIyDPkrGWdF38BNfxx8qepk7oalykjwhLemO_ks_pxeB2UhwXqF10in49Kji8NF9LVY0bxbCwfpXNRUo2oxE");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow w-full max-w-[1440px] mx-auto px-4 md:px-10 py-8 lg:py-12">
+<div class="flex flex-col lg:flex-row gap-12 relative">
+<!-- Left Panel: Configuration -->
+<div class="flex-1 flex flex-col gap-8 min-w-0">
+<!-- Progress Stepper -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-primary text-sm font-bold tracking-wider uppercase mb-1">Step 1 of 4</p>
+<h3 class="text-2xl font-bold text-[#181113] dark:text-white">Select Your Tea Base</h3>
+</div>
+<span class="text-sm text-gray-500 dark:text-gray-400 font-medium">25% Complete</span>
+</div>
+<div class="h-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500 ease-out" style="width: 25%"></div>
+</div>
+<div class="flex justify-between text-xs font-medium text-gray-400 dark:text-gray-500 px-1">
+<span class="text-primary font-bold">Base</span>
+<span>Milk</span>
+<span>Toppings</span>
+<span>Review</span>
+</div>
+</div>
+<!-- Intro Text -->
+<div class="flex flex-col gap-2">
+<p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
+                        Every great boba starts with the tea. Our loose-leaf teas are sourced directly from Taiwan for that authentic shop taste.
+                    </p>
+</div>
+<!-- Selection Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Selected Option -->
+<label class="group relative flex flex-col gap-4 p-4 rounded-xl border-2 border-primary bg-primary/5 cursor-pointer transition-all shadow-sm">
+<div class="absolute top-4 right-4 z-10">
+<span class="material-symbols-outlined text-primary icon-filled text-2xl">check_circle</span>
+</div>
+<div class="w-full aspect-[4/3] rounded-lg overflow-hidden relative">
+<div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>
+<div class="w-full h-full bg-center bg-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="Dark amber liquid tea in a glass cup" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBWdTCif_cw2yWJUfgKF6zWDe35eD88hlIex-5aVy19HopjnjnP89a7W69fbYO40wdSu8LVIG7ME-_06V8IANfiN6wxQ9Sx79z4yoRUC9LPRJSStXzplyiACTAwXxZQNCuO8gQumt-bB701DOViA5JJMXbq3rZr5id9l9pIsbs4MbmhhOGGvRPpYhG4ebumXJP7igDc2Q06NM2JSODyJVuD1d9rv1CbuZJ78Urwf_kgAMkONqW4SkaGNOgCCoI2ZC3miTTkaV2jX3I");'></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h4 class="text-lg font-bold text-[#181113] dark:text-white group-hover:text-primary transition-colors">Assam Black Tea</h4>
+<span class="text-sm font-semibold text-[#181113] dark:text-white">Included</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-300">Rich, malty, and robust. The classic choice for milk tea lovers.</p>
+</div>
+<input checked="" class="hidden" name="base" type="radio" value="assam"/>
+</label>
+<!-- Option 2 -->
+<label class="group relative flex flex-col gap-4 p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 cursor-pointer hover:border-primary/50 hover:shadow-lg transition-all">
+<div class="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-50 transition-opacity">
+<span class="material-symbols-outlined text-gray-400 text-2xl">radio_button_unchecked</span>
+</div>
+<div class="w-full aspect-[4/3] rounded-lg overflow-hidden relative">
+<div class="w-full h-full bg-center bg-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="Light green tea liquid in a glass cup with flowers" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwvNl-MZzLbeahxVXYANwVI5TwfhM05xXDL1AQ4BNCNTQPrMvwl9vzSWCYIORL-u13e8u3CPD2nYVLUpaFUYhLgjhZkY2wXjN0Ms0l9yQNxhGkuHi2GsDPN9Eju_vX4RsNxo0drGc-zUcfoYOMJbRZqTwfmhmmpfv95w3K7cF_b5745q3R6NVpy0OdsSgCw2yX400TaC_jDf-E44Nts-9M17W7v2XjOqpRemYNkPshvbksMO3yjcbFAV7dVDU64UqzTeTUdZiu9SU");'></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h4 class="text-lg font-bold text-[#181113] dark:text-white group-hover:text-primary transition-colors">Jasmine Green Tea</h4>
+<span class="text-sm font-semibold text-[#181113] dark:text-white">+$2.00</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-300">Floral, light, and refreshing. Pairs beautifully with fruit toppings.</p>
+</div>
+<input class="hidden" name="base" type="radio" value="jasmine"/>
+</label>
+<!-- Option 3 -->
+<label class="group relative flex flex-col gap-4 p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 cursor-pointer hover:border-primary/50 hover:shadow-lg transition-all">
+<div class="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-50 transition-opacity">
+<span class="material-symbols-outlined text-gray-400 text-2xl">radio_button_unchecked</span>
+</div>
+<div class="w-full aspect-[4/3] rounded-lg overflow-hidden relative">
+<div class="w-full h-full bg-center bg-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="Brown oolong tea liquid in a glass cup" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCp1hY0MqlO8wcrgDCJAAU4NFONyeBoAmNDRed_feCVsS5XjrlUubjiHqaTgZSYGAYn3B3fwIEfBEJ63ckBmSqmtc0MbOJpqbeQoCVzOYo4pz7RD-MjRd4RKltePvy0Kz_2DrKfFt8r0yldnr33aTwKMV-6h6ZHo-JIGnVtVACRowb28ttPEU20xCXLATtlHb3RxDknIVLJmcSbSky2LVcg48T-WLy6DoUJOhkYfk7lGdTf_5IHvKgSWIyiM6H4V4lfR4PH-Qap3CA");'></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h4 class="text-lg font-bold text-[#181113] dark:text-white group-hover:text-primary transition-colors">Roasted Oolong</h4>
+<span class="text-sm font-semibold text-[#181113] dark:text-white">+$3.00</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-300">Toasted nutty notes with a smooth, lingering finish.</p>
+</div>
+<input class="hidden" name="base" type="radio" value="oolong"/>
+</label>
+<!-- Option 4 -->
+<label class="group relative flex flex-col gap-4 p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 cursor-pointer hover:border-primary/50 hover:shadow-lg transition-all">
+<div class="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-50 transition-opacity">
+<span class="material-symbols-outlined text-gray-400 text-2xl">radio_button_unchecked</span>
+</div>
+<div class="w-full aspect-[4/3] rounded-lg overflow-hidden relative">
+<div class="w-full h-full bg-center bg-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="Dark tea with bergamot flavor visual" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCAsvn8a9dnX4MuU4nwkoZU-sHCr6FLdNGgYK077a6yqzYgeuykYZhqirPUlvfhIRFy7II8iy4dRF2h9mpTsQT8N47QuhLQ4xBjFgQwJ2bAL5N2VYCMo2Nzr9oX-VVmcsrjwS-jDsvyqNwMqo-1Y-DCAEoNIkUvlJLwHSNYvPJGVbh1cSVoPQrnYxHJMrt66gWdPgxCd0-vVmwU1ztRRAbpsnViVzHVFdt5mwE0W-R9UDL_zwkfvptWxQDXopDt__mB0s2pin0kOIo");'></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h4 class="text-lg font-bold text-[#181113] dark:text-white group-hover:text-primary transition-colors">Earl Grey</h4>
+<span class="text-sm font-semibold text-[#181113] dark:text-white">+$2.00</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-300">Citrusy bergamot aroma. A modern twist on classic milk tea.</p>
+</div>
+<input class="hidden" name="base" type="radio" value="earl_grey"/>
+</label>
+</div>
+</div>
+<!-- Right Panel: Live Preview (Sticky) -->
+<div class="lg:w-[400px] xl:w-[440px] flex-shrink-0">
+<div class="sticky top-28 flex flex-col gap-6">
+<!-- Preview Card -->
+<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+<div class="p-6 bg-[#fdf2f6] dark:bg-[#2a181e] flex justify-center items-center relative min-h-[320px]">
+<!-- Decorative blurred circle background -->
+<div class="absolute w-48 h-48 bg-primary/20 rounded-full blur-3xl"></div>
+<!-- Cup Illustration/Image -->
+<div class="relative z-10 w-48 h-auto transition-all duration-500">
+<img class="w-full h-auto object-contain drop-shadow-2xl rounded-2xl" data-alt="Boba tea cup with straw and pearls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy8W-uR4s9xbJxZFXWEn7n1XdT0BsPx73OBZSFEeDvk2b2XYYcQ7d5B_RpGxb73SKIHmPUUiSfTkXIfgEt2S0rKMBXINVWefwbzqaAWRxY2TieP99TZXDUyQ5xfXtiaYTK5Tf4Ic-rLv5oriqmsZirnZFe7aqzypScDLeUohisdMk320HF0ZK4hry1pfh-I2xnqeX1VjuQY8Ctx5fQy2CzsQ0cXM_O0Sz2w2IzdkpUOxb_14bggsWtMTN33luUj4RkdqeOYSfxAOM"/>
+</div>
+<!-- Floating tags -->
+<div class="absolute top-4 right-4 flex flex-col gap-2">
+<span class="px-3 py-1 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-xs font-bold shadow-sm text-primary border border-primary/20">50% Sugar</span>
+<span class="px-3 py-1 bg-white/90 dark:bg-black/50 backdrop-blur-sm rounded-full text-xs font-bold shadow-sm text-primary border border-primary/20">Less Ice</span>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-4">
+<div class="flex justify-between items-start border-b border-gray-100 dark:border-gray-700 pb-4">
+<div>
+<h3 class="text-lg font-bold text-[#181113] dark:text-white">Your Custom Kit</h3>
+<p class="text-sm text-gray-500">Make 5 servings</p>
+</div>
+<div class="text-right">
+<span class="block text-2xl font-bold text-primary">$29.99</span>
+</div>
+</div>
+<!-- Summary List -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">local_cafe</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-[#181113] dark:text-white">Assam Black Tea</p>
+<p class="text-xs text-gray-500">Base</p>
+</div>
+<span class="material-symbols-outlined text-green-500 text-sm">check</span>
+</div>
+<div class="flex items-center gap-3 opacity-50">
+<div class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-400">
+<span class="material-symbols-outlined text-sm">water_drop</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-[#181113] dark:text-white">Milk Choice</p>
+<p class="text-xs text-gray-500">Pending...</p>
+</div>
+</div>
+<div class="flex items-center gap-3 opacity-50">
+<div class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-400">
+<span class="material-symbols-outlined text-sm">bubble_chart</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-[#181113] dark:text-white">Toppings</p>
+<p class="text-xs text-gray-500">Pending...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Control Bar (Desktop Sticky Bottom simulation) -->
+<div class="flex gap-4">
+<button class="px-6 py-4 rounded-xl border border-gray-200 dark:border-gray-700 font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors w-1/3">
+                            Back
+                        </button>
+<button class="px-6 py-4 rounded-xl bg-primary shadow-lg shadow-primary/30 text-white font-bold hover:bg-primary/90 transition-colors flex-1 flex justify-center items-center gap-2">
+                            Next: Choose Milk
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Simple -->
+<footer class="mt-auto border-t border-[#f4f0f2] dark:border-gray-800 py-8 bg-white dark:bg-background-dark">
+<div class="max-w-[1440px] mx-auto px-4 md:px-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sm text-gray-500">\u00a9 2024 Boba Royal. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-sm text-gray-500 hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-sm text-gray-500 hover:text-primary transition-colors" href="#">Terms</a>
+<a class="text-sm text-gray-500 hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+
+<!-- Cart Badge Script -->
+<script src="../../src/utils/cartService.js"></script>
+<script>
+  function initializeCartBadge() {
+    const cartBadge = document.querySelector('.navbar-cart-badge');
+    if (cartBadge) {
+      updateCartBadgeCount();
+      cartService.subscribe(updateCartBadgeCount);
+    }
+  }
+
+  function updateCartBadgeCount() {
+    const cartBadge = document.querySelector('.navbar-cart-badge');
+    if (!cartBadge) return;
+    const itemCount = cartService.getItemCount();
+    if (itemCount > 0) {
+      cartBadge.textContent = itemCount > 99 ? '99+' : itemCount;
+      cartBadge.style.display = 'flex';
+    } else {
+      cartBadge.style.display = 'none';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initializeCartBadge);
+</script>
+</body></html>

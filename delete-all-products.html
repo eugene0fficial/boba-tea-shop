@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete All Products - Boba Royal Admin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e8 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      color: #181113;
+      margin: 0 0 10px 0;
+      font-size: 24px;
+    }
+    .warning {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      color: #856404;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    .warning strong { color: #dc3545; }
+    #status {
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      min-height: 50px;
+    }
+    .status-idle { background: #f8f9fa; color: #6c757d; }
+    .status-loading { background: #e3f2fd; color: #1565c0; }
+    .status-success { background: #d4edda; color: #155724; }
+    .status-error { background: #f8d7da; color: #721c24; }
+    button {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button:hover { background: #c82333; transform: scale(1.02); }
+    button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+    .count { font-size: 48px; font-weight: 800; color: #ee2b6c; margin: 10px 0; }
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #6c757d;
+      text-decoration: none;
+    }
+    .back-link:hover { color: #ee2b6c; }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+<body>
+  <div class="container">
+    <h1>🗑️ Delete All Products</h1>
+    <p style="color: #6c757d;">Permanently remove all products from Firestore</p>
+    
+    <div class="count" id="productCount">-</div>
+    <p style="color: #6c757d; margin-top: 0;">products found</p>
+    
+    <div class="warning">
+      <strong>⚠️ Warning:</strong> This action is <strong>permanent</strong> and cannot be undone. 
+      All products will be completely removed from the database.
+    </div>
+    
+    <div id="status" class="status-idle">Click the button to delete all products...</div>
+    
+    <button id="deleteBtn" onclick="deleteAllProducts()">Delete All Products</button>
+    
+    <br>
+    <a href="src/pages/admin.html*" class="back-link">← Back to Admin</a>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { 
+      getFirestore, 
+      collection, 
+      getDocs, 
+      deleteDoc, 
+      doc 
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    // Firebase config (same as your app)
+    const firebaseConfig = {
+      apiKey: "AIzaSyB_xMA79FXHcd95hUT9PxD7oP-s6JwTfUk",
+      authDomain: "boba-royal.firebaseapp.com",
+      projectId: "boba-royal",
+      storageBucket: "boba-royal.firebasestorage.app",
+      messagingSenderId: "529843840307",
+      appId: "1:529843840307:web:dc27acdab2471653234a46",
+      measurementId: "G-28S67R7XMD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const statusEl = document.getElementById('status');
+    const countEl = document.getElementById('productCount');
+    const deleteBtn = document.getElementById('deleteBtn');
+
+    // Check auth state
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        statusEl.textContent = `✅ Signed in as ${user.email}. Loading products...`;
+        loadProductCount();
+      } else {
+        statusEl.className = 'status-loading';
+        statusEl.textContent = 'Signing in as admin...';
+        // Auto sign in as admin
+        signInWithEmailAndPassword(auth, 'admin@bobaroyal.com', 'admin123')
+          .then(() => {
+            console.log('Signed in as admin');
+          })
+          .catch((error) => {
+            statusEl.className = 'status-error';
+            statusEl.textContent = '❌ Auth Error: ' + error.message + ' - Please sign in to admin first at /src/pages/auth.html';
+          });
+      }
+    });
+
+    // Load product count on page load
+    async function loadProductCount() {
+      try {
+        statusEl.className = 'status-loading';
+        statusEl.textContent = 'Loading products...';
+        
+        const querySnapshot = await getDocs(collection(db, 'products'));
+        const count = querySnapshot.docs.length;
+        countEl.textContent = count;
+        
+        if (count === 0) {
+          statusEl.className = 'status-success';
+          statusEl.textContent = '✅ No products in database. Nothing to delete!';
+          deleteBtn.disabled = true;
+        } else {
+          statusEl.className = 'status-idle';
+          statusEl.textContent = `Found ${count} product(s). Click button to delete all.`;
+        }
+      } catch (error) {
+        console.error('Error loading products:', error);
+        statusEl.className = 'status-error';
+        statusEl.textContent = '❌ Error: ' + error.message;
+      }
+    }
+
+    // Delete all products
+    window.deleteAllProducts = async function() {
+      if (!confirm('Are you absolutely sure? This will PERMANENTLY delete ALL products!')) {
+        return;
+      }
+
+      deleteBtn.disabled = true;
+      statusEl.className = 'status-loading';
+      statusEl.textContent = 'Deleting products...';
+
+      try {
+        const querySnapshot = await getDocs(collection(db, 'products'));
+        const total = querySnapshot.docs.length;
+        let deleted = 0;
+
+        for (const docSnap of querySnapshot.docs) {
+          await deleteDoc(doc(db, 'products', docSnap.id));
+          deleted++;
+          statusEl.textContent = `Deleting... ${deleted}/${total}`;
+        }
+
+        countEl.textContent = '0';
+        statusEl.className = 'status-success';
+        statusEl.textContent = `✅ Successfully deleted ${total} product(s)!`;
+        
+      } catch (error) {
+        console.error('Error deleting products:', error);
+        statusEl.className = 'status-error';
+        statusEl.textContent = '❌ Error: ' + error.message;
+        deleteBtn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOBA ROYAL - System Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .pass { color: #10b981; }
+    .fail { color: #ef4444; }
+    .pending { color: #f59e0b; }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+<body class="bg-gray-50 p-8">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold mb-8">🧪 BOBA ROYAL System Test</h1>
+    
+    <div id="test-results" class="space-y-4">
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-xl font-semibold mb-4">Running Tests...</h2>
+        <div id="tests" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <div class="mt-8 bg-blue-50 p-6 rounded-lg">
+      <h3 class="font-semibold mb-2">Quick Links:</h3>
+      <ul class="space-y-2">
+        <li><a href="index.html" class="text-blue-600 hover:underline">→ Home Page</a></li>
+        <li><a href="src/pages/shop.html" class="text-blue-600 hover:underline">→ Shop</a></li>
+        <li><a href="src/pages/admin.html" class="text-blue-600 hover:underline">→ Admin Dashboard</a></li>
+        <li><a href="src/pages/cart.html" class="text-blue-600 hover:underline">→ Cart</a></li>
+        <li><a href="src/pages/auth.html" class="text-blue-600 hover:underline">→ Login</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script type="module">
+    const testContainer = document.getElementById('tests');
+    
+    function addTest(name, status, message = '') {
+      const div = document.createElement('div');
+      div.className = 'p-3 rounded border';
+      
+      let icon = '⏳';
+      let colorClass = 'pending';
+      
+      if (status === 'pass') {
+        icon = '✅';
+        colorClass = 'pass';
+        div.className += ' bg-green-50 border-green-200';
+      } else if (status === 'fail') {
+        icon = '❌';
+        colorClass = 'fail';
+        div.className += ' bg-red-50 border-red-200';
+      } else {
+        div.className += ' bg-yellow-50 border-yellow-200';
+      }
+      
+      div.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="text-xl">${icon}</span>
+          <div class="flex-1">
+            <div class="font-medium ${colorClass}">${name}</div>
+            ${message ? `<div class="text-sm text-gray-600 mt-1">${message}</div>` : ''}
+          </div>
+        </div>
+      `;
+      
+      testContainer.appendChild(div);
+    }
+
+    // Run tests
+    async function runTests() {
+      // Test 1: Firebase Config
+      try {
+        const { db, auth, storage } = await import('./src/utils/firebase.js');
+        if (db && auth && storage) {
+          addTest('Firebase Configuration', 'pass', 'All Firebase services initialized');
+        } else {
+          addTest('Firebase Configuration', 'fail', 'Missing Firebase services');
+        }
+      } catch (e) {
+        addTest('Firebase Configuration', 'fail', e.message);
+      }
+
+      // Test 2: Cart Service
+      try {
+        const cartService = await import('./src/utils/cartService.js');
+        if (window.cartService) {
+          addTest('Cart Service', 'pass', 'CartService available on window object');
+        } else {
+          addTest('Cart Service', 'fail', 'CartService not attached to window');
+        }
+      } catch (e) {
+        addTest('Cart Service', 'fail', e.message);
+      }
+
+      // Test 3: Product Service
+      try {
+        const productService = await import('./src/utils/productService.js');
+        if (productService.default) {
+          addTest('Product Service', 'pass', 'ProductService module loaded');
+        } else {
+          addTest('Product Service', 'fail', 'ProductService export missing');
+        }
+      } catch (e) {
+        addTest('Product Service', 'fail', e.message);
+      }
+
+      // Test 4: Auth Service
+      try {
+        const authService = await import('./src/utils/authService.js');
+        if (authService.default) {
+          addTest('Auth Service', 'pass', 'AuthService module loaded');
+        } else {
+          addTest('Auth Service', 'fail', 'AuthService export missing');
+        }
+      } catch (e) {
+        addTest('Auth Service', 'fail', e.message);
+      }
+
+      // Test 5: Order Service
+      try {
+        const orderService = await import('./src/utils/orderService.js');
+        if (orderService.default) {
+          addTest('Order Service', 'pass', 'OrderService module loaded');
+        } else {
+          addTest('Order Service', 'fail', 'OrderService export missing');
+        }
+      } catch (e) {
+        addTest('Order Service', 'fail', e.message);
+      }
+
+      // Test 6: Router
+      try {
+        const router = await import('./src/utils/router.js');
+        if (router.default) {
+          addTest('Router', 'pass', 'Router module loaded');
+        } else {
+          addTest('Router', 'fail', 'Router export missing');
+        }
+      } catch (e) {
+        addTest('Router', 'fail', e.message);
+      }
+
+      // Test 7: Helpers
+      try {
+        const helpers = await import('./src/utils/helpers.js');
+        if (helpers.formatPrice) {
+          addTest('Helpers', 'pass', 'Helper functions available');
+        } else {
+          addTest('Helpers', 'fail', 'Helper functions missing');
+        }
+      } catch (e) {
+        addTest('Helpers', 'fail', e.message);
+      }
+
+      // Test 8: Constants
+      try {
+        const constants = await import('./src/utils/constants.js');
+        if (constants.CURRENCY === 'GHS') {
+          addTest('Currency Configuration', 'pass', 'Ghana Cedis (GHS) configured');
+        } else {
+          addTest('Currency Configuration', 'fail', `Currency is ${constants.CURRENCY}, expected GHS`);
+        }
+      } catch (e) {
+        addTest('Currency Configuration', 'fail', e.message);
+      }
+
+      // Summary
+      const tests = document.querySelectorAll('#tests > div');
+      const passed = document.querySelectorAll('.pass').length;
+      const failed = document.querySelectorAll('.fail').length;
+      
+      const summary = document.createElement('div');
+      summary.className = 'mt-6 p-4 rounded-lg font-bold text-lg';
+      
+      if (failed === 0) {
+        summary.className += ' bg-green-100 text-green-800';
+        summary.textContent = `🎉 All ${passed} tests passed!`;
+      } else {
+        summary.className += ' bg-yellow-100 text-yellow-800';
+        summary.textContent = `⚠️ ${passed} passed, ${failed} failed`;
+      }
+      
+      testContainer.appendChild(summary);
+    }
+
+    // Run on load
+    runTests();
+  </script>
+</body>
+</html>

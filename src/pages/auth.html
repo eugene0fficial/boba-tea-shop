@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Boba Royal — Sign In</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ee2b6c",
+            "background-light": "#fdfbf7",
+            "background-dark": "#221016",
+            "surface-light": "#ffffff",
+            "surface-dark": "#331822",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+  
+  <!-- Normalize CSS -->
+  <link rel="stylesheet" href="../styles/normalize.css" />
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="../styles/common.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
+
+  <!-- Header -->
+  <header
+    class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
+    <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+        <a href="../../index.html" class="text-xl font-bold">Boba Royal</a>
+      </div>
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="../../index.html">Home</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="shop.html">Shop</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="about.html">About</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="contact.html">Contact</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="faq.html">FAQ</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="loyalty.html">Rewards</a>
+      </nav>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" onclick="openMobileNav()" aria-label="Open menu">
+        <span class="material-symbols-outlined text-2xl">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay md:hidden" onclick="closeMobileNav()"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer md:hidden">
+    <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+        <span class="font-bold">Boba Royal</span>
+      </div>
+      <button onclick="closeMobileNav()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close menu">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="p-4 space-y-2">
+      <a href="../../index.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Home</a>
+      <a href="shop.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Shop</a>
+      <a href="about.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">About</a>
+      <a href="contact.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Contact</a>
+      <a href="faq.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">FAQ</a>
+      <a href="loyalty.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Rewards</a>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-8 overflow-x-hidden">
+    <div class="w-full max-w-6xl flex flex-col lg:flex-row gap-8">
+
+      <!-- Left Column: Image & Copy -->
+      <div
+        class="hidden lg:flex flex-1 flex-col justify-end bg-gray-800 rounded-3xl overflow-hidden relative h-96 lg:h-auto group">
+        <!-- Background Image -->
+        <div class="animated-bg absolute inset-0 transition-transform duration-700 group-hover:scale-110"
+          style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ6hDVH9tGa0tMI5c85GIfeSTt7c3ZXgzAKJiXxXsH-3mZ6QDCZmW2aIRuvLX4WRt5cmiD33ZV8UeLNHrgwnfL5JDlxPuh9yrkJoFdU_s1ZSD_WerOCzunDZbzkJgur9lBbp0jUL6ojKcY88zttpNdnG3RgObDXhO1ZD2N2nCiSzrcREyrNYC_C336IrwDgHilTIkWmoxvKvMntgNynutwjp7NEQs6Vv7BsnklH4lge1fkaWGb8VpARsVOlbN4SY098P_sILMSHgg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        </div>
+
+        <!-- Overlay Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+
+        <!-- Content Overlay -->
+        <div class="relative p-8 text-white">
+          <span
+            class="inline-block text-xs font-bold bg-white/30 backdrop-blur px-3 py-1 rounded-full mb-4 border border-white/20">New
+            Collection</span>
+          <h2 class="text-4xl font-black mb-4 leading-tight">Brew happiness at home.</h2>
+          <p class="text-base opacity-95">Discover our premium selection of tea leaves, tapioca pearls, and syrups
+            crafted for the perfect sip.</p>
+        </div>
+      </div>
+
+      <!-- Right Column: Auth Form -->
+      <div class="flex-1 flex flex-col justify-center">
+        <div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-8 shadow-lg">
+
+          <!-- Header -->
+          <h1 class="text-3xl font-black mb-2">Welcome Back</h1>
+          <p class="text-gray-600 dark:text-gray-300 mb-8">Please enter your details to sign in.</p>
+
+          <!-- Tabs -->
+          <div class="flex gap-8 border-b border-gray-200 dark:border-gray-700 mb-8">
+            <button type="button" id="login-tab"
+              class="pb-3 text-sm font-bold text-primary border-b-2 border-primary cursor-pointer">Log In</button>
+            <button type="button" id="signup-tab"
+              class="pb-3 text-sm font-medium text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 cursor-pointer">Sign
+              Up</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="space-y-4">
+            <!-- Email -->
+            <div>
+              <label class="block text-sm font-semibold mb-2">Email Address</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-3 text-gray-400 text-xl">mail</span>
+                <input id="login-email" type="email" placeholder="hello@bobarover.com" name="email"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  required />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-sm font-semibold">Password</label>
+                <button type="button" id="forgot-password-btn" class="text-xs text-primary hover:underline">Forgot password?</button>
+              </div>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-3 text-gray-400 text-xl">lock</span>
+                <input id="login-password" type="password" placeholder="••••••••" name="password"
+                  class="w-full pl-10 pr-10 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  required />
+                <button type="button"
+                  class="material-symbols-outlined absolute right-3 top-3 text-gray-400 cursor-pointer text-xl hover:text-gray-600"
+                  onclick="togglePasswordVisibility()">visibility</button>
+              </div>
+            </div>
+
+            <!-- Sign In Button -->
+            <button type="submit"
+              class="w-full bg-primary hover:bg-primary/90 text-white py-2.5 rounded-full font-bold transition-colors mt-6">
+              Sign In
+            </button>
+          </form>
+
+          <!-- Signup Form (Hidden) -->
+          <form id="signup-form" class="space-y-4 hidden">
+            <!-- Name -->
+            <div>
+              <label class="block text-sm font-semibold mb-2">Full Name</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-3 text-gray-400 text-xl">person</span>
+                <input id="signup-name" type="text" placeholder="John Doe" name="name"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  required />
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label class="block text-sm font-semibold mb-2">Email Address</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-3 text-gray-400 text-xl">mail</span>
+                <input id="signup-email" type="email" placeholder="hello@bobarover.com" name="email"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  required />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div>
+              <label class="block text-sm font-semibold mb-2">Password</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-3 text-gray-400 text-xl">lock</span>
+                <input id="signup-password" type="password" placeholder="••••••••" name="password"
+                  class="w-full pl-10 pr-10 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  required />
+                <button type="button"
+                  class="material-symbols-outlined absolute right-3 top-3 text-gray-400 cursor-pointer text-xl hover:text-gray-600"
+                  onclick="togglePasswordVisibility('signup')">visibility</button>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+              <label class="block text-sm font-semibold mb-2">Confirm Password</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-3 text-gray-400 text-xl">lock</span>
+                <input id="signup-confirm" type="password" placeholder="••••••••" name="confirmPassword"
+                  class="w-full pl-10 pr-10 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  required />
+              </div>
+            </div>
+
+            <!-- Sign Up Button -->
+            <button type="submit"
+              class="w-full bg-primary hover:bg-primary/90 text-white py-2.5 rounded-full font-bold transition-colors mt-6">
+              Create Account
+            </button>
+          </form>
+
+          <!-- OR Continue With -->
+          <div class="my-6">
+            <div class="relative">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span class="px-2 bg-surface-light dark:bg-surface-dark text-gray-600 dark:text-gray-400">OR CONTINUE
+                  WITH</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Buttons -->
+          <div class="flex gap-3">
+            <button
+              class="flex-1 flex items-center justify-center gap-2 py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#EA4335"
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                <path fill="#34A853"
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                <path fill="#FBBC05"
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                <path fill="#4285F4"
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+              </svg>
+              Google
+            </button>
+            <button
+              class="flex-1 flex items-center justify-center gap-2 py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+              </svg>
+              Apple
+            </button>
+          </div>
+
+          <!-- Toggle Form Link -->
+          <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
+            <span id="toggle-text">Don't have an account?</span>
+            <button type="button" id="toggle-form" class="text-primary font-bold hover:underline ml-1">Sign Up</button>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgot-password-modal" class="fixed inset-0 z-[100] hidden" aria-labelledby="forgot-password-title" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-black/40" data-close-forgot-password></div>
+    <div class="relative min-h-full flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-2xl border border-gray-200 dark:border-gray-700">
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div>
+            <h2 id="forgot-password-title" class="text-xl font-black">Reset your password</h2>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Enter the email you used to create the account.</p>
+          </div>
+          <button type="button" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close" data-close-forgot-password>
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <form id="forgot-password-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold mb-2">Email Address</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-3 text-gray-400 text-xl">mail</span>
+              <input id="forgot-password-email" type="email" placeholder="you@example.com" required
+                class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50" />
+            </div>
+          </div>
+
+          <div id="forgot-password-message" class="text-sm hidden"></div>
+
+          <button type="submit" id="forgot-password-send-btn"
+            class="w-full bg-primary hover:bg-primary/90 text-white py-2.5 rounded-full font-bold transition-colors">
+            Send verification link
+          </button>
+
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            You’ll receive an email with a secure verification link to set a new password.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 dark:border-gray-800 mt-12">
+    <div class="max-w-[1440px] mx-auto px-4 md:px-10 py-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-gray-600 dark:text-gray-400">© 2024 Boba Royal. All rights reserved.</p>
+        <div class="flex gap-6 text-sm text-gray-600 dark:text-gray-400">
+          <a href="#" class="hover:text-primary">Privacy Policy</a>
+          <a href="#" class="hover:text-primary">Terms of Service</a>
+          <a href="#" class="hover:text-primary">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Script -->
+  <script>
+    // Toggle between Login and Signup (non-module to ensure it always works)
+    const loginTab = document.getElementById('login-tab');
+    const signupTab = document.getElementById('signup-tab');
+    const domLoginForm = document.getElementById('login-form');
+    const domSignupForm = document.getElementById('signup-form');
+    const toggleBtn = document.getElementById('toggle-form');
+    const toggleText = document.getElementById('toggle-text');
+    let isLoginMode = true;
+
+    function ensureMessageContainer(form, id) {
+      let container = document.getElementById(id);
+      if (!container) {
+        container = document.createElement('div');
+        container.id = id;
+        container.className = 'text-sm mt-3 hidden';
+        form.appendChild(container);
+      }
+      return container;
+    }
+
+    function showFallbackMessage(message) {
+      const loginMessage = ensureMessageContainer(domLoginForm, 'login-message');
+      const signupMessage = ensureMessageContainer(domSignupForm, 'signup-message');
+
+      loginMessage.textContent = message;
+      signupMessage.textContent = message;
+      loginMessage.classList.remove('hidden');
+      signupMessage.classList.remove('hidden');
+      loginMessage.classList.add('text-red-600');
+      signupMessage.classList.add('text-red-600');
+    }
+
+    function switchToLogin() {
+      isLoginMode = true;
+      domLoginForm.classList.remove('hidden');
+      domSignupForm.classList.add('hidden');
+      loginTab.classList.add('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+      loginTab.classList.remove('text-gray-500', 'font-medium');
+      signupTab.classList.remove('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+      signupTab.classList.add('text-gray-500', 'font-medium');
+      toggleText.textContent = "Don't have an account?";
+      toggleBtn.textContent = 'Sign Up';
+    }
+
+    function switchToSignup() {
+      isLoginMode = false;
+      domLoginForm.classList.add('hidden');
+      domSignupForm.classList.remove('hidden');
+      signupTab.classList.add('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+      signupTab.classList.remove('text-gray-500', 'font-medium');
+      loginTab.classList.remove('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+      loginTab.classList.add('text-gray-500', 'font-medium');
+      toggleText.textContent = 'Already have an account?';
+      toggleBtn.textContent = 'Log In';
+    }
+
+    loginTab.addEventListener('click', switchToLogin);
+    signupTab.addEventListener('click', switchToSignup);
+    toggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (isLoginMode) {
+        switchToSignup();
+      } else {
+        switchToLogin();
+      }
+    });
+
+    window.togglePasswordVisibility = function (form = 'login', evt) {
+      const inputId = form === 'login' ? 'login-password' : 'signup-password';
+      const input = document.getElementById(inputId);
+      const icon = evt?.currentTarget || window.event?.target;
+      if (!input || !icon) return;
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    };
+
+    // Fallback if module script fails to load (e.g., running from file:// or blocked modules)
+    setTimeout(() => {
+      if (window.__authModuleReady !== true) {
+        showFallbackMessage('Auth service failed to load. Please run this site from a local server and ensure Firebase configuration is valid.');
+      }
+    }, 800);
+  </script>
+
+  <script type="module">
+    import authService from '../utils/authService.js';
+
+    window.__authModuleReady = true;
+
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+
+    // Forgot password modal
+    const forgotBtn = document.getElementById('forgot-password-btn');
+    const forgotModal = document.getElementById('forgot-password-modal');
+    const forgotForm = document.getElementById('forgot-password-form');
+    const forgotEmail = document.getElementById('forgot-password-email');
+    const forgotSendBtn = document.getElementById('forgot-password-send-btn');
+    const forgotMsg = document.getElementById('forgot-password-message');
+
+    function setForgotMessage(text, type = 'error') {
+      if (!forgotMsg) return;
+      forgotMsg.textContent = text;
+      forgotMsg.classList.remove('hidden', 'text-red-600', 'text-green-600');
+      forgotMsg.classList.add(type === 'success' ? 'text-green-600' : 'text-red-600');
+    }
+
+    function openForgotModal(prefillEmail) {
+      if (!forgotModal) return;
+      forgotModal.classList.remove('hidden');
+      forgotMsg?.classList.add('hidden');
+      if (forgotEmail) {
+        forgotEmail.value = prefillEmail || document.getElementById('login-email')?.value || '';
+        forgotEmail.focus();
+      }
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeForgotModal() {
+      if (!forgotModal) return;
+      forgotModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      forgotSendBtn && (forgotSendBtn.disabled = false);
+      forgotSendBtn && (forgotSendBtn.textContent = 'Send verification link');
+    }
+
+    forgotBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      openForgotModal();
+    });
+
+    forgotModal?.querySelectorAll('[data-close-forgot-password]')?.forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeForgotModal();
+      });
+    });
+
+    forgotForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = forgotEmail?.value?.trim();
+      if (!email) {
+        setForgotMessage('Please enter your email address.');
+        return;
+      }
+
+      forgotSendBtn.disabled = true;
+      forgotSendBtn.textContent = 'Sending...';
+
+      // Ensure the reset email brings the user back to our in-app reset page
+      const continueUrl = new URL('reset-password.html', window.location.href).toString();
+      const result = await authService.sendPasswordResetEmail(email, continueUrl);
+
+      if (result.success) {
+        setForgotMessage(result.message, 'success');
+        forgotSendBtn.textContent = 'Sent';
+      } else {
+        setForgotMessage(result.error || 'Failed to send reset email.');
+        forgotSendBtn.disabled = false;
+        forgotSendBtn.textContent = 'Send verification link';
+      }
+    });
+
+    const loginButton = loginForm.querySelector('button[type="submit"]');
+    const signupButton = signupForm.querySelector('button[type="submit"]');
+
+    const loginMessage = document.getElementById('login-message') || (() => {
+      const el = document.createElement('div');
+      el.id = 'login-message';
+      el.className = 'text-sm mt-3 hidden';
+      loginForm.appendChild(el);
+      return el;
+    })();
+
+    const signupMessage = document.getElementById('signup-message') || (() => {
+      const el = document.createElement('div');
+      el.id = 'signup-message';
+      el.className = 'text-sm mt-3 hidden';
+      signupForm.appendChild(el);
+      return el;
+    })();
+
+    const loginInputs = {
+      email: document.getElementById('login-email'),
+      password: document.getElementById('login-password'),
+    };
+
+    const signupInputs = {
+      name: document.getElementById('signup-name'),
+      email: document.getElementById('signup-email'),
+      password: document.getElementById('signup-password'),
+      confirm: document.getElementById('signup-confirm'),
+    };
+
+    const loginState = { email: '', password: '' };
+    const signupState = { name: '', email: '', password: '', confirm: '' };
+
+    function renderLoginInputs() {
+      loginInputs.email.value = loginState.email;
+      loginInputs.password.value = loginState.password;
+    }
+
+    function renderSignupInputs() {
+      signupInputs.name.value = signupState.name;
+      signupInputs.email.value = signupState.email;
+      signupInputs.password.value = signupState.password;
+      signupInputs.confirm.value = signupState.confirm;
+    }
+
+    function resetLoginState() {
+      loginState.email = '';
+      loginState.password = '';
+      renderLoginInputs();
+    }
+
+    function resetSignupState() {
+      signupState.name = '';
+      signupState.email = '';
+      signupState.password = '';
+      signupState.confirm = '';
+      renderSignupInputs();
+    }
+
+    function resetMessages() {
+      hideMessage(loginMessage);
+      hideMessage(signupMessage);
+    }
+
+    function setLoading(button, isLoading, label) {
+      button.disabled = isLoading;
+      button.textContent = isLoading ? label : button.dataset.defaultLabel;
+    }
+
+    loginButton.dataset.defaultLabel = loginButton.textContent;
+    signupButton.dataset.defaultLabel = signupButton.textContent;
+
+    Object.entries(loginInputs).forEach(([key, input]) => {
+      input.addEventListener('input', () => {
+        loginState[key] = input.value;
+        resetMessages();
+      });
+    });
+
+    Object.entries(signupInputs).forEach(([key, input]) => {
+      input.addEventListener('input', () => {
+        signupState[key] = input.value;
+        resetMessages();
+      });
+    });
+
+    // Clear stale state on initial load and when returning to the page
+    function clearAllState() {
+      resetLoginState();
+      resetSignupState();
+      resetMessages();
+      setLoading(loginButton, false, 'Signing in...');
+      setLoading(signupButton, false, 'Creating account...');
+    }
+
+    clearAllState();
+    window.addEventListener('pageshow', () => clearAllState());
+
+    let isActive = true;
+    window.addEventListener('beforeunload', () => {
+      isActive = false;
+    });
+
+    function showMessage(el, message, isError = false) {
+      el.textContent = message;
+      el.classList.remove('hidden');
+      el.classList.toggle('text-red-600', isError);
+      el.classList.toggle('text-green-600', !isError);
+    }
+
+    function hideMessage(el) {
+      el.classList.add('hidden');
+      el.textContent = '';
+    }
+
+    function getRedirectUrl() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirect = urlParams.get('redirect');
+      return redirect ? decodeURIComponent(redirect) : 'shop.html';
+    }
+
+    // Guard: missing Firebase config
+    if (window.__firebaseConfigured === false) {
+      showMessage(loginMessage, 'Firebase is not configured. Update Firebase config values and reload.', true);
+      showMessage(signupMessage, 'Firebase is not configured. Update Firebase config values and reload.', true);
+      loginButton.disabled = true;
+      signupButton.disabled = true;
+    }
+
+    // Login handler
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMessage(loginMessage);
+
+      const email = loginState.email.trim().toLowerCase();
+      const password = loginState.password;
+
+      if (!email || !password) {
+        showMessage(loginMessage, 'Please enter your email and password.', true);
+        return;
+      }
+
+      setLoading(loginButton, true, 'Signing in...');
+
+      let result = await authService.signIn(email, password);
+
+      // Auto-create admin account if it doesn't exist
+      if (!result.success && email === 'admin@bobaroyal.com') {
+        console.log('Admin login failed, attempting to create admin account...');
+        const signupResult = await authService.signUp(email, password, 'Admin');
+        if (signupResult.success) {
+          console.log('Admin account created successfully');
+          result = signupResult; // Use the success result
+        }
+      }
+
+      if (!isActive) return;
+      if (!result.success) {
+        setLoading(loginButton, false, 'Signing in...');
+        showMessage(loginMessage, result.error, true);
+        return;
+      }
+
+      resetLoginState();
+      resetMessages();
+      setLoading(loginButton, false, 'Signing in...');
+
+      const user = result.user;
+      if (user && user.email === 'admin@bobaroyal.com') {
+        window.location.assign('admin.html');
+      } else {
+        window.location.assign(getRedirectUrl());
+      }
+    });
+
+    // Signup handler
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMessage(signupMessage);
+
+      const name = signupState.name.trim();
+      const email = signupState.email.trim().toLowerCase();
+      const password = signupState.password;
+      const confirm = signupState.confirm;
+
+      if (!name || !email || !password || !confirm) {
+        showMessage(signupMessage, 'Please complete all fields.', true);
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage(signupMessage, 'Password must be at least 6 characters.', true);
+        return;
+      }
+
+      if (password !== confirm) {
+        showMessage(signupMessage, 'Passwords do not match.', true);
+        return;
+      }
+
+      setLoading(signupButton, true, 'Creating account...');
+
+      const result = await authService.signUp(email, password, name);
+      if (!isActive) return;
+      if (!result.success) {
+        setLoading(signupButton, false, 'Creating account...');
+        showMessage(signupMessage, result.error, true);
+        return;
+      }
+
+      resetSignupState();
+      resetMessages();
+      setLoading(signupButton, false, 'Creating account...');
+      window.location.assign(getRedirectUrl());
+    });
+
+    // Mobile Navigation
+    function openMobileNav() {
+      document.getElementById('mobile-nav-overlay').classList.add('active');
+      document.getElementById('mobile-nav-drawer').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      document.getElementById('mobile-nav-overlay').classList.remove('active');
+      document.getElementById('mobile-nav-drawer').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Make functions globally accessible
+    window.openMobileNav = openMobileNav;
+    window.closeMobileNav = closeMobileNav;
+  </script>
+
+</body>
+
+</html>

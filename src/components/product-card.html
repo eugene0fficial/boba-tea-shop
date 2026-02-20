@@ -1,0 +1,132 @@
+<!-- ========================================
+     PRODUCT CARD COMPONENT
+     Reusable card for displaying products
+     Features:
+     - Image gallery
+     - Price display
+     - Rating badge
+     - Add to cart button
+     - Responsive sizing
+     - Hover effects
+     ======================================== -->
+
+<template id="product-card-template">
+  <div class="group flex flex-col gap-3 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/10">
+    
+    <!-- Product Image -->
+    <div class="relative w-full aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+      <div 
+        class="w-full h-full bg-center bg-cover group-hover:scale-110 transition-transform duration-500" 
+        data-image-url=""
+      ></div>
+      
+      <!-- Badge -->
+      <div class="absolute top-2 left-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded" data-badge="">
+        Best Seller
+      </div>
+      
+      <!-- Add to Cart Button (Hidden until hover) -->
+      <button class="absolute bottom-3 right-3 bg-surface-light dark:bg-gray-900 text-primary p-2 rounded-full shadow-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-primary hover:text-white">
+        <span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+      </button>
+    </div>
+
+    <!-- Product Info -->
+    <div>
+      <!-- Title and Price -->
+      <div class="flex justify-between items-start">
+        <h3 class="text-lg font-bold text-text-primary dark:text-white leading-tight" data-product-name="">
+          Product Name
+        </h3>
+        <span class="font-bold text-primary" data-product-price="">₵0.00</span>
+      </div>
+      
+      <!-- Description -->
+      <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-product-desc="">
+        Product description
+      </p>
+
+      <!-- Rating (Optional) -->
+      <div class="flex items-center gap-1 mt-2" data-rating-section="">
+        <span class="material-symbols-outlined text-[16px] text-amber-400 fill-current">star</span>
+        <span class="text-xs font-bold text-text-primary dark:text-white" data-rating="">4.5</span>
+        <span class="text-xs text-gray-400" data-review-count="">(240)</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+/**
+ * ProductCard Component
+ * Handles individual product card functionality
+ */
+class ProductCard {
+  constructor(data = {}) {
+    this.data = data;
+    this.template = document.querySelector('#product-card-template');
+    this.element = null;
+  }
+
+  /**
+   * Render the product card with data
+   * @param {Object} productData - Product information
+   * @returns {HTMLElement} - The rendered card element
+   */
+  render(productData = this.data) {
+    if (!this.template) {
+      console.error('ProductCard template not found');
+      return null;
+    }
+
+    // Clone template
+    this.element = this.template.content.cloneNode(true);
+    const cardElement = this.element.querySelector('[data-image-url]').parentElement.parentElement;
+
+    // Populate data
+    if (productData.imageUrl) {
+      this.element.querySelector('[data-image-url]').style.backgroundImage = 
+        `url('${productData.imageUrl}')`;
+    }
+
+    if (productData.badge) {
+      this.element.querySelector('[data-badge]').textContent = productData.badge;
+    }
+
+    if (productData.name) {
+      this.element.querySelector('[data-product-name]').textContent = productData.name;
+    }
+
+    if (productData.price) {
+      this.element.querySelector('[data-product-price]').textContent = `$${productData.price}`;
+    }
+
+    if (productData.description) {
+      this.element.querySelector('[data-product-desc]').textContent = productData.description;
+    }
+
+    // Handle rating if provided
+    if (productData.rating) {
+      this.element.querySelector('[data-rating]').textContent = productData.rating;
+      this.element.querySelector('[data-review-count]').textContent = 
+        `(${productData.reviewCount || 0})`;
+    } else {
+      this.element.querySelector('[data-rating-section]').style.display = 'none';
+    }
+
+    return this.element;
+  }
+
+  /**
+   * Add event listener for add to cart
+   */
+  onAddToCart(callback) {
+    if (this.element) {
+      const button = this.element.querySelector('button');
+      if (button) {
+        button.addEventListener('click', callback);
+      }
+    }
+  }
+}
+</script>

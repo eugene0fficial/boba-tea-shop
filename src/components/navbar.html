@@ -1,0 +1,198 @@
+<!-- ========================================
+     NAVBAR COMPONENT
+     Main navigation bar with logo, nav links, search, and actions
+     Features:
+     - Responsive design (desktop & mobile)
+     - Search functionality
+     - User menu
+     - Shopping cart with badge
+     - Dark mode support
+     - Active route indicators
+     ======================================== -->
+
+<template id="navbar-template">
+  <header class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark">
+    <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
+      
+      <!-- Logo Section -->
+      <a href="#/home" data-route="/home" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+        <h1 class="text-xl font-bold tracking-tight text-text-primary dark:text-white">Boba Royal</h1>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a 
+          data-route="/home" 
+          href="#/home" 
+          class="text-sm font-medium hover:text-primary transition-colors"
+        >
+          Home
+        </a>
+        <a 
+          data-route="/shop" 
+          href="#/shop" 
+          class="text-sm font-medium hover:text-primary transition-colors"
+        >
+          Shop
+        </a>
+        <a 
+          data-route="/product" 
+          href="#/product" 
+          class="text-sm font-medium hover:text-primary transition-colors"
+        >
+          Products
+        </a>
+        <a 
+          data-route="/cart" 
+          href="#/cart" 
+          class="text-sm font-medium hover:text-primary transition-colors"
+        >
+          Cart
+        </a>
+      </nav>
+
+      <!-- Actions Section -->
+      <div class="flex items-center gap-4">
+        
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden lg:flex items-center bg-background-light dark:bg-background-dark rounded-full px-3 py-2 w-64 border border-transparent focus-within:border-primary/50 transition-all">
+          <span class="material-symbols-outlined text-gray-400 text-xl">search</span>
+          <input 
+            class="bg-transparent border-none focus:ring-0 text-sm w-full text-text-primary dark:text-white placeholder-gray-400" 
+            placeholder="Search ingredients..." 
+            type="text"
+            name="search"
+            id="search-navbar"
+          />
+        </div>
+
+        <!-- Search Button (Mobile) -->
+        <button class="p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors lg:hidden">
+          <span class="material-symbols-outlined">search</span>
+        </button>
+
+        <!-- User Profile Button -->
+        <button class="p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors">
+          <span class="material-symbols-outlined">person</span>
+        </button>
+
+        <!-- Shopping Cart Button with Badge -->
+        <a 
+          data-route="/cart" 
+          href="#/cart" 
+          class="relative p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors group"
+        >
+          <span class="material-symbols-outlined group-hover:text-primary transition-colors">shopping_cart</span>
+          
+          <!-- Cart Badge with Animation -->
+          <span class="absolute top-1 right-1 flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </header>
+</template>
+
+<!-- ===== STYLES FOR ACTIVE LINKS ===== -->
+<style>
+  /**
+   * Active link styling
+   * Applied when a link matches the current route
+   */
+  a[data-route].active {
+    @apply text-primary font-semibold;
+  }
+
+  a[data-route].active::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background-color: currentColor;
+    margin-top: 4px;
+  }
+
+  /* Underline animation for active links */
+  a[data-route] {
+    position: relative;
+  }
+
+  a[data-route]::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: currentColor;
+    transition: width 0.3s ease;
+  }
+
+  a[data-route]:hover::after {
+    width: 100%;
+  }
+
+  a[data-route].active::after {
+    width: 100%;
+  }
+</style>
+
+<script>
+/**
+ * Navbar Component
+ * Manages main navigation functionality with router integration
+ */
+class Navbar {
+  constructor() {
+    this.template = document.querySelector('#navbar-template');
+    this.init();
+  }
+
+  init() {
+    if (this.template) {
+      // Listen for route changes to update active states
+      window.addEventListener('routeChange', (e) => {
+        this.updateActiveLink(e.detail.path);
+      });
+
+      // Initial active link setup
+      this.updateActiveLink(window.location.hash.substring(1) || '/home');
+
+      console.log('Navbar initialized with routing');
+    }
+  }
+
+  /**
+   * Update active link based on current route
+   * @param {string} currentPath - Current route path
+   */
+  updateActiveLink(currentPath) {
+    // Get all nav links
+    const navLinks = document.querySelectorAll('a[data-route]');
+    
+    navLinks.forEach(link => {
+      const linkRoute = link.getAttribute('data-route');
+      
+      if (linkRoute === currentPath.toLowerCase()) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.classList.remove('active');
+        link.setAttribute('aria-current', 'false');
+      }
+    });
+  }
+}
+
+// Auto-initialize if DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    new Navbar();
+  });
+} else {
+  new Navbar();
+}
+</script>

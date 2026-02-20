@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description" content="Frequently Asked Questions about Boba Royal orders, products, and shipping." />
+    <title>FAQ - Boba Royal</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- CSS -->
+    <link href="../styles/normalize.css" rel="stylesheet" />
+    <link href="../styles/variables.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee2b6c",
+                        "background-light": "#fdfbf7",
+                        "background-dark": "#221016",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#331822",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary .expand-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
+
+    <!-- Navigation -->
+    <header
+        class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
+        <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+                <a href="../../index.html" class="text-xl font-bold tracking-tight text-[#181113] dark:text-white">Boba
+                    Royal</a>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a class="hover:text-primary transition-colors" href="../../index.html">Home</a>
+                <a class="hover:text-primary transition-colors" href="shop.html">Shop</a>
+                <a class="hover:text-primary transition-colors" href="about.html">About</a>
+                <a class="hover:text-primary transition-colors" href="contact.html">Contact</a>
+                <a class="text-primary font-bold" href="faq.html">FAQ</a>
+                <a class="hover:text-primary transition-colors" href="loyalty.html">Rewards</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-4">
+                <a href="cart.html"
+                    class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors relative">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    <span id="cart-badge"
+                        class="absolute top-0 right-0 bg-primary text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+                </a>
+                <a href="auth.html" class="hidden sm:flex p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" onclick="openMobileNav()" aria-label="Open menu">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-nav-overlay" class="mobile-nav-overlay md:hidden" onclick="closeMobileNav()"></div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer md:hidden">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+                <span class="font-bold">Boba Royal</span>
+            </div>
+            <button onclick="closeMobileNav()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="p-4 space-y-2">
+            <a href="../../index.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Home</a>
+            <a href="shop.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Shop</a>
+            <a href="about.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">About</a>
+            <a href="contact.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Contact</a>
+            <a href="faq.html" class="block px-4 py-3 rounded-lg bg-primary/10 text-primary font-medium">FAQ</a>
+            <a href="loyalty.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Rewards</a>
+            <hr class="my-4 border-gray-200 dark:border-gray-700">
+            <a href="auth.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-20">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">How can we help?</h1>
+            <p class="text-gray-600 dark:text-gray-400">Everything you need to know about our royal ingredients.</p>
+        </div>
+
+        <!-- FAQ Search (Simplified UI) -->
+        <div class="relative mb-12">
+            <input type="text" placeholder="Search for answers..." name="search" id="search-faq"
+                class="w-full h-14 pl-12 pr-4 bg-white dark:bg-surface-dark border-transparent rounded-2xl shadow-sm focus:ring-primary focus:border-primary transition-all" />
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+        </div>
+
+        <!-- FAQ Categories -->
+        <div class="space-y-6">
+            <h2 class="text-xl font-bold border-l-4 border-primary pl-4 mb-4">Ordering & Shipping</h2>
+            <div class="space-y-4">
+                <details
+                    class="group bg-white dark:bg-surface-dark rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-all hover:shadow-md">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-bold">How long does shipping take?</span>
+                        <span class="material-symbols-outlined expand-icon transition-transform">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Standard shipping takes 3-5 business days within the USA. International shipping varies by
+                        location but typically takes 10-14 days. All orders include royal tracking!
+                    </div>
+                </details>
+
+                <details
+                    class="group bg-white dark:bg-surface-dark rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-all hover:shadow-md">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-bold">Do you offer free shipping?</span>
+                        <span class="material-symbols-outlined expand-icon transition-transform">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Yes! All orders over ₵60 qualify for free standard shipping. Use code FREESHIP at checkout if it
+                        doesn't apply automatically.
+                    </div>
+                </details>
+            </div>
+
+            <h2 class="text-xl font-bold border-l-4 border-primary pl-4 mb-4 pt-8">Ingredients & Quality</h2>
+            <div class="space-y-4">
+                <details
+                    class="group bg-white dark:bg-surface-dark rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-all hover:shadow-md">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-bold">Are your pearls vegan?</span>
+                        <span class="material-symbols-outlined expand-icon transition-transform">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Absolutely. Our core tapioca pearls are made from tapioca starch, water, and brown sugar. We
+                        don't use any gelatin or honey in our standard pearls.
+                    </div>
+                </details>
+
+                <details
+                    class="group bg-white dark:bg-surface-dark rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-all hover:shadow-md">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-bold">Where are your tea leaves from?</span>
+                        <span class="material-symbols-outlined expand-icon transition-transform">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Our tea leaves are sourced from sustainable gardens in Uji (Japan), Alishan (Taiwan), and Assam
+                        (India). We only select top-tier grades for home brewing.
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-20 p-8 bg-primary/5 dark:bg-primary/10 rounded-3xl text-center border border-primary/10">
+            <h3 class="text-xl font-bold mb-2">Still have questions?</h3>
+            <p class="text-sm text-gray-500 mb-6">Our royal guard is ready to help you through the pearl-cooking
+                process.</p>
+            <a href="contact.html"
+                class="inline-block bg-primary text-white px-8 py-3 rounded-xl font-bold hover:scale-105 transition-transform">Contact
+                Support</a>
+        </div>
+    </main>
+
+    <footer class="py-10 text-center text-xs text-gray-400">
+        &copy; 2024 Boba Royal. FAQ Section.
+    </footer>
+
+    <script src="../utils/cartService.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const updateCartBadge = () => {
+                const cart = cartService.getCart();
+                const badge = document.getElementById('cart-badge');
+                const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+                if (count > 0) { badge.textContent = count; badge.classList.remove('hidden'); }
+                else { badge.classList.add('hidden'); }
+            };
+            updateCartBadge();
+            cartService.subscribe(updateCartBadge);
+        });
+
+        // Mobile Navigation
+        function openMobileNav() {
+            document.getElementById('mobile-nav-overlay').classList.add('active');
+            document.getElementById('mobile-nav-drawer').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileNav() {
+            document.getElementById('mobile-nav-overlay').classList.remove('active');
+            document.getElementById('mobile-nav-drawer').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+
+</html>

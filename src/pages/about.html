@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description"
+        content="About Boba Royal - Our story, mission, and the team behind the best boba ingredients." />
+    <title>About Us - Boba Royal</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- CSS -->
+    <link href="../styles/normalize.css" rel="stylesheet" />
+    <link href="../styles/variables.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee2b6c",
+                        "background-light": "#fdfbf7",
+                        "background-dark": "#221016",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#331822",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+        body {
+            transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
+        }
+    </style>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
+
+    <!-- Navigation -->
+    <header
+        class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
+        <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+                <a href="../../index.html" class="text-xl font-bold tracking-tight text-[#181113] dark:text-white">Boba
+                    Royal</a>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a class="hover:text-primary transition-colors" href="../../index.html">Home</a>
+                <a class="hover:text-primary transition-colors" href="shop.html">Shop</a>
+                <a class="text-primary font-bold" href="about.html">About</a>
+                <a class="hover:text-primary transition-colors" href="contact.html">Contact</a>
+                <a class="hover:text-primary transition-colors" href="faq.html">FAQ</a>
+                <a class="hover:text-primary transition-colors" href="loyalty.html">Rewards</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-4">
+                <a href="cart.html"
+                    class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors relative">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    <span id="cart-badge"
+                        class="absolute top-0 right-0 bg-primary text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+                </a>
+                <a href="auth.html" class="hidden sm:flex p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" onclick="openMobileNav()" aria-label="Open menu">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-nav-overlay" class="mobile-nav-overlay md:hidden" onclick="closeMobileNav()"></div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer md:hidden">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+                <span class="font-bold">Boba Royal</span>
+            </div>
+            <button onclick="closeMobileNav()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="p-4 space-y-2">
+            <a href="../../index.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Home</a>
+            <a href="shop.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Shop</a>
+            <a href="about.html" class="block px-4 py-3 rounded-lg bg-primary/10 text-primary font-medium">About</a>
+            <a href="contact.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Contact</a>
+            <a href="faq.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">FAQ</a>
+            <a href="loyalty.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Rewards</a>
+            <hr class="my-4 border-gray-200 dark:border-gray-700">
+            <a href="auth.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-20 px-4 md:px-10 max-w-7xl mx-auto text-center">
+        <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4 block">Our Story</span>
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">Brewing Joy One Cup <br
+                class="hidden md:block" /> at a Time</h1>
+        <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
+            Founded in 2023, Boba Royal started with a simple obsession: finding the perfect, bouncy tapioca pearl.
+            Today, we bring premium boba ingredients to homes across the world.
+        </p>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="py-16 bg-white dark:bg-surface-dark">
+        <div class="px-4 md:px-10 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative rounded-3xl overflow-hidden aspect-square md:aspect-video shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1558857563-b371f30ca6a3?w=800&q=80"
+                        alt="Boba tea making" class="w-full h-full object-cover" />
+                </div>
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold">Our Mission</h2>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                        We believe that high-quality boba shouldn't be limited to specialty shops. Our mission is to
+                        empower everyone to brew authentic, delicious, and fun boba tea in their own kitchen using
+                        professional-grade ingredients.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div>
+                            <span class="material-symbols-outlined text-primary mb-2">verified</span>
+                            <h4 class="font-bold mb-1">Authenticity</h4>
+                            <p class="text-sm text-gray-500">Sourced directly from Taiwan for traditional flavor.</p>
+                        </div>
+                        <div>
+                            <span class="material-symbols-outlined text-primary mb-2">eco</span>
+                            <h4 class="font-bold mb-1">Quality</h4>
+                            <p class="text-sm text-gray-500">Natural ingredients without compromise.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 px-4 md:px-10 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Meet Our Boba Enthusiasts</h2>
+            <p class="text-gray-600 dark:text-gray-400">The people behind the pearls.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center group">
+                <div
+                    class="w-full aspect-square bg-gray-200 dark:bg-gray-800 rounded-3xl mb-4 overflow-hidden relative border-2 border-transparent group-hover:border-primary transition-all">
+                    <img src="https://i.pravatar.cc/300?u=1" alt="Team member"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" />
+                </div>
+                <h4 class="font-bold">Alex Chen</h4>
+                <p class="text-sm text-gray-500 lowercase">Founder & CEO</p>
+            </div>
+            <div class="text-center group">
+                <div
+                    class="w-full aspect-square bg-gray-200 dark:bg-gray-800 rounded-3xl mb-4 overflow-hidden relative border-2 border-transparent group-hover:border-primary transition-all">
+                    <img src="https://i.pravatar.cc/300?u=2" alt="Team member"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" />
+                </div>
+                <h4 class="font-bold">Sarah Williams</h4>
+                <p class="text-sm text-gray-500 lowercase">Product Specialist</p>
+            </div>
+            <div class="text-center group">
+                <div
+                    class="w-full aspect-square bg-gray-200 dark:bg-gray-800 rounded-3xl mb-4 overflow-hidden relative border-2 border-transparent group-hover:border-primary transition-all">
+                    <img src="https://i.pravatar.cc/300?u=3" alt="Team member"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" />
+                </div>
+                <h4 class="font-bold">Mike Johnson</h4>
+                <p class="text-sm text-gray-500 lowercase">Operations Head</p>
+            </div>
+            <div class="text-center group">
+                <div
+                    class="w-full aspect-square bg-gray-200 dark:bg-gray-800 rounded-3xl mb-4 overflow-hidden relative border-2 border-transparent group-hover:border-primary transition-all">
+                    <img src="https://i.pravatar.cc/300?u=4" alt="Team member"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" />
+                </div>
+                <h4 class="font-bold">Eva Lee</h4>
+                <p class="text-sm text-gray-500 lowercase">Community Lead</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="bg-surface-light dark:bg-surface-dark py-16 px-4 md:px-10 border-t border-[#f4f0f2] dark:border-[#4a2e36]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-6">
+                    <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+                    <span class="text-lg font-bold">Boba Royal</span>
+                </div>
+                <p class="text-gray-500 text-sm max-w-sm">Premium boba tea ingredients for the ultimate home-brewed
+                    experience. Authentically sourced, royal approved.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Links</h4>
+                <ul class="space-y-4 text-sm text-gray-500">
+                    <li><a href="../../index.html" class="hover:text-primary transition-colors">Home</a></li>
+                    <li><a href="shop.html" class="hover:text-primary transition-colors">Shop</a></li>
+                    <li><a href="loyalty.html" class="hover:text-primary transition-colors">Rewards</a></li>
+                    <li><a href="faq.html" class="hover:text-primary transition-colors">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-500">
+                    <li>hello@bobaroyal.com</li>
+                    <li>1-800-BOBA-TEAM</li>
+                    <li><a href="contact.html" class="hover:text-primary transition-colors">Locations</a></li>
+                </ul>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto mt-16 pt-8 border-t border-gray-100 dark:border-gray-800 text-center text-xs text-gray-400">
+            &copy; 2024 Boba Royal. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="../utils/cartService.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update cart badge
+            const updateCartBadge = () => {
+                const cart = cartService.getCart();
+                const badge = document.getElementById('cart-badge');
+                const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            };
+
+            updateCartBadge();
+            cartService.subscribe(updateCartBadge);
+        });
+
+        // Mobile Navigation
+        function openMobileNav() {
+            document.getElementById('mobile-nav-overlay').classList.add('active');
+            document.getElementById('mobile-nav-drawer').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileNav() {
+            document.getElementById('mobile-nav-overlay').classList.remove('active');
+            document.getElementById('mobile-nav-drawer').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+
+</html>

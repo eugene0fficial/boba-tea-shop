@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Boba Royal — Profile</title>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Normalize CSS -->
+  <link rel="stylesheet" href="../styles/normalize.css" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ee2b6c",
+            "background-light": "#fdfbf7",
+            "background-dark": "#221016",
+            "surface-light": "#ffffff",
+            "surface-dark": "#331822",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="../styles/common.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#181113] dark:text-white">
+  <div class="flex min-h-screen flex-col lg:flex-row overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-[280px] bg-surface-light dark:bg-surface-dark border-b lg:border-b-0 lg:border-r border-[#f4f0f2] dark:border-[#4a2e36] flex flex-col">
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-6">
+          <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+          <a href="../../index.html" class="text-xl font-bold tracking-tight">Boba Royal</a>
+        </div>
+
+        <div class="flex flex-col gap-6">
+          <div class="flex gap-3 items-center">
+            <div id="avatar-small" class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-primary/20 flex items-center justify-center text-xs font-bold text-white bg-primary">BR</div>
+            <div class="flex flex-col overflow-hidden">
+              <h1 id="user-name-small" class="text-sm font-bold leading-normal truncate">Loading...</h1>
+              <p id="user-email-small" class="text-xs font-normal leading-normal truncate text-gray-500 dark:text-white/60">Loading...</p>
+            </div>
+          </div>
+
+          <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary/10 text-primary" href="#profile">
+              <span class="material-symbols-outlined filled">person</span>
+              <p class="text-sm font-semibold leading-normal">Profile</p>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-background-light dark:hover:bg-white/5 transition-colors" href="#orders">
+              <span class="material-symbols-outlined">shopping_bag</span>
+              <p class="text-sm font-medium leading-normal">My Orders</p>
+            </a>
+            <button id="sign-out-btn" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-background-light dark:hover:bg-white/5 transition-colors" type="button">
+              <span class="material-symbols-outlined">logout</span>
+              <p class="text-sm font-medium leading-normal">Sign Out</p>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="mt-auto p-6 border-t border-[#f4f0f2] dark:border-[#4a2e36]">
+        <button class="w-full flex items-center justify-center rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity" type="button">
+          Edit Profile
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark">
+      <div class="max-w-[1000px] mx-auto py-8 px-6 lg:px-8">
+        <!-- Loading State -->
+        <div id="profile-loading" class="space-y-6">
+          <div class="h-32 bg-white/80 dark:bg-surface-dark rounded-xl animate-pulse"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="h-24 bg-white/80 dark:bg-surface-dark rounded-xl animate-pulse"></div>
+            <div class="h-24 bg-white/80 dark:bg-surface-dark rounded-xl animate-pulse"></div>
+          </div>
+          <div class="h-48 bg-white/80 dark:bg-surface-dark rounded-xl animate-pulse"></div>
+        </div>
+
+        <!-- Error State -->
+        <div id="profile-error" class="hidden bg-white dark:bg-surface-dark border border-red-200 dark:border-red-900/40 rounded-xl p-6 text-red-600 dark:text-red-400">
+          Unable to load your profile. Please try again.
+        </div>
+
+        <!-- Profile Content -->
+        <div id="profile-content" class="hidden">
+          <!-- User Info -->
+          <section id="profile" class="mb-8">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+              <div id="avatar-large" class="bg-center bg-no-repeat bg-cover rounded-full h-28 w-28 md:h-32 md:w-32 border-4 border-white dark:border-[#331822] shadow-xl flex items-center justify-center text-2xl font-bold text-white bg-primary">BR</div>
+              <div class="flex flex-col text-center md:text-left">
+                <h2 id="user-name" class="text-3xl font-bold leading-tight tracking-tight">Loading...</h2>
+                <div class="flex items-center justify-center md:justify-start gap-2 mt-2 text-gray-500 dark:text-white/60">
+                  <span class="material-symbols-outlined text-lg">calendar_today</span>
+                  <p id="member-since" class="text-base">Member since —</p>
+                </div>
+                <div class="flex items-center justify-center md:justify-start gap-2 mt-1 text-gray-500 dark:text-white/60">
+                  <span class="material-symbols-outlined text-lg">mail</span>
+                  <p id="user-email" class="text-base">Loading...</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Metrics -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+            <div class="flex flex-col gap-2 rounded-xl border border-[#f4f0f2] dark:border-[#4a2e36] bg-surface-light dark:bg-surface-dark p-6 shadow-sm">
+              <p id="total-orders" class="text-primary tracking-tight text-4xl font-bold leading-tight">0</p>
+              <p class="text-gray-600 dark:text-white/60 text-sm font-medium uppercase tracking-wider">Total Orders</p>
+            </div>
+            <div class="flex flex-col gap-2 rounded-xl border border-[#f4f0f2] dark:border-[#4a2e36] bg-surface-light dark:bg-surface-dark p-6 shadow-sm">
+              <p id="loyalty-points" class="text-primary tracking-tight text-4xl font-bold leading-tight">0</p>
+              <p class="text-gray-600 dark:text-white/60 text-sm font-medium uppercase tracking-wider">Loyalty Points</p>
+            </div>
+          </section>
+
+          <!-- Orders -->
+          <section id="orders" class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-[22px] font-bold leading-tight tracking-tight">My Orders</h3>
+              <span id="orders-count" class="text-sm font-semibold text-primary"></span>
+            </div>
+
+            <div id="orders-loading" class="hidden space-y-4">
+              <div class="h-28 bg-white dark:bg-surface-dark rounded-xl animate-pulse"></div>
+              <div class="h-28 bg-white dark:bg-surface-dark rounded-xl animate-pulse"></div>
+            </div>
+
+            <div id="orders-empty" class="hidden bg-surface-light dark:bg-surface-dark border border-[#f4f0f2]/50 dark:border-white/5 rounded-xl p-6 text-gray-600 dark:text-white/60">
+              You have no orders yet.
+            </div>
+
+            <div id="orders-list" class="flex flex-col gap-4"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import authService from '../utils/authService.js';
+    import { db } from '../utils/firebase.js';
+    import { collection, query, where, orderBy, getDocs } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+    import '../utils/routeProtection.js';
+    import '../utils/cartService.js';
+
+    const profileLoading = document.getElementById('profile-loading');
+    const profileContent = document.getElementById('profile-content');
+    const profileError = document.getElementById('profile-error');
+    const ordersLoading = document.getElementById('orders-loading');
+    const ordersEmpty = document.getElementById('orders-empty');
+    const ordersList = document.getElementById('orders-list');
+    const ordersCount = document.getElementById('orders-count');
+    const totalOrders = document.getElementById('total-orders');
+    const loyaltyPoints = document.getElementById('loyalty-points');
+
+    const avatarSmall = document.getElementById('avatar-small');
+    const avatarLarge = document.getElementById('avatar-large');
+    const userNameSmall = document.getElementById('user-name-small');
+    const userEmailSmall = document.getElementById('user-email-small');
+    const userName = document.getElementById('user-name');
+    const userEmail = document.getElementById('user-email');
+    const memberSince = document.getElementById('member-since');
+
+    const signOutButton = document.getElementById('sign-out-btn');
+
+    let isActive = true;
+    let unsubscribeAuth = null;
+    window.addEventListener('beforeunload', () => {
+      isActive = false;
+      if (typeof unsubscribeAuth === 'function') {
+        unsubscribeAuth();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      isActive = false;
+      if (typeof unsubscribeAuth === 'function') {
+        unsubscribeAuth();
+      }
+    });
+
+    function formatCurrency(amount) {
+      return `₵${Number(amount || 0).toFixed(2)}`;
+    }
+
+    function formatDate(value) {
+      if (!value) return '—';
+      const date = value.toDate ? value.toDate() : new Date(value);
+      return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatMonthYear(value) {
+      if (!value) return '—';
+      const date = value.toDate ? value.toDate() : new Date(value);
+      return date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+    }
+
+    function getInitials(name) {
+      if (!name) return 'BR';
+      const parts = name.split(' ').filter(Boolean);
+      return parts.slice(0, 2).map(part => part[0].toUpperCase()).join('');
+    }
+
+    function setLoadingState(isLoading) {
+      profileLoading.classList.toggle('hidden', !isLoading);
+      profileContent.classList.toggle('hidden', isLoading);
+      profileError.classList.add('hidden');
+    }
+
+    function setErrorState(message) {
+      profileLoading.classList.add('hidden');
+      profileContent.classList.add('hidden');
+      profileError.textContent = message;
+      profileError.classList.remove('hidden');
+    }
+
+    function renderUser(user) {
+      const displayName = user.displayName || user.email?.split('@')[0] || 'Boba Royal';
+      const email = user.email || '';
+      const initials = getInitials(displayName);
+      const memberSinceText = user.createdAt ? formatMonthYear(user.createdAt) : '—';
+
+      avatarSmall.textContent = initials;
+      avatarLarge.textContent = initials;
+      userNameSmall.textContent = displayName;
+      userEmailSmall.textContent = email;
+      userName.textContent = displayName;
+      userEmail.textContent = email;
+      if (memberSince) {
+        memberSince.textContent = `Member since ${memberSinceText}`;
+      }
+    }
+
+    function renderOrders(orders) {
+      ordersList.innerHTML = '';
+      ordersCount.textContent = orders.length ? `${orders.length} Orders` : '';
+      totalOrders.textContent = orders.length.toString();
+      loyaltyPoints.textContent = (orders.length * 15).toString();
+
+      if (!orders.length) {
+        ordersEmpty.classList.remove('hidden');
+        return;
+      }
+
+      ordersEmpty.classList.add('hidden');
+
+      orders.forEach(order => {
+        const status = (order.status || 'Processing').toString();
+        const statusClass = status.toLowerCase() === 'delivered'
+          ? 'bg-green-100 text-green-700'
+          : 'bg-primary/10 text-primary';
+
+        const orderId = order.orderNumber || order.id || order.orderId || '—';
+        const total = order.totalAmount ?? order.total ?? order.amount ?? 0;
+        const createdAt = order.createdAt || order.date || order.orderedAt;
+        const itemImage = order.items?.[0]?.image || '';
+
+        const card = document.createElement('div');
+        card.className = 'flex flex-col md:flex-row items-start md:items-center justify-between gap-6 rounded-xl bg-surface-light dark:bg-surface-dark p-5 shadow-sm border border-[#f4f0f2]/50 dark:border-white/5';
+
+        card.innerHTML = `
+          <div class="flex-1 flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide ${statusClass}">${status}</span>
+              <p class="text-lg font-bold">Order #${orderId}</p>
+              <p class="text-sm text-gray-500 dark:text-white/60">Ordered on ${formatDate(createdAt)} • ${formatCurrency(total)}</p>
+            </div>
+            <button class="flex items-center justify-center rounded-lg h-9 px-5 bg-background-light dark:bg-white/5 text-[#181113] dark:text-white hover:bg-primary/10 hover:text-primary transition-all text-sm font-bold gap-2 w-fit" type="button">
+              <span class="material-symbols-outlined text-[18px]">visibility</span>
+              <span class="truncate">View Order</span>
+            </button>
+          </div>
+          <div class="w-full md:w-40 h-28 rounded-lg bg-background-light dark:bg-[#2b241c] overflow-hidden flex items-center justify-center">
+            ${itemImage ? `<img src="${itemImage}" alt="Order item" class="w-full h-full object-cover" />` : '<span class="material-symbols-outlined text-primary text-3xl">local_drink</span>'}
+          </div>
+        `;
+
+        ordersList.appendChild(card);
+      });
+    }
+
+    async function loadOrders(userId) {
+      ordersLoading.classList.remove('hidden');
+      ordersList.innerHTML = '';
+      ordersEmpty.classList.add('hidden');
+
+      try {
+        const ordersRef = collection(db, 'orders');
+        const ordersQuery = query(ordersRef, where('userId', '==', userId), orderBy('createdAt', 'desc'));
+        const snapshot = await getDocs(ordersQuery);
+        if (!isActive) return;
+
+        const orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderOrders(orders);
+      } catch (error) {
+        if (!isActive) return;
+        ordersEmpty.classList.remove('hidden');
+        ordersEmpty.textContent = 'Unable to load orders right now.';
+      } finally {
+        if (!isActive) return;
+        ordersLoading.classList.add('hidden');
+      }
+    }
+
+    async function initializeProfile() {
+      setLoadingState(true);
+
+      unsubscribeAuth = authService.subscribe(async (user, loading) => {
+        if (!isActive) return;
+        if (loading) return;
+
+        if (!user) {
+          const redirectUrl = encodeURIComponent('/src/pages/profile.html');
+          window.location.assign(`auth.html?redirect=${redirectUrl}`);
+          return;
+        }
+
+        try {
+          renderUser(user);
+          setLoadingState(false);
+          await loadOrders(user.uid);
+        } catch (error) {
+          setErrorState('Unable to load your profile. Please try again.');
+        }
+      });
+
+      return () => {
+        if (typeof unsubscribeAuth === 'function') {
+          unsubscribeAuth();
+        }
+      };
+    }
+
+    signOutButton.addEventListener('click', async () => {
+      signOutButton.disabled = true;
+      signOutButton.textContent = 'Signing out...';
+
+      await authService.logout();
+      if (typeof cartService !== 'undefined' && cartService.clearCart) {
+        cartService.clearCart();
+      }
+      localStorage.removeItem('boba_royal_cart');
+      localStorage.removeItem('boba_royal_shipping_info');
+
+      window.location.assign('auth.html');
+    });
+
+    initializeProfile();
+  </script>
+</body>
+</html>

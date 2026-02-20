@@ -1,0 +1,300 @@
+<!-- ========================================
+     BOBA ROYAL - SINGLE PAGE APPLICATION (SPA)
+     Main entry point with client-side routing
+     Production-ready with hash-based routing
+     ======================================== -->
+
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <!-- ===== METADATA ===== -->
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta name="description" content="Boba Royal - Premium boba tea ingredients and kits for home brewing" />
+  <meta name="keywords" content="boba tea, tapioca pearls, tea leaves, boba kits, premium ingredients" />
+  <meta name="author" content="Boba Royal Team" />
+  <meta name="theme-color" content="#ee2b6c" />
+  
+  <!-- Open Graph Tags for Social Sharing -->
+  <meta property="og:title" content="Boba Royal - Premium Boba Ingredients" />
+  <meta property="og:description" content="Discover premium boba tea ingredients for home brewing" />
+  <meta property="og:url" content="https://bobaroyal.com" />
+  <meta property="og:type" content="website" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Boba Royal" />
+  <meta name="twitter:description" content="Premium boba tea ingredients" />
+
+  <title>Boba Royal - Premium Boba Ingredients</title>
+
+  <!-- ===== PRECONNECT ===== -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+
+  <!-- ===== FONTS ===== -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- ===== CSS ===== -->
+  <link href="src/styles/variables.css" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- ===== TAILWIND CONFIGURATION ===== -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ee2b6c",
+            "background-light": "#fdfbf7",
+            "background-dark": "#221016",
+            "surface-light": "#ffffff",
+            "surface-dark": "#331822",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- ===== CUSTOM STYLES ===== -->
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
+    }
+
+    /* Page transition animations */
+    #app-container {
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Loading indicator */
+    .loading-spinner {
+      border: 3px solid rgba(238, 43, 108, 0.1);
+      border-top: 3px solid #ee2b6c;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-primary dark:text-text-primary-dark overflow-x-hidden">
+
+  <!-- ========================================
+       APPLICATION LAYOUT
+       ======================================== -->
+
+  <!-- Navigation (loaded once) -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Application Container -->
+  <div id="app-container" class="flex-1 flex flex-col min-h-screen">
+    <!-- Page content will be loaded here -->
+  </div>
+
+  <!-- Footer (loaded once) -->
+  <div id="footer-container"></div>
+
+  <!-- ========================================
+       SCRIPTS
+       ======================================== -->
+
+  <!-- Global Utilities -->
+  <script type="module">
+    import { ROUTE_CONFIG, ROUTES } from './src/utils/constants.js';
+    import { router } from './src/utils/router.js';
+
+    // Load navbar component
+    async function loadNavbar() {
+      try {
+        const response = await fetch('src/components/navbar.html');
+        const html = await response.text();
+        document.getElementById('navbar-container').innerHTML = html;
+      } catch (error) {
+        console.error('Error loading navbar:', error);
+      }
+    }
+
+    // Load footer component
+    async function loadFooter() {
+      try {
+        const response = await fetch('src/components/footer.html');
+        const html = await response.text();
+        document.getElementById('footer-container').innerHTML = html;
+      } catch (error) {
+        console.error('Error loading footer:', error);
+      }
+    }
+
+    // Load page content dynamically
+    async function loadPage(routePath) {
+      const appContainer = document.getElementById('app-container');
+      
+      // Show loading state
+      appContainer.innerHTML = '<div class="flex justify-center items-center h-96"><div class="loading-spinner"></div></div>';
+
+      try {
+        let pageFile = '';
+
+        switch(routePath) {
+          case ROUTES.HOME:
+            pageFile = 'src/pages/home.html';
+            break;
+          case ROUTES.SHOP:
+            pageFile = 'src/pages/shop.html';
+            break;
+          case ROUTES.PRODUCT:
+            pageFile = 'src/pages/product.html';
+            break;
+          case ROUTES.CART:
+            pageFile = 'src/pages/cart.html';
+            break;
+          case ROUTES.CHECKOUT:
+            pageFile = 'src/pages/checkout.html';
+            break;
+          default:
+            // 404 page
+            appContainer.innerHTML = `
+              <div class="min-h-screen flex flex-col items-center justify-center bg-background-light dark:bg-background-dark">
+                <span class="material-symbols-outlined text-9xl text-text-secondary mb-6">help</span>
+                <h1 class="text-4xl font-bold text-text-primary mb-2">Page Not Found</h1>
+                <p class="text-text-secondary mb-8">The page you're looking for doesn't exist.</p>
+                <a href="#/home" data-route="/home" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors">
+                  Return Home
+                </a>
+              </div>
+            `;
+            return;
+        }
+
+        // Fetch and load page
+        const response = await fetch(pageFile);
+        if (!response.ok) throw new Error('Page not found');
+        
+        const html = await response.text();
+        appContainer.innerHTML = html;
+
+        // Execute any scripts in the loaded content
+        const scripts = appContainer.querySelectorAll('script');
+        scripts.forEach(script => {
+          const newScript = document.createElement('script');
+          newScript.textContent = script.textContent;
+          document.body.appendChild(newScript);
+        });
+
+      } catch (error) {
+        console.error('Error loading page:', error);
+        appContainer.innerHTML = `
+          <div class="min-h-screen flex flex-col items-center justify-center bg-background-light dark:bg-background-dark">
+            <span class="material-symbols-outlined text-9xl text-danger mb-6">warning</span>
+            <h1 class="text-4xl font-bold text-text-primary mb-2">Error Loading Page</h1>
+            <p class="text-text-secondary mb-8">Something went wrong. Please try again.</p>
+            <a href="#/home" data-route="/home" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors">
+              Return Home
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    // Initialize router
+    function initRouter() {
+      router.routes.clear(); // Clear any existing routes
+
+      // Register all routes
+      ROUTE_CONFIG.forEach(route => {
+        router.registerRoute(route);
+      });
+
+      // Handle route changes
+      router.onRouteChange = (route) => {
+        loadPage(route.path);
+      };
+
+      // Load initial route
+      router.loadCurrentRoute();
+    }
+
+    // Theme toggle functionality
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+
+      // Expose theme toggle globally
+      window.toggleTheme = function() {
+        const html = document.documentElement;
+        html.classList.toggle('dark');
+        localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+      };
+    }
+
+    // Initialize app when DOM is ready
+    async function initApp() {
+      initTheme();
+      await loadNavbar();
+      await loadFooter();
+      initRouter();
+
+      // Setup router event delegation for all route links
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-route]');
+        if (link) {
+          e.preventDefault();
+          const route = link.getAttribute('data-route');
+          router.navigate(route);
+        }
+      });
+
+      console.log('🧋 Boba Royal SPA initialized successfully');
+      console.log('📍 Available routes:', Array.from(router.routes.keys()));
+    }
+
+    // Wait for DOM to be ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+
+</body>
+</html>

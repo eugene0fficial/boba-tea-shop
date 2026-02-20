@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description"
+        content="Boba Royal Rewards - Earn pearls for every purchase and redeem them for free kits." />
+    <title>Boba Rewards - Boba Royal</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- CSS -->
+    <link href="../styles/normalize.css" rel="stylesheet" />
+    <link href="../styles/variables.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee2b6c",
+                        "background-light": "#fdfbf7",
+                        "background-dark": "#221016",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#331822",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+        .progress-pill {
+            background: linear-gradient(90deg, #ee2b6c var(--progress), transparent var(--progress));
+        }
+    </style>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
+
+    <!-- Navigation -->
+    <header
+        class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
+        <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+                <a href="../../index.html" class="text-xl font-bold tracking-tight text-[#181113] dark:text-white">Boba
+                    Royal</a>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a class="hover:text-primary transition-colors" href="../../index.html">Home</a>
+                <a class="hover:text-primary transition-colors" href="shop.html">Shop</a>
+                <a class="hover:text-primary transition-colors" href="about.html">About</a>
+                <a class="hover:text-primary transition-colors" href="contact.html">Contact</a>
+                <a class="hover:text-primary transition-colors" href="faq.html">FAQ</a>
+                <a class="text-primary font-bold" href="loyalty.html">Rewards</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-4">
+                <a href="cart.html"
+                    class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors relative">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    <span id="cart-badge"
+                        class="absolute top-0 right-0 bg-primary text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+                </a>
+                <a href="auth.html" class="hidden sm:flex p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" onclick="openMobileNav()" aria-label="Open menu">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-nav-overlay" class="mobile-nav-overlay md:hidden" onclick="closeMobileNav()"></div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer md:hidden">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+                <span class="font-bold">Boba Royal</span>
+            </div>
+            <button onclick="closeMobileNav()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="p-4 space-y-2">
+            <a href="../../index.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Home</a>
+            <a href="shop.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Shop</a>
+            <a href="about.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">About</a>
+            <a href="contact.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Contact</a>
+            <a href="faq.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">FAQ</a>
+            <a href="loyalty.html" class="block px-4 py-3 rounded-lg bg-primary/10 text-primary font-medium">Rewards</a>
+            <hr class="my-4 border-gray-200 dark:border-gray-700">
+            <a href="auth.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-16">
+        <!-- Logged Out State -->
+        <div id="logged-out-view" class="hidden text-center py-20">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="material-symbols-outlined text-primary text-5xl">card_membership</span>
+                </div>
+                <h1 class="text-4xl font-bold mb-4">Royal Rewards Program</h1>
+                <p class="text-gray-600 dark:text-gray-400 max-w-lg mx-auto">
+                    Earn 5 pearls for every ₵1 spent. Redeem pearls for free kits, exclusive access, and royal
+                    treatment.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="auth.html"
+                    class="bg-primary text-white px-10 py-4 rounded-2xl font-bold hover:scale-105 transition-transform">Join
+                    the Club</a>
+                <a href="auth.html"
+                    class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 px-10 py-4 rounded-2xl font-bold hover:bg-gray-50 transition-all">Sign
+                    In</a>
+            </div>
+        </div>
+
+        <!-- Logged In State -->
+        <div id="logged-in-view" class="hidden space-y-12">
+            <!-- Member Status Hero -->
+            <div
+                class="bg-white dark:bg-surface-dark p-8 md:p-12 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-800 relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div>
+                        <span
+                            class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Emerald
+                            Member</span>
+                        <h1 class="text-4xl md:text-5xl font-bold mt-4 mb-2">Hello, <span id="user-name">Boba
+                                Lover</span>!</h1>
+                        <p class="text-gray-500">You're 250 pearls away from your next reward.</p>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <div class="text-5xl font-black text-primary mb-1">750</div>
+                        <div class="text-sm font-bold uppercase tracking-widest text-gray-400">Total Pearls</div>
+                    </div>
+                </div>
+                <!-- Progress Bar -->
+                <div class="mt-12">
+                    <div class="w-full h-4 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary" style="width: 75%"></div>
+                    </div>
+                    <div class="flex justify-between mt-3 text-xs font-bold text-gray-400">
+                        <span>Emerald Tier</span>
+                        <span>Diamond Tier (1000 Pearls)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ways to Earn -->
+            <div>
+                <h2 class="text-2xl font-bold mb-8">Ways to Earn</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div
+                        class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-100 dark:border-gray-800 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-600">
+                            <span class="material-symbols-outlined">shopping_cart</span></div>
+                        <div>
+                            <h4 class="font-bold">Shop Online</h4>
+                            <p class="text-xs text-gray-500">5 Pearls per ₵1</p>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-100 dark:border-gray-800 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600">
+                            <span class="material-symbols-outlined">celebration</span></div>
+                        <div>
+                            <h4 class="font-bold">Birthday Bonus</h4>
+                            <p class="text-xs text-gray-500">100 Pearls for your day</p>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-100 dark:border-gray-800 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center text-green-600">
+                            <span class="material-symbols-outlined">group_add</span></div>
+                        <div>
+                            <h4 class="font-bold">Refer a Friend</h4>
+                            <p class="text-xs text-gray-500">200 Pearls per referral</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Catalog -->
+            <div>
+                <h2 class="text-2xl font-bold mb-8">Redeem Points</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div
+                        class="bg-white dark:bg-surface-dark p-4 rounded-3xl border border-gray-100 dark:border-gray-800 opacity-100">
+                        <div
+                            class="aspect-square bg-gray-50 dark:bg-gray-800 rounded-2xl mb-4 p-4 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-4xl text-primary">local_shipping</span>
+                        </div>
+                        <h4 class="font-bold text-sm mb-1">Free Priority Shipping</h4>
+                        <p class="text-xs text-primary font-bold">300 Pearls</p>
+                        <button
+                            class="w-full mt-4 bg-gray-100 dark:bg-gray-800 py-2 rounded-xl text-xs font-bold hover:bg-primary hover:text-white transition-colors">Redeem</button>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-surface-dark p-4 rounded-3xl border border-gray-100 dark:border-gray-800 opacity-100">
+                        <div
+                            class="aspect-square bg-gray-50 dark:bg-gray-800 rounded-2xl mb-4 p-4 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-4xl text-primary">redeem</span>
+                        </div>
+                        <h4 class="font-bold text-sm mb-1">₵10 Discount Voucher</h4>
+                        <p class="text-xs text-primary font-bold">500 Pearls</p>
+                        <button
+                            class="w-full mt-4 bg-gray-100 dark:bg-gray-800 py-2 rounded-xl text-xs font-bold hover:bg-primary hover:text-white transition-colors">Redeem</button>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-surface-dark p-4 rounded-3xl border border-gray-100 dark:border-gray-800 opacity-50 grayscale">
+                        <div
+                            class="aspect-square bg-gray-50 dark:bg-gray-800 rounded-2xl mb-4 p-4 flex items-center justify-center relative">
+                            <span class="material-symbols-outlined text-4xl text-primary">local_drink</span>
+                            <span
+                                class="absolute top-2 right-2 material-symbols-outlined text-gray-400 text-sm">lock</span>
+                        </div>
+                        <h4 class="font-bold text-sm mb-1">Signature Starter Kit</h4>
+                        <p class="text-xs text-primary font-bold">1200 Pearls</p>
+                        <button disabled
+                            class="w-full mt-4 bg-gray-200 dark:bg-gray-900 py-2 rounded-xl text-xs font-bold cursor-not-allowed">Locked</button>
+                    </div>
+                    <!-- Hidden tier reward -->
+                    <div
+                        class="bg-white dark:bg-surface-dark p-4 rounded-3xl border border-gray-100 dark:border-gray-800 opacity-50 grayscale">
+                        <div
+                            class="aspect-square bg-gray-50 dark:bg-gray-800 rounded-2xl mb-4 p-4 flex items-center justify-center relative">
+                            <span class="material-symbols-outlined text-4xl text-primary">auto_awesome</span>
+                            <span
+                                class="absolute top-2 right-2 material-symbols-outlined text-gray-400 text-sm">lock</span>
+                        </div>
+                        <h4 class="font-bold text-sm mb-1">VIP Workshop Access</h4>
+                        <p class="text-xs text-primary font-bold">2500 Pearls</p>
+                        <button disabled
+                            class="w-full mt-4 bg-gray-200 dark:bg-gray-900 py-2 rounded-xl text-xs font-bold cursor-not-allowed">Locked</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import authService from '../utils/authService.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const updateView = (user) => {
+                if (user) {
+                    document.getElementById('logged-in-view').classList.remove('hidden');
+                    document.getElementById('logged-out-view').classList.add('hidden');
+                    document.getElementById('user-name').textContent = user.displayName || 'Boba Lover';
+                } else {
+                    document.getElementById('logged-in-view').classList.add('hidden');
+                    document.getElementById('logged-out-view').classList.remove('hidden');
+                }
+            };
+
+            // Initial check
+            if (authService.loading) {
+                authService.subscribe((user, loading) => {
+                    if (!loading) updateView(user);
+                });
+            } else {
+                updateView(authService.getCurrentUser());
+            }
+        });
+    </script>
+
+    <script src="../utils/cartService.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const updateCartBadge = () => {
+                const cart = cartService.getCart();
+                const badge = document.getElementById('cart-badge');
+                const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+                if (count > 0) { badge.textContent = count; badge.classList.remove('hidden'); }
+                else { badge.classList.add('hidden'); }
+            };
+            updateCartBadge();
+            cartService.subscribe(updateCartBadge);
+        });
+
+        // Mobile Navigation
+        function openMobileNav() {
+            document.getElementById('mobile-nav-overlay').classList.add('active');
+            document.getElementById('mobile-nav-drawer').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileNav() {
+            document.getElementById('mobile-nav-overlay').classList.remove('active');
+            document.getElementById('mobile-nav-drawer').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+
+</html>

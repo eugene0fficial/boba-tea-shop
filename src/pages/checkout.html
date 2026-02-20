@@ -1,0 +1,742 @@
+<!-- ========================================
+     CHECKOUT PAGE
+     Multi-step checkout process
+     Features:
+     - Shipping information
+     - Payment methods
+     - Order review
+     - Order summary sidebar
+     ======================================== -->
+
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Boba Royal — Checkout</title>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+
+  <!-- Normalize CSS -->
+  <link rel="stylesheet" href="../styles/normalize.css" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ee2b6c",
+            "background-light": "#fdfbf7",
+            "background-dark": "#221016",
+            "surface-light": "#ffffff",
+            "surface-dark": "#331822",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+
+  <!-- Auth UI & Route Protection -->
+  <script type="module" src="../utils/authUI.js"></script>
+  <script type="module" src="../utils/routeProtection.js"></script>
+
+  <!-- Styles -->
+  <link href="../styles/variables.css" rel="stylesheet" />
+  <link href="../styles/common.css" rel="stylesheet" />
+  <style>
+    details>summary {
+      list-style: none;
+    }
+
+    details>summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[data-locked="true"]>summary {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .error-message {
+      font-size: 0.75rem;
+      color: #ef4444;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    input.error,
+    select.error {
+      border-color: #ef4444 !important;
+    }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
+
+  <!-- Header -->
+  <header
+    class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+          <a href="../../index.html" class="text-lg font-bold">Boba Royal</a>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3 text-gray-500 dark:text-gray-400">
+          <span class="material-symbols-outlined text-base hidden sm:inline">lock</span>
+          <span class="text-sm hidden sm:inline">Secure Checkout</span>
+          <a id="auth-profile-link" href="auth.html"
+            class="hidden sm:flex p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors"
+            aria-label="Sign in">
+            <span id="auth-profile-icon" class="material-symbols-outlined">person</span>
+          </a>
+          <a href="cart.html" class="p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors" aria-label="Cart">
+            <span class="material-symbols-outlined">shopping_cart</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <div class="mb-6 flex items-start justify-between">
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#181113] dark:text-white">Checkout</h1>
+      <a href="auth.html" class="text-sm text-primary hover:underline">Already have an account? Sign in</a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+      <!-- Left Column: Accordion Steps -->
+      <div class="lg:col-span-7 space-y-4">
+
+        <!-- Step 1: Shipping Information -->
+        <details
+          class="group bg-white dark:bg-[#181113] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden"
+          open>
+          <summary class="flex items-center justify-between p-6 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <div
+                class="size-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold shrink-0">
+                1</div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Shipping Information</h2>
+            </div>
+            <span
+              class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+
+          <div class="px-6 pb-6 border-t border-slate-100 dark:border-slate-800 pt-6">
+            <form id="shipping-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium mb-1.5">First Name</label>
+                  <input id="firstName"
+                    class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                    type="text" placeholder="Jane" required />
+                  <div class="error-message" data-error="firstName">First name is required</div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-1.5">Last Name</label>
+                  <input id="lastName"
+                    class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                    type="text" placeholder="Doe" required />
+                  <div class="error-message" data-error="lastName">Last name is required</div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-1.5">Street Address</label>
+                <input id="address1"
+                  class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                  type="text" placeholder="123 Boba Lane, Suite 400" required />
+                <div class="error-message" data-error="address1">Street address is required</div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <div class="sm:col-span-5">
+                  <label class="block text-sm font-medium mb-1.5">City</label>
+                  <input id="city"
+                    class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                    type="text" placeholder="San Francisco" required />
+                  <div class="error-message" data-error="city">City is required</div>
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="block text-sm font-medium mb-1.5">State</label>
+                  <select id="state"
+                    class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                    required>
+                    <option value="">Select</option>
+                    <option value="CA">CA</option>
+                    <option value="NY">NY</option>
+                    <option value="TX">TX</option>
+                    <option value="WA">WA</option>
+                    <option value="FL">FL</option>
+                  </select>
+                  <div class="error-message" data-error="state">State is required</div>
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-sm font-medium mb-1.5">Zip</label>
+                  <input id="zip"
+                    class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                    type="text" placeholder="94103" required />
+                  <div class="error-message" data-error="zip">Valid 5-digit zip is required</div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-1.5">Phone Number</label>
+                <input id="phone"
+                  class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                  type="tel" placeholder="(555) 123-4567" required />
+                <div class="error-message" data-error="phone">Valid phone number is required</div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2">
+                <input id="sameBilling" type="checkbox" class="rounded border-slate-300 text-primary focus:ring-primary"
+                  checked />
+                <label for="sameBilling" class="text-sm text-slate-600 dark:text-slate-400">Billing address same as
+                  shipping</label>
+              </div>
+
+              <button type="button" id="continue-payment-btn"
+                class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg transition-all mt-4">
+                Continue to Payment
+              </button>
+            </form>
+          </div>
+        </details>
+
+        <!-- Step 2: Payment Details -->
+        <details id="step-2"
+          class="group bg-white dark:bg-[#181113] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden"
+          data-locked="true">
+          <summary class="flex items-center justify-between p-6 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <div
+                class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 flex items-center justify-center text-sm font-bold shrink-0">
+                2</div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Payment Details</h2>
+            </div>
+            <span
+              class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+
+          <div class="px-6 pb-6 border-t border-slate-100 dark:border-slate-800 pt-6">
+            <p class="text-sm text-slate-500 mb-4">Payment processing is simulated for demo purposes.</p>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium mb-1.5">Card Number</label>
+                <input
+                  class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                  type="text" placeholder="4242 4242 4242 4242" name="cardNumber" id="card-number" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium mb-1.5">Expiry Date</label>
+                  <input
+                    class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                    type="text" placeholder="MM/YY" name="expiryDate" id="expiry-date" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-1.5">CVV</label>
+                  <input
+                    class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                    type="text" placeholder="123" name="cvv" id="cvv" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Step 3: Review Order -->
+        <details id="step-3"
+          class="group bg-white dark:bg-[#181113] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden"
+          data-locked="true">
+          <summary class="flex items-center justify-between p-6 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <div
+                class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 flex items-center justify-center text-sm font-bold shrink-0">
+                3</div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Review Order</h2>
+            </div>
+            <span
+              class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+
+          <div class="px-6 pb-6 border-t border-slate-100 dark:border-slate-800 pt-6">
+            <p class="text-sm text-slate-500">Review your order details before placing your order.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Right Column: Order Summary (Sticky) -->
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-24">
+          <div class="bg-white dark:bg-[#181113] rounded-xl border border-slate-200 dark:border-slate-800 p-6">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Order Summary</h2>
+
+            <!-- Cart Items -->
+            <div id="summary-items" class="space-y-4 mb-6">
+              <!-- Items will be rendered here -->
+            </div>
+
+            <!-- Discount Code -->
+            <div class="mb-6">
+              <div class="flex gap-2">
+                <input type="text" placeholder="Discount code" name="discountCode" id="discount-code"
+                  class="flex-1 rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm" />
+                <button
+                  class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity">Apply</button>
+              </div>
+            </div>
+
+            <!-- Pricing Breakdown -->
+            <div class="space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-600 dark:text-slate-400">Subtotal</span>
+                <span id="summary-subtotal" class="text-slate-900 dark:text-white font-medium">₵0.00</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-600 dark:text-slate-400">Shipping</span>
+                <span id="summary-shipping" class="text-green-600 font-medium">Free</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-600 dark:text-slate-400">Tax</span>
+                <span id="summary-tax" class="text-slate-900 dark:text-white font-medium">₵0.00</span>
+              </div>
+            </div>
+
+            <!-- Total -->
+            <div
+              class="flex justify-between items-center border-t border-slate-200 dark:border-slate-700 pt-4 mt-4 mb-6">
+              <span class="text-base font-bold text-slate-900 dark:text-white">Total</span>
+              <div class="text-right">
+                <div class="text-xs text-slate-500 mb-0.5">GHS</div>
+                <div id="summary-total" class="text-2xl font-bold text-slate-900 dark:text-white">₵0.00</div>
+              </div>
+            </div>
+
+            <!-- Place Order Button -->
+            <button id="place-order-btn"
+              class="w-full bg-[#c4a57b] hover:bg-[#b69666] text-white font-semibold py-3.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2">
+              <span>Place Order</span>
+              <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </button>
+
+            <!-- Security Message -->
+            <p
+              class="text-center text-xs text-slate-500 dark:text-slate-400 mt-4 flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">lock</span>
+              Your payments are secure and encrypted
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cart Service -->
+  <script src="../utils/cartService.js"></script>
+
+  <!-- Checkout Logic -->
+  <script type="module">
+    // Import authService with error handling
+    let authService = null;
+    try {
+      const authModule = await import('../utils/authService.js');
+      authService = authModule.default;
+    } catch (error) {
+      console.warn('AuthService not available, using fallback:', error);
+      // Fallback authService for when Firebase isn't configured
+      authService = {
+        isAuthenticated: () => false,
+        getCurrentUser: () => null
+      };
+    }
+
+    // Check if user is authenticated on page load
+    function checkAuthentication() {
+      if (authService.loading) {
+        authService.subscribe((user, loading) => {
+          if (!loading && !user) {
+            const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
+            window.location.href = `auth.html?redirect=${returnUrl}`;
+          }
+        });
+        return false;
+      }
+
+      if (!authService.isAuthenticated()) {
+        const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
+        window.location.href = `auth.html?redirect=${returnUrl}`;
+        return false;
+      }
+      return true;
+    }
+
+    // Check if cart has items
+    function checkCartStatus() {
+      const cart = cartService.getCart();
+      if (cart.length === 0) {
+        alert('Your cart is empty. Please add items before checking out.');
+        window.location.href = 'shop.html';
+        return false;
+      }
+      return true;
+    }
+
+    // Validate shipping form
+    function validateShippingForm() {
+      let isValid = true;
+
+      // First Name
+      const firstName = document.getElementById('firstName');
+      const firstNameError = document.querySelector('[data-error="firstName"]');
+      if (!firstName.value.trim()) {
+        firstName.classList.add('error');
+        firstNameError.classList.add('show');
+        isValid = false;
+      } else {
+        firstName.classList.remove('error');
+        firstNameError.classList.remove('show');
+      }
+
+      // Last Name
+      const lastName = document.getElementById('lastName');
+      const lastNameError = document.querySelector('[data-error="lastName"]');
+      if (!lastName.value.trim()) {
+        lastName.classList.add('error');
+        lastNameError.classList.add('show');
+        isValid = false;
+      } else {
+        lastName.classList.remove('error');
+        lastNameError.classList.remove('show');
+      }
+
+      // Address
+      const address1 = document.getElementById('address1');
+      const address1Error = document.querySelector('[data-error="address1"]');
+      if (!address1.value.trim()) {
+        address1.classList.add('error');
+        address1Error.classList.add('show');
+        isValid = false;
+      } else {
+        address1.classList.remove('error');
+        address1Error.classList.remove('show');
+      }
+
+      // City
+      const city = document.getElementById('city');
+      const cityError = document.querySelector('[data-error="city"]');
+      if (!city.value.trim()) {
+        city.classList.add('error');
+        cityError.classList.add('show');
+        isValid = false;
+      } else {
+        city.classList.remove('error');
+        cityError.classList.remove('show');
+      }
+
+      // State
+      const state = document.getElementById('state');
+      const stateError = document.querySelector('[data-error="state"]');
+      if (!state.value) {
+        state.classList.add('error');
+        stateError.classList.add('show');
+        isValid = false;
+      } else {
+        state.classList.remove('error');
+        stateError.classList.remove('show');
+      }
+
+      // Zip
+      const zip = document.getElementById('zip');
+      const zipError = document.querySelector('[data-error="zip"]');
+      const zipPattern = /^\d{5}$/;
+      if (!zip.value.trim() || !zipPattern.test(zip.value.trim())) {
+        zip.classList.add('error');
+        zipError.classList.add('show');
+        isValid = false;
+      } else {
+        zip.classList.remove('error');
+        zipError.classList.remove('show');
+      }
+
+      // Phone
+      const phone = document.getElementById('phone');
+      const phoneError = document.querySelector('[data-error="phone"]');
+      const phonePattern = /^[\d\s\(\)\-\+]+$/;
+      if (!phone.value.trim() || !phonePattern.test(phone.value.trim()) || phone.value.trim().replace(/\D/g, '').length < 10) {
+        phone.classList.add('error');
+        phoneError.classList.add('show');
+        isValid = false;
+      } else {
+        phone.classList.remove('error');
+        phoneError.classList.remove('show');
+      }
+
+      return isValid;
+    }
+
+    // Handle Continue to Payment button
+    function handleContinueToPayment() {
+      if (validateShippingForm()) {
+        // Unlock Step 2
+        const step2 = document.getElementById('step-2');
+        step2.removeAttribute('data-locked');
+        step2.setAttribute('open', '');
+
+        // Update Step 2 badge to active
+        const step2Badge = step2.querySelector('.size-8');
+        step2Badge.classList.remove('bg-slate-200', 'dark:bg-slate-700', 'text-slate-600', 'dark:text-slate-400');
+        step2Badge.classList.add('bg-primary', 'text-white');
+
+        // Close Step 1
+        document.querySelector('details[open]').removeAttribute('open');
+
+        // Scroll to Step 2
+        step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Save shipping info to localStorage
+        const shippingInfo = {
+          firstName: document.getElementById('firstName').value.trim(),
+          lastName: document.getElementById('lastName').value.trim(),
+          address1: document.getElementById('address1').value.trim(),
+          city: document.getElementById('city').value.trim(),
+          state: document.getElementById('state').value,
+          zip: document.getElementById('zip').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          sameBilling: document.getElementById('sameBilling').checked
+        };
+        localStorage.setItem('boba_royal_shipping_info', JSON.stringify(shippingInfo));
+      } else {
+        // Scroll to first error
+        const firstError = document.querySelector('input.error, select.error');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          firstError.focus();
+        }
+      }
+    }
+
+    // Prevent locked steps from opening
+    function preventLockedSteps() {
+      document.querySelectorAll('details[data-locked="true"]').forEach(detail => {
+        detail.addEventListener('toggle', function (e) {
+          if (this.hasAttribute('data-locked') && this.getAttribute('data-locked') === 'true') {
+            e.preventDefault();
+            this.removeAttribute('open');
+          }
+        });
+      });
+    }
+
+    // Render order summary from cart
+    function renderSummary() {
+      const container = document.getElementById('summary-items');
+      const cart = cartService.getCart();
+
+      if (cart.length === 0) {
+        // Demo items for display
+        container.innerHTML = `
+          <div class="flex gap-3">
+            <div class="size-16 shrink-0 bg-amber-100 dark:bg-amber-900/20 rounded-lg overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiekhQG_-FqSPfiVH1MBg86pEW_YONyTKAJTQHzqwLpf_73Xy4IJN-5xdbU43sm_WOr3XRw3DqX75PwZ13DEu2H28AAt9Gy-2LeovqbPCjpM5BQHFXXKpgKlP9pBSh58aFQfqFWztsLNV__DAIvp1QnQNxQfhNxsDEJEBW1vNgNx5-Nth4vGif40WC0c-UoGcrsUen_fdMQfnjgpUHvRgbCgLYKpCfWwnk9i4tl6MczulmZo_uPMTZFcUdY3MlgWSUdY_arNBkUn8Q" alt="Brown Sugar Boba Pearls" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-semibold text-sm text-slate-900 dark:text-white">Brown Sugar Boba Pearls</h4>
+              <p class="text-xs text-slate-500 mt-0.5">1kg Pack</p>
+              <p class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded w-fit mt-1.5">Qty: 1</p>
+            </div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">₵18.00</div>
+          </div>
+          <div class="flex gap-3">
+            <div class="size-16 shrink-0 bg-amber-100 dark:bg-amber-900/20 rounded-lg overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7MFl9PRHb4hPqvdjC9p6u2xy73yjxy91QnEqaITqXJ9EB-iBW-yJcvxbfGUdqnbAkh51Pdc5XyYOpUEpZs9LTniNi8ko89nge2GlbWnFB7cTC83TU9R9HVGiIZYeQ86Sbmz_Tn9Xgu37gIUXDR6X1SIk93IBEU1CaeUK11Mdx-petjL05i62iG15e8zcYYlkjUhqOH0nmzbXTvOJp1frvz1E0lXGwsX5hdI1N5cRSWrwySEgjgsxrSDtLQk42hZRoZ_eef8OPdNI" alt="Assam Black Tea Leaves" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-semibold text-sm text-slate-900 dark:text-white">Assam Black Tea Leaves</h4>
+              <p class="text-xs text-slate-500 mt-0.5">500g Bag</p>
+              <p class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded w-fit mt-1.5">Qty: 1</p>
+            </div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">₵12.50</div>
+          </div>
+        `;
+        document.getElementById('summary-subtotal').textContent = '₵30.50';
+        document.getElementById('summary-shipping').textContent = 'Free';
+        document.getElementById('summary-tax').textContent = '₵2.44';
+        document.getElementById('summary-total').textContent = '₵32.94';
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="flex gap-3">
+            <div class="size-16 shrink-0 bg-gray-100 dark:bg-slate-800 rounded-lg overflow-hidden">
+              ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />` : ''}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-semibold text-sm text-slate-900 dark:text-white">${item.name}</h4>
+              ${item.variant ? `<p class="text-xs text-slate-500 mt-0.5">${item.variant}</p>` : ''}
+              <p class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded w-fit mt-1.5">Qty: ${item.quantity}</p>
+            </div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">₵${(item.price * item.quantity).toFixed(2)}</div>
+          </div>
+        `).join('');
+
+        const totals = cartService.calculateTotals();
+        const taxRate = 0.08;
+        const tax = totals.subtotal * taxRate;
+        const total = totals.subtotal + totals.shipping + tax;
+
+        document.getElementById('summary-subtotal').textContent = `₵${totals.subtotal.toFixed(2)}`;
+        document.getElementById('summary-shipping').textContent = totals.shipping === 0 ? 'Free' : `₵${totals.shipping.toFixed(2)}`;
+        document.getElementById('summary-tax').textContent = `₵${tax.toFixed(2)}`;
+        document.getElementById('summary-total').textContent = `₵${total.toFixed(2)}`;
+      }
+    }
+
+    import orderService from '../utils/orderService.js';
+
+    async function handlePlaceOrder() {
+      const btn = document.getElementById('place-order-btn');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> Processing...`;
+
+      try {
+        const currentUser = authService.getCurrentUser();
+        if (!currentUser) {
+          alert('You must be logged in to place an order.');
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+          return;
+        }
+
+        const cart = cartService.getCart();
+        if (cart.length === 0) {
+          alert('Cart is empty.');
+          window.location.href = 'shop.html';
+          return;
+        }
+
+        const totals = cartService.calculateTotals();
+        const taxRate = 0.08;
+        const tax = totals.subtotal * taxRate;
+        const total = totals.subtotal + totals.shipping + tax;
+
+        const shippingInfo = {
+          firstName: document.getElementById('firstName').value.trim(),
+          lastName: document.getElementById('lastName').value.trim(),
+          address1: document.getElementById('address1').value.trim(),
+          city: document.getElementById('city').value.trim(),
+          state: document.getElementById('state').value,
+          zip: document.getElementById('zip').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+        };
+
+        const orderData = {
+          customer_id: currentUser.uid,
+          customerName: currentUser.displayName || shippingInfo.firstName + ' ' + shippingInfo.lastName,
+          email: currentUser.email,
+          items: cart,
+          shippingInfo: shippingInfo,
+          subtotal: totals.subtotal,
+          shipping: totals.shipping,
+          tax: tax,
+          total: total,
+          orderStatus: 'pending',
+          createdAt: new Date(), // Client side timestamp, server will overwrite with serverTimestamp
+        };
+
+        const result = await orderService.createOrder(orderData);
+
+        if (result.success) {
+          cartService.clearCart();
+          alert('Order placed successfully! 🧋\nOrder ID: ' + result.id);
+          window.location.href = 'shop.html';
+        } else {
+          alert('Failed to place order: ' + result.error);
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+
+      } catch (error) {
+        console.error(error);
+        alert('An unexpected error occurred.');
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    function initializeCheckoutFlow() {
+      // Check cart status
+      if (!checkCartStatus()) {
+        return;
+      }
+
+      // Load saved shipping info if exists
+      const savedShipping = localStorage.getItem('boba_royal_shipping_info');
+      if (savedShipping) {
+        const info = JSON.parse(savedShipping);
+        document.getElementById('firstName').value = info.firstName || '';
+        document.getElementById('lastName').value = info.lastName || '';
+        document.getElementById('address1').value = info.address1 || '';
+        document.getElementById('city').value = info.city || '';
+        document.getElementById('state').value = info.state || '';
+        document.getElementById('zip').value = info.zip || '';
+        document.getElementById('phone').value = info.phone || '';
+        document.getElementById('sameBilling').checked = info.sameBilling !== false;
+      }
+
+      renderSummary();
+      cartService.subscribe(renderSummary);
+      preventLockedSteps();
+
+      document.getElementById('continue-payment-btn')?.addEventListener('click', handleContinueToPayment);
+      document.getElementById('place-order-btn')?.addEventListener('click', handlePlaceOrder);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      if (authService.loading) {
+        authService.subscribe((user, loading) => {
+          if (!loading) {
+            if (!user) {
+              checkAuthentication();
+              return;
+            }
+            initializeCheckoutFlow();
+          }
+        });
+        return;
+      }
+
+      if (!checkAuthentication()) {
+        return;
+      }
+
+      initializeCheckoutFlow();
+    });
+  </script>
+
+</body>
+
+</html>

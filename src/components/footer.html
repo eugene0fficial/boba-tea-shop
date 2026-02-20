@@ -1,0 +1,107 @@
+<!-- ========================================
+     FOOTER COMPONENT
+     Global footer with links, newsletter, and legal info
+     Features:
+     - Newsletter subscription
+     - Navigation links organized by section
+     - Social links placeholder
+     - Copyright and legal links
+     - Responsive layout
+     ======================================== -->
+
+<template id="footer-template">
+  <footer class="w-full bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark pt-16 pb-8">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-10">
+      
+      <!-- Main Footer Content -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+        
+        <!-- Brand Section -->
+        <div class="col-span-1 md:col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+            <h2 class="text-lg font-bold text-text-primary dark:text-white">Boba Royal</h2>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            Bringing the joy of boba to homes everywhere. Sip happy.
+          </p>
+        </div>
+
+        <!-- Shop Links -->
+        <div>
+          <h3 class="font-bold text-text-primary dark:text-white mb-4">Shop</h3>
+          <ul class="flex flex-col gap-2 text-sm text-gray-500 dark:text-gray-400">
+            <li><a class="hover:text-primary transition-colors" href="#kits">Kits</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#teas">Teas</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#toppings">Toppings</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#accessories">Accessories</a></li>
+          </ul>
+        </div>
+
+        <!-- Support Links -->
+        <div>
+          <h3 class="font-bold text-text-primary dark:text-white mb-4">Support</h3>
+          <ul class="flex flex-col gap-2 text-sm text-gray-500 dark:text-gray-400">
+            <li><a class="hover:text-primary transition-colors" href="#faq">FAQ</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#shipping">Shipping</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#returns">Returns</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div>
+          <h3 class="font-bold text-text-primary dark:text-white mb-4">Stay in the loop</h3>
+          <div class="flex flex-col gap-3">
+            <input 
+              class="w-full bg-background-light dark:bg-background-dark border-none rounded-lg px-4 py-2 text-sm focus:ring-1 focus:ring-primary" 
+              placeholder="Enter your email" 
+              type="email"
+            />
+            <button class="bg-text-primary dark:bg-surface-light text-white dark:text-text-primary py-2 rounded-lg text-sm font-bold hover:opacity-90 transition-opacity">
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Section: Legal Links -->
+      <div class="border-t border-border-light dark:border-border-dark pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+        <p>© 2024 Boba Royal. All rights reserved.</p>
+        <div class="flex gap-4 mt-4 md:mt-0">
+          <a href="#privacy" class="hover:text-primary transition-colors">Privacy Policy</a>
+          <a href="#terms" class="hover:text-primary transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<script>
+/**
+ * Footer Component
+ * Manages footer interactions like newsletter signup
+ */
+class Footer {
+  constructor() {
+    this.template = document.querySelector('#footer-template');
+    this.init();
+  }
+
+  init() {
+    if (this.template) {
+      // Add event listeners for newsletter signup
+      console.log('Footer initialized');
+    }
+  }
+}
+
+// Auto-initialize
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    new Footer();
+  });
+} else {
+  new Footer();
+}
+</script>

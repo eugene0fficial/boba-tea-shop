@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Boba Royal \u2014 Checkout</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee2b6c",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221016",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1d5db;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-[#181113]/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.1739 20.1739L27.8261 5.82609C29.1366 7.13663 28.3989 10.1876 26.2002 13.7654C24.8538 15.9564 22.9595 18.3449 20.6522 20.6522C18.3449 22.9595 15.9564 24.8538 13.7654 26.2002C10.1876 28.3989 7.13663 29.1366 5.82609 27.8261L20.1739 42.1739C21.4845 43.4845 24.5355 42.7467 28.1133 40.548C30.3042 39.2016 32.6927 37.3073 35 35C37.3073 32.6927 39.2016 30.3042 40.548 28.1133C42.7467 24.5355 43.4845 21.4845 42.1739 20.1739Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M7.24189 26.4066C7.31369 26.4411 7.64204 26.5637 8.52504 26.3738C9.59462 26.1438 11.0343 25.5311 12.7183 24.4963C14.7583 23.2426 17.0256 21.4503 19.238 19.238C21.4503 17.0256 23.2426 14.7583 24.4963 12.7183C25.5311 11.0343 26.1438 9.59463 26.3738 8.52504C26.5637 7.64204 26.4411 7.31369 26.4066 7.24189C26.345 7.21246 26.143 7.14535 25.6664 7.1918C24.9745 7.25925 23.9954 7.5498 22.7699 8.14278C20.3369 9.32007 17.3369 11.4915 14.4142 14.4142C11.4915 17.3369 9.32007 20.3369 8.14278 22.7699C7.5498 23.9954 7.25925 24.9745 7.1918 25.6664C7.14534 26.143 7.21246 26.345 7.24189 26.4066ZM29.9001 10.7285C29.4519 12.0322 28.7617 13.4172 27.9042 14.8126C26.465 17.1544 24.4686 19.6641 22.0664 22.0664C19.6641 24.4686 17.1544 26.465 14.8126 27.9042C13.4172 28.7617 12.0322 29.4519 10.7285 29.9001L21.5754 40.747C21.6001 40.7606 21.8995 40.931 22.8729 40.7217C23.9424 40.4916 25.3821 39.879 27.0661 38.8441C29.1062 37.5904 31.3734 35.7982 33.5858 33.5858C35.7982 31.3734 37.5904 29.1062 38.8441 27.0661C39.879 25.3821 40.4916 23.9425 40.7216 22.8729C40.931 21.8995 40.7606 21.6001 40.747 21.5754L29.9001 10.7285ZM29.2403 4.41187L43.5881 18.7597C44.9757 20.1473 44.9743 22.1235 44.6322 23.7139C44.2714 25.3919 43.4158 27.2666 42.252 29.1604C40.8128 31.5022 38.8165 34.012 36.4142 36.4142C34.012 38.8165 31.5022 40.8128 29.1604 42.252C27.2666 43.4158 25.3919 44.2714 23.7139 44.6322C22.1235 44.9743 20.1473 44.9757 18.7597 43.5881L4.41187 29.2403C3.29027 28.1187 3.08209 26.5973 3.21067 25.2783C3.34099 23.9415 3.8369 22.4852 4.54214 21.0277C5.96129 18.0948 8.43335 14.7382 11.5858 11.5858C14.7382 8.43335 18.0948 5.9613 21.0277 4.54214C22.4852 3.8369 23.9415 3.34099 25.2783 3.21067C26.5973 3.08209 28.1187 3.29028 29.2403 4.41187Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<a href="../../index.html" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Boba Royal</a>
+</div>
+<!-- Trust Signal -->
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-lg">lock</span>
+<span class="text-sm font-medium">Secure Checkout</span>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<!-- Page Title -->
+<div class="mb-8 flex flex-wrap justify-between items-baseline">
+<h1 class="text-3xl font-bold text-slate-900 dark:text-white">Checkout</h1>
+<a class="text-primary hover:text-primary/80 text-sm font-medium" href="#">Already have an account? Sign in</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- LEFT COLUMN: STEPS -->
+<div class="lg:col-span-7 space-y-4">
+<!-- STEP 1: SHIPPING (OPEN) -->
+<details class="group bg-white dark:bg-[#181113] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden" open="">
+<summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-8 rounded-full bg-primary text-white font-bold text-sm">1</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Shipping Information</h3>
+</div>
+<span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-6 pb-8 border-t border-slate-100 dark:border-slate-800 pt-6">
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<label class="block">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">First Name</span>
+<input class="mt-2 block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4" placeholder="Jane" type="text"/>
+</label>
+<label class="block">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Last Name</span>
+<input class="mt-2 block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4" placeholder="Doe" type="text"/>
+</label>
+</div>
+<label class="block">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Street Address</span>
+<input class="mt-2 block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4" placeholder="123 Boba Lane, Suite 400" type="text"/>
+</label>
+<div class="grid grid-cols-6 gap-5">
+<label class="col-span-6 sm:col-span-3">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">City</span>
+<input class="mt-2 block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4" placeholder="San Francisco" type="text"/>
+</label>
+<label class="col-span-3 sm:col-span-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">State</span>
+<select class="mt-2 block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4">
+<option>CA</option>
+<option>NY</option>
+<option>TX</option>
+</select>
+</label>
+<label class="col-span-3 sm:col-span-1">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Zip</span>
+<input class="mt-2 block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4" placeholder="94103" type="text"/>
+</label>
+</div>
+<label class="block">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Phone Number</span>
+<input class="mt-2 block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4" placeholder="(555) 123-4567" type="tel"/>
+</label>
+<div class="flex items-center gap-3 pt-2">
+<input checked="" class="size-5 rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-slate-900 dark:border-slate-700" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-300">Billing address same as shipping</span>
+</div>
+<div class="pt-4">
+<button class="bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-8 rounded-lg shadow-md shadow-primary/20 transition-all w-full sm:w-auto" type="button">
+                                    Continue to Payment
+                                </button>
+</div>
+</form>
+</div>
+</details>
+<!-- STEP 2: PAYMENT (CLOSED) -->
+<details class="group bg-white dark:bg-[#181113] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-8 rounded-full border-2 border-slate-200 text-slate-400 font-bold text-sm group-open:border-primary group-open:bg-primary group-open:text-white">2</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Payment Details</h3>
+</div>
+<span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-6 pb-8 border-t border-slate-100 dark:border-slate-800 pt-6">
+<!-- Tabs -->
+<div class="flex gap-4 mb-6">
+<button class="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg border-2 border-primary bg-primary/5 text-primary font-bold text-sm">
+<span class="material-symbols-outlined">credit_card</span>
+                                Credit Card
+                            </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition-colors">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                                PayPal
+                            </button>
+</div>
+<div class="space-y-4">
+<label class="block">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Card Number</span>
+<div class="relative mt-2">
+<input class="block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4 pl-12" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-3 text-slate-400">credit_card</span>
+</div>
+</label>
+<div class="grid grid-cols-2 gap-5">
+<label class="block">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Expiry Date</span>
+<input class="mt-2 block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4" placeholder="MM/YY" type="text"/>
+</label>
+<label class="block">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">CVC</span>
+<div class="relative mt-2">
+<input class="block w-full rounded-lg border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary h-12 px-4" placeholder="123" type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-3 text-slate-400 cursor-help text-lg">help</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</details>
+<!-- STEP 3: REVIEW (CLOSED) -->
+<details class="group bg-white dark:bg-[#181113] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-8 rounded-full border-2 border-slate-200 text-slate-400 font-bold text-sm group-open:border-primary group-open:bg-primary group-open:text-white">3</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Review Order</h3>
+</div>
+<span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-6 pb-8 border-t border-slate-100 dark:border-slate-800 pt-6">
+<p class="text-slate-500">Please complete the previous steps to review your order.</p>
+</div>
+</details>
+</div>
+<!-- RIGHT COLUMN: SUMMARY -->
+<div class="lg:col-span-5">
+<div class="sticky top-24">
+<div class="bg-white dark:bg-[#181113] rounded-2xl shadow-lg shadow-gray-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800 p-6 md:p-8">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Order Summary</h2>
+<!-- Product List -->
+<div class="space-y-6 mb-8">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="size-20 shrink-0 bg-orange-50 dark:bg-white/5 rounded-lg flex items-center justify-center overflow-hidden border border-slate-100 dark:border-slate-700">
+<img class="w-full h-full object-cover" data-alt="Clear cup of brown sugar milk tea with visible tapioca pearls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz_gWDZpoTWeAaKhZ2jvIcgEhanJcI92yprdgX6X3MERCvGiUTZVXhROPBJkkzRzgC0P0SNHAq7-vd5E1295l9G934N0zjgc-byk7nqj_Vp36qZsFVxTQI1X4W9wTvdaxblZhwwuvhwjH9sLNoj9Zgrtv-mwXCyHut476FNMFWc2DRtbeeRQICpZhVU5Pi6j1yeToXye5GDIJRqd2U301DqJg_bwg9MsEW-R-u3CKO4QlTmEt4tNeYX8uOIBcKjw_isrzO1go9QBU"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm">Brown Sugar Boba Pearls</h4>
+<p class="text-xs text-slate-500 mt-1">1kg Pack</p>
+</div>
+<p class="font-semibold text-slate-900 dark:text-white text-sm">$18.00</p>
+</div>
+<div class="mt-2 flex items-center justify-between">
+<div class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">Qty: 1</div>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="size-20 shrink-0 bg-green-50 dark:bg-white/5 rounded-lg flex items-center justify-center overflow-hidden border border-slate-100 dark:border-slate-700">
+<img class="w-full h-full object-cover" data-alt="Loose leaf black tea scattered on a wooden surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7bjOsemfZvAUhBgeee1_wg9TrC_BWrAP0-LU3jB1ByqKbL76HKQspd6XiQ-s6DLNeV0H8I8usilPe7_smE-IrNyWDRji0KYfXYNOG1s-FVUm5sMhe2Lx-mVl-JYZ0A08nHZZZwtOclke7Ya5Qrj34F2EoqEeXGv8SXh6laFowXmHp_nGbF5jxjDtJRzpa_7pEsRUekPAFFLgaNa8NNhZY73xNhk67iLfBv-7W0cOtktIeFsyIckpN9gEK7RWuXOvCmD-Iihn6VJM"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm">Assam Black Tea Leaves</h4>
+<p class="text-xs text-slate-500 mt-1">500g Bag</p>
+</div>
+<p class="font-semibold text-slate-900 dark:text-white text-sm">$12.50</p>
+</div>
+<div class="mt-2 flex items-center justify-between">
+<div class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">Qty: 1</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="mb-8">
+<label class="sr-only">Promo Code</label>
+<div class="flex gap-2">
+<input class="block w-full rounded-lg border-slate-200 bg-slate-50 dark:bg-slate-900 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm h-10 px-3" placeholder="Discount code" type="text"/>
+<button class="bg-slate-900 dark:bg-slate-700 text-white dark:text-slate-200 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-800 dark:hover:bg-slate-600 transition-colors">Apply</button>
+</div>
+</div>
+<!-- Calculations -->
+<div class="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-3">
+<div class="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+<span>Subtotal</span>
+<span>$30.50</span>
+</div>
+<div class="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+<span>Shipping</span>
+<span class="text-green-600 font-medium">Free</span>
+</div>
+<div class="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+<span>Tax</span>
+<span>₵2.44</span>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-slate-800 pt-4 mt-4">
+<span class="text-base font-bold text-slate-900 dark:text-white">Total</span>
+<div class="text-right">
+<span class="text-sm text-slate-400 font-normal mr-1">GHS</span>
+<span class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">₵32.94</span>
+</div>
+</div>
+</div>
+<!-- Main Action -->
+<div class="mt-8">
+<button class="w-full bg-[#c9a690] hover:bg-[#b08b73] text-white font-bold py-4 px-4 rounded-xl shadow-lg shadow-[#c9a690]/20 transition-all flex items-center justify-center gap-2 text-lg">
+<span>Place Order</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center text-xs text-slate-400 mt-4 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">lock</span>
+                                Your payments are secure and encrypted.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

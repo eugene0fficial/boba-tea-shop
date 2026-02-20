@@ -1,0 +1,891 @@
+<!-- ========================================
+     PRODUCT DETAIL PAGE
+     Full product information, gallery, reviews
+     SEO-optimized product page
+     ======================================== -->
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Boba Royal — Product Details</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link href="../styles/normalize.css" rel="stylesheet" />
+  <link href="../styles/variables.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../styles/common.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
+
+<div id="product-page" class="min-h-screen">
+  <!-- ===== PRODUCT CONTENT ===== -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <!-- Breadcrumb Navigation -->
+    <nav class="mb-8 text-sm">
+      <ol class="flex gap-2 text-text-secondary dark:text-text-secondary-dark">
+        <li><a href="#/home" data-route="/home" class="hover:text-primary transition-colors">Home</a></li>
+        <li>/</li>
+        <li><a href="#/shop" data-route="/shop" class="hover:text-primary transition-colors">Shop</a></li>
+        <li>/</li>
+        <li class="text-text-primary dark:text-text-primary-dark font-medium">Product Details</li>
+      </ol>
+    </nav>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+      <!-- ===== PRODUCT GALLERY ===== -->
+      <div class="flex flex-col gap-4">
+        <!-- Main Image -->
+        <div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden h-64 sm:h-96 md:h-[500px] flex items-center justify-center shadow-md hover:shadow-lg transition-shadow">
+          <img 
+            id="main-product-image" 
+            src="https://images.unsplash.com/photo-1557803183-3461fcaadaa5?w=800&h=800&fit=crop" 
+            alt="Premium Matcha Green Tea"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Thumbnail Gallery -->
+        <div class="grid grid-cols-4 gap-2">
+          <button class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden h-24 border-2 border-primary shadow-sm hover:shadow-md transition-all" onclick="updateMainImage(this)">
+            <img src="https://images.unsplash.com/photo-1557803183-3461fcaadaa5?w=200&h=200&fit=crop" alt="View 1" class="w-full h-full object-cover" />
+          </button>
+          <button class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden h-24 border-2 border-border-light dark:border-border-dark shadow-sm hover:shadow-md transition-all hover:border-primary" onclick="updateMainImage(this)">
+            <img src="https://images.unsplash.com/photo-1597318972784-a5a6d6c18e80?w=200&h=200&fit=crop" alt="View 2" class="w-full h-full object-cover" />
+          </button>
+          <button class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden h-24 border-2 border-border-light dark:border-border-dark shadow-sm hover:shadow-md transition-all hover:border-primary" onclick="updateMainImage(this)">
+            <img src="https://images.unsplash.com/photo-1599599810694-b5ac4dd33e90?w=200&h=200&fit=crop" alt="View 3" class="w-full h-full object-cover" />
+          </button>
+          <button class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden h-24 border-2 border-border-light dark:border-border-dark shadow-sm hover:shadow-md transition-all hover:border-primary" onclick="updateMainImage(this)">
+            <img src="https://images.unsplash.com/photo-1535228313694-4fd50287759d?w=200&h=200&fit=crop" alt="View 4" class="w-full h-full object-cover" />
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== PRODUCT INFO ===== -->
+      <div class="flex flex-col gap-6">
+        <!-- Breadcrumb on mobile -->
+        <div class="md:hidden">
+          <span class="inline-block bg-accent-light dark:bg-accent-dark text-accent-text px-3 py-1 rounded-full text-sm font-medium mb-4">Tea Base</span>
+        </div>
+
+        <!-- Product Title -->
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-text-primary dark:text-text-primary-dark mb-2">
+            Premium Matcha Green Tea
+          </h1>
+          <p class="text-text-secondary dark:text-text-secondary-dark">Grade A Ceremonial Matcha from Japan</p>
+        </div>
+
+        <!-- Rating -->
+        <div class="flex items-center gap-2">
+          <div class="flex gap-1">
+            <span class="material-symbols-outlined text-lg text-primary">star</span>
+            <span class="material-symbols-outlined text-lg text-primary">star</span>
+            <span class="material-symbols-outlined text-lg text-primary">star</span>
+            <span class="material-symbols-outlined text-lg text-primary">star</span>
+            <span class="material-symbols-outlined text-lg text-primary">star</span>
+          </div>
+          <span class="text-sm font-medium text-text-primary dark:text-text-primary-dark">(328 Reviews)</span>
+        </div>
+
+        <!-- Price Section -->
+        <div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg border border-border-light dark:border-border-dark">
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-4xl font-bold text-primary">₵34.99</span>
+            <span class="text-lg text-text-secondary dark:text-text-secondary-dark line-through">₵44.99</span>
+            <span class="text-sm font-medium bg-danger text-white px-2 py-1 rounded">22% OFF</span>
+          </div>
+          <p class="text-sm text-success font-medium">In Stock (24 available)</p>
+        </div>
+
+        <!-- Quick Details -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+            <p class="text-xs text-text-secondary dark:text-text-secondary-dark mb-1">Weight</p>
+            <p class="font-medium text-text-primary dark:text-text-primary-dark">100g</p>
+          </div>
+          <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+            <p class="text-xs text-text-secondary dark:text-text-secondary-dark mb-1">Origin</p>
+            <p class="font-medium text-text-primary dark:text-text-primary-dark">Japan</p>
+          </div>
+          <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+            <p class="text-xs text-text-secondary dark:text-text-secondary-dark mb-1">Grade</p>
+            <p class="font-medium text-text-primary dark:text-text-primary-dark">Ceremonial</p>
+          </div>
+          <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+            <p class="text-xs text-text-secondary dark:text-text-secondary-dark mb-1">Shelf Life</p>
+            <p class="font-medium text-text-primary dark:text-text-primary-dark">18 Months</p>
+          </div>
+        </div>
+
+        <!-- Quantity Selector -->
+        <div class="flex items-center gap-4">
+          <label class="text-sm font-medium text-text-primary dark:text-text-primary-dark">Quantity:</label>
+          <div class="flex items-center border border-border-light dark:border-border-dark rounded-lg">
+            <button onclick="decreaseQuantity()" class="px-3 py-2 text-text-secondary hover:bg-background-light dark:hover:bg-background-dark transition-colors">−</button>
+            <input id="quantity" type="number" value="1" min="1" max="100" aria-label="Product quantity" class="w-16 text-center border-x border-border-light dark:border-border-dark py-2 bg-transparent text-text-primary dark:text-text-primary-dark" />
+            <button onclick="increaseQuantity()" class="px-3 py-2 text-text-secondary hover:bg-background-light dark:hover:bg-background-dark transition-colors">+</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+          <button onclick="addToCart()" class="flex-1 bg-primary text-white font-medium py-3 rounded-lg hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 shadow-md hover:shadow-lg">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            Add to Cart
+          </button>
+          <button onclick="toggleWishlist()" class="px-4 py-3 border-2 border-primary text-primary rounded-lg hover:bg-primary/10 transition-colors flex items-center justify-center">
+            <span class="material-symbols-outlined" id="wishlist-icon">favorite</span>
+          </button>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="flex gap-4 text-sm">
+          <div class="flex items-center gap-2 text-text-secondary dark:text-text-secondary-dark">
+            <span class="material-symbols-outlined text-base">verified</span>
+            <span>Authenticity Guaranteed</span>
+          </div>
+          <div class="flex items-center gap-2 text-text-secondary dark:text-text-secondary-dark">
+            <span class="material-symbols-outlined text-base">local_shipping</span>
+            <span>Free Shipping Over ₵50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TABS SECTION ===== -->
+    <div class="mb-16">
+      <div class="flex border-b border-border-light dark:border-border-dark mb-6" role="tablist">
+        <button class="px-6 py-4 font-medium text-primary border-b-2 border-primary transition-colors" role="tab" aria-selected="true" onclick="switchTab(0)">
+          Description
+        </button>
+        <button class="px-6 py-4 font-medium text-text-secondary dark:text-text-secondary-dark border-b-2 border-transparent hover:text-primary transition-colors" role="tab" aria-selected="false" onclick="switchTab(1)">
+          Reviews
+        </button>
+        <button class="px-6 py-4 font-medium text-text-secondary dark:text-text-secondary-dark border-b-2 border-transparent hover:text-primary transition-colors" role="tab" aria-selected="false" onclick="switchTab(2)">
+          Specifications
+        </button>
+      </div>
+
+      <!-- Description Tab -->
+      <div id="tab-0" class="tab-content">
+        <div class="prose dark:prose-invert max-w-none">
+          <h3 class="text-xl font-bold mb-4 text-text-primary dark:text-text-primary-dark">Premium Grade A Ceremonial Matcha</h3>
+          <p class="text-text-secondary dark:text-text-secondary-dark mb-4">
+            Experience the authentic taste of ceremonial-grade matcha sourced directly from Uji, Japan. This vibrant green powder is produced from shade-grown tea leaves, which increases chlorophyll and amino acid content, resulting in a naturally sweet flavor with subtle vegetal notes.
+          </p>
+          <h4 class="font-bold mb-2 text-text-primary dark:text-text-primary-dark">Key Benefits:</h4>
+          <ul class="list-disc list-inside mb-4 text-text-secondary dark:text-text-secondary-dark space-y-2">
+            <li>Rich in antioxidants and L-theanine</li>
+            <li>Sustained energy without jitters</li>
+            <li>Supports mental clarity and focus</li>
+            <li>Perfect for traditional matcha tea ceremonies</li>
+            <li>No added sugars or artificial ingredients</li>
+          </ul>
+          <p class="text-text-secondary dark:text-text-secondary-dark">
+            Each 100g tin contains approximately 50-70 servings of premium matcha powder. Store in a cool, dry place away from direct sunlight for optimal freshness.
+          </p>
+        </div>
+      </div>
+
+      <!-- Reviews Tab -->
+      <div id="tab-1" class="tab-content hidden">
+        <div class="space-y-6">
+          <!-- Review Item -->
+          <div class="border-b border-border-light dark:border-border-dark pb-6">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <p class="font-bold text-text-primary dark:text-text-primary-dark">Sarah Johnson</p>
+                <div class="flex gap-1 mt-1">
+                  <span class="material-symbols-outlined text-sm text-primary">star</span>
+                  <span class="material-symbols-outlined text-sm text-primary">star</span>
+                  <span class="material-symbols-outlined text-sm text-primary">star</span>
+                  <span class="material-symbols-outlined text-sm text-primary">star</span>
+                  <span class="material-symbols-outlined text-sm text-primary">star</span>
+                </div>
+              </div>
+              <span class="text-sm text-text-secondary dark:text-text-secondary-dark">2 weeks ago</span>
+            </div>
+            <p class="text-text-secondary dark:text-text-secondary-dark">Outstanding quality matcha! The color is vibrant and the taste is authentic. This is perfect for my morning ritual.</p>
+          </div>
+
+          <!-- Review Item -->
+          <div class="border-b border-border-light dark:border-border-dark pb-6">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <p class="font-bold text-text-primary dark:text-text-primary-dark">Michael Chen</p>
+                <div class="flex gap-1 mt-1">
+                  <span class="material-symbols-outlined text-sm text-primary">star</span>
+                  <span class="material-symbols-outlined text-sm text-primary">star</span>
+                  <span class="material-symbols-outlined text-sm text-primary">star</span>
+                  <span class="material-symbols-outlined text-sm text-primary">star</span>
+                </div>
+              </div>
+              <span class="text-sm text-text-secondary dark:text-text-secondary-dark">1 month ago</span>
+            </div>
+            <p class="text-text-secondary dark:text-text-secondary-dark">Great product with fast shipping. Highly recommend to anyone serious about their matcha.</p>
+          </div>
+        </div>
+
+        <!-- Load More Reviews -->
+        <button class="mt-8 px-6 py-3 border-2 border-primary text-primary rounded-lg hover:bg-primary/10 transition-colors font-medium w-full">
+          Load More Reviews
+        </button>
+      </div>
+
+      <!-- Specifications Tab -->
+      <div id="tab-2" class="tab-content hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg border border-border-light dark:border-border-dark">
+            <h4 class="font-bold mb-4 text-text-primary dark:text-text-primary-dark">General Information</h4>
+            <dl class="space-y-3">
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Product Name:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">Ceremonial Matcha</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Weight:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">100g</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Origin:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">Uji, Japan</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Grade:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">Grade A Ceremonial</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg border border-border-light dark:border-border-dark">
+            <h4 class="font-bold mb-4 text-text-primary dark:text-text-primary-dark">Nutritional Information</h4>
+            <dl class="space-y-3">
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Shelf Life:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">18 Months</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Storage:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">Cool & Dry</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Servings:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">50-70 per tin</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Certified:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">Organic</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RELATED PRODUCTS ===== -->
+    <div>
+      <h2 class="text-2xl md:text-3xl font-bold mb-8 text-text-primary dark:text-text-primary-dark">
+        Related Products
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Related Product 1 -->
+        <a href="#/product" data-route="/product" class="group cursor-pointer">
+          <div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-md group-hover:shadow-lg transition-shadow h-64 mb-4 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1597318972784-a5a6d6c18e80?w=300&h=300&fit=crop" alt="Green Tea Powder" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <p class="font-semibold text-text-primary dark:text-text-primary-dark group-hover:text-primary transition-colors">Organic Green Tea Powder</p>
+          <p class="text-primary font-bold mt-2">₵24.99</p>
+        </a>
+
+        <!-- Related Product 2 -->
+        <a href="#/product" data-route="/product" class="group cursor-pointer">
+          <div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-md group-hover:shadow-lg transition-shadow h-64 mb-4 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1599599810694-b5ac4dd33e90?w=300&h=300&fit=crop" alt="Tapioca Pearls" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <p class="font-semibold text-text-primary dark:text-text-primary-dark group-hover:text-primary transition-colors">Premium Tapioca Pearls</p>
+          <p class="text-primary font-bold mt-2">₵18.99</p>
+        </a>
+
+        <!-- Related Product 3 -->
+        <a href="#/product" data-route="/product" class="group cursor-pointer">
+          <div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-md group-hover:shadow-lg transition-shadow h-64 mb-4 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1535228313694-4fd50287759d?w=300&h=300&fit=crop" alt="Taro Powder" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <p class="font-semibold text-text-primary dark:text-text-primary-dark group-hover:text-primary transition-colors">Pure Taro Powder</p>
+          <p class="text-primary font-bold mt-2">₵22.99</p>
+        </a>
+
+        <!-- Related Product 4 -->
+        <a href="#/product" data-route="/product" class="group cursor-pointer">
+          <div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-md group-hover:shadow-lg transition-shadow h-64 mb-4 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1597318972784-a5a6d6c18e80?w=300&h=300&fit=crop" alt="Boba Kit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <p class="font-semibold text-text-primary dark:text-text-primary-dark group-hover:text-primary transition-colors">Complete Boba Kit</p>
+          <p class="text-primary font-bold mt-2">₵59.99</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STYLES ===== -->
+<style>
+  .tab-content {
+    animation: fadeIn 0.3s ease-in;
+  }
+
+  .tab-content.hidden {
+    display: none;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .prose {
+    color: inherit;
+  }
+
+  .prose h3 {
+    font-weight: 700;
+    margin-top: 1.5em;
+  }
+
+  .prose h4 {
+    font-weight: 600;
+    margin-top: 1em;
+  }
+
+  .prose ul {
+    margin-top: 0.5em;
+  }
+</style>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script type="module">
+  // Import services
+  import { productService } from '../utils/productService.js';
+
+  // ========================================
+  // PRODUCT DETAIL CONTROLLER
+  // ========================================
+
+  class ProductDetailController {
+    constructor() {
+      this.product = null;
+      this.allImages = [];
+      this.quantity = 1;
+
+      // Wait for DOM content to load
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => this.initialize());
+      } else {
+        this.initialize();
+      }
+    }
+
+    /**
+     * Initialize controller
+     */
+    initialize() {
+      const productId = this.getProductIdFromURL();
+
+      if (!productId) {
+        this.showError('No product specified');
+        return;
+      }
+
+      this.loadProduct(productId);
+    }
+
+    /**
+     * Get product ID from URL
+     */
+    getProductIdFromURL() {
+      const params = new URLSearchParams(window.location.hash.split('?')[1]);
+      return params.get('id');
+    }
+
+    /**
+     * Load product by ID
+     */
+    loadProduct(productId) {
+      try {
+        this.product = productService.getProduct(productId);
+
+        if (!this.product) {
+          this.showError(`Product not found (ID: ${productId})`);
+          return;
+        }
+
+        this.renderProductDetails();
+        this.loadRelatedProducts();
+      } catch (error) {
+        console.error('Error loading product:', error);
+        this.showError('Failed to load product. Please try again.');
+      }
+    }
+
+    /**
+     * Show error message
+     */
+    showError(message) {
+      const productPage = document.getElementById('product-page');
+      productPage.innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+          <span class="material-symbols-outlined text-6xl text-gray-300 dark:text-gray-700 mb-4 block">error_outline</span>
+          <h1 class="text-3xl font-bold text-[#181113] dark:text-white mb-2">Product Not Found</h1>
+          <p class="text-gray-600 dark:text-gray-400 mb-6">${message}</p>
+          <a href="#/shop" class="inline-block px-6 py-3 bg-primary text-white font-bold rounded-lg hover:bg-red-700 transition-colors">
+            Back to Shop
+          </a>
+        </div>
+      `;
+    }
+
+    /**
+     * Render all product details
+     */
+    renderProductDetails() {
+      this.updateBreadcrumb();
+      this.setupImageGallery();
+      this.updateProductInfo();
+      this.setupTabContent();
+      this.setupEventListeners();
+    }
+
+    /**
+     * Update breadcrumb
+     */
+    updateBreadcrumb() {
+      const categoryLink = document.querySelector('[data-route="/shop"]');
+      if (categoryLink) {
+        categoryLink.textContent = this.product.category;
+      }
+    }
+
+    /**
+     * Setup image gallery
+     */
+    setupImageGallery() {
+      const mainImg = document.getElementById('main-product-image');
+      mainImg.src = this.product.image;
+      mainImg.alt = this.product.name;
+
+      // Generate multiple image variations (using same image with parameters)
+      this.allImages = [
+        this.product.image,
+        this.product.image.replace('w=800', 'w=200'),
+        'https://images.unsplash.com/photo-1597318972784-a5a6d6c18e80?w=200&h=200&fit=crop',
+        'https://images.unsplash.com/photo-1599599810694-b5ac4dd33e90?w=200&h=200&fit=crop',
+      ];
+
+      const thumbnailContainer = document.querySelector('.grid.grid-cols-4');
+      thumbnailContainer.innerHTML = this.allImages
+        .map(
+          (img, idx) => `
+        <button 
+          class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden h-24 border-2 ${
+            idx === 0
+              ? 'border-primary'
+              : 'border-border-light dark:border-border-dark'
+          } shadow-sm hover:shadow-md transition-all ${
+            idx === 0 ? '' : 'hover:border-primary'
+          }"
+          onclick="productDetailController.updateMainImage(this)"
+        >
+          <img src="${img}" alt="View ${idx + 1}" class="w-full h-full object-cover" />
+        </button>
+      `
+        )
+        .join('');
+    }
+
+    /**
+     * Update product information
+     */
+    updateProductInfo() {
+      // Category badge
+      const categoryBadge = document.querySelector('.inline-block.bg-accent-light');
+      if (categoryBadge) {
+        categoryBadge.textContent = this.product.category;
+      }
+
+      // Title and subtitle
+      document.querySelector('h1.text-3xl.md\\:text-4xl').textContent = this.product.name;
+      document.querySelector('p.text-text-secondary.dark\\:text-text-secondary-dark').textContent =
+        this.product.description.substring(0, 100) + '...';
+
+      // Rating
+      const ratingContainer = document.querySelector('.flex.items-center.gap-2');
+      const stars = Math.round(this.product.rating);
+      const emptyStars = 5 - stars;
+      ratingContainer.innerHTML = `
+        <div class="flex gap-1">
+          ${'<span class="material-symbols-outlined text-lg text-primary">star</span>'.repeat(stars)}
+          ${'<span class="material-symbols-outlined text-lg text-gray-300">star</span>'.repeat(emptyStars)}
+        </div>
+        <span class="text-sm font-medium text-text-primary dark:text-text-primary-dark">(${this.product.reviews} Reviews)</span>
+      `;
+
+      // Price section
+      const discount = this.product.originalPrice
+        ? Math.round(((this.product.originalPrice - this.product.price) / this.product.originalPrice) * 100)
+        : null;
+
+      const priceSection = document.querySelector('.bg-surface-light.dark\\:bg-surface-dark.p-4.rounded-lg.border');
+      priceSection.innerHTML = `
+        <div class="flex items-baseline gap-2 mb-2">
+          <span class="text-4xl font-bold text-primary">$${this.product.price.toFixed(2)}</span>
+          ${
+            this.product.originalPrice
+              ? `<span class="text-lg text-text-secondary dark:text-text-secondary-dark line-through">$${this.product.originalPrice.toFixed(2)}</span>
+                 <span class="text-sm font-medium bg-danger text-white px-2 py-1 rounded">${discount}% OFF</span>`
+              : ''
+          }
+        </div>
+        <p class="text-sm font-medium ${this.product.stock > 0 ? 'text-success' : 'text-danger'}">
+          ${this.product.stock > 0 ? `In Stock (${this.product.stock} available)` : 'Out of Stock'}
+        </p>
+      `;
+
+      // Quick details
+      const detailsGrid = document.querySelector('.grid.grid-cols-2.gap-4');
+      detailsGrid.innerHTML = `
+        <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+          <p class="text-xs text-text-secondary dark:text-text-secondary-dark mb-1">Weight</p>
+          <p class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.weight}</p>
+        </div>
+        <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+          <p class="text-xs text-text-secondary dark:text-text-secondary-dark mb-1">Origin</p>
+          <p class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.origin}</p>
+        </div>
+        <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+          <p class="text-xs text-text-secondary dark:text-text-secondary-dark mb-1">SKU</p>
+          <p class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.sku}</p>
+        </div>
+        <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+          <p class="text-xs text-text-secondary dark:text-text-secondary-dark mb-1">Shelf Life</p>
+          <p class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.shelf_life}</p>
+        </div>
+      `;
+
+      // Update quantity input max value
+      const quantityInput = document.getElementById('quantity');
+      quantityInput.max = this.product.stock;
+      quantityInput.disabled = this.product.stock === 0;
+
+      // Update add to cart button state
+      const addToCartBtn = document.querySelector('button[onclick="addToCart()"]');
+      if (this.product.stock === 0) {
+        addToCartBtn.disabled = true;
+        addToCartBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        addToCartBtn.textContent = 'Out of Stock';
+      } else {
+        addToCartBtn.disabled = false;
+        addToCartBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        addToCartBtn.innerHTML = '<span class="material-symbols-outlined">shopping_bag</span> Add to Cart';
+      }
+    }
+
+    /**
+     * Setup tab content
+     */
+    setupTabContent() {
+      // Description tab
+      const descTab = document.getElementById('tab-0');
+      descTab.innerHTML = `
+        <div class="prose dark:prose-invert max-w-none">
+          <h3 class="text-xl font-bold mb-4 text-text-primary dark:text-text-primary-dark">${this.product.name}</h3>
+          <p class="text-text-secondary dark:text-text-secondary-dark mb-4">
+            ${this.product.description}
+          </p>
+          <h4 class="font-bold mb-2 text-text-primary dark:text-text-primary-dark">Key Benefits:</h4>
+          <ul class="list-disc list-inside mb-4 text-text-secondary dark:text-text-secondary-dark space-y-2">
+            <li>Premium quality from ${this.product.origin}</li>
+            <li>Perfect for authentic boba tea preparation</li>
+            <li>${this.product.shelf_life} shelf life</li>
+            <li>Contains approximately ${Math.ceil(this.product.stock / 2)}-${Math.ceil(this.product.stock * 0.75)} servings</li>
+            <li>Store in a cool, dry place away from direct sunlight</li>
+          </ul>
+          <h4 class="font-bold mb-2 text-text-primary dark:text-text-primary-dark">Usage Instructions:</h4>
+          <ol class="list-decimal list-inside text-text-secondary dark:text-text-secondary-dark space-y-2">
+            <li>Store product in cool, dry conditions</li>
+            <li>Use recommended serving size for best results</li>
+            <li>Prepare according to product category</li>
+            <li>Follow expiration date (${this.product.shelf_life} from purchase)</li>
+            <li>Keep sealed when not in use</li>
+          </ol>
+        </div>
+      `;
+
+      // Specifications tab
+      const specsTab = document.getElementById('tab-2');
+      specsTab.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg border border-border-light dark:border-border-dark">
+            <h4 class="font-bold mb-4 text-text-primary dark:text-text-primary-dark">General Information</h4>
+            <dl class="space-y-3">
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Product Name:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.name}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Weight:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.weight}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Origin:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.origin}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">SKU:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.sku}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Category:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.category}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg border border-border-light dark:border-border-dark">
+            <h4 class="font-bold mb-4 text-text-primary dark:text-text-primary-dark">Stock & Availability</h4>
+            <dl class="space-y-3">
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Stock Status:</dt>
+                <dd class="font-medium ${this.product.stock > 0 ? 'text-success' : 'text-danger'}">${this.product.stock > 0 ? 'In Stock' : 'Out of Stock'}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Units Available:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.stock}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Shelf Life:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.shelf_life}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Price:</dt>
+                <dd class="font-medium text-primary">$${this.product.price.toFixed(2)}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-text-secondary dark:text-text-secondary-dark">Rating:</dt>
+                <dd class="font-medium text-text-primary dark:text-text-primary-dark">${this.product.rating}/5 (${this.product.reviews} reviews)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Setup event listeners
+     */
+    setupEventListeners() {
+      // Update global functions for onclick handlers
+      window.increaseQuantity = () => this.increaseQuantity();
+      window.decreaseQuantity = () => this.decreaseQuantity();
+      window.addToCart = () => this.addToCart();
+      window.toggleWishlist = () => this.toggleWishlist();
+      window.switchTab = (idx) => this.switchTab(idx);
+    }
+
+    /**
+     * Update main product image
+     */
+    updateMainImage(button) {
+      const img = button.querySelector('img');
+      const mainImg = document.getElementById('main-product-image');
+      mainImg.src = img.src;
+
+      // Update active border
+      document.querySelectorAll('.grid.grid-cols-4 button').forEach((btn) => {
+        btn.classList.remove('border-primary');
+        btn.classList.add('border-border-light', 'dark:border-border-dark');
+      });
+      button.classList.remove('border-border-light', 'dark:border-border-dark');
+      button.classList.add('border-primary');
+    }
+
+    /**
+     * Increase quantity
+     */
+    increaseQuantity() {
+      const input = document.getElementById('quantity');
+      const newValue = Math.min(this.product.stock, parseInt(input.value) + 1);
+      input.value = newValue;
+      this.quantity = newValue;
+    }
+
+    /**
+     * Decrease quantity
+     */
+    decreaseQuantity() {
+      const input = document.getElementById('quantity');
+      const newValue = Math.max(1, parseInt(input.value) - 1);
+      input.value = newValue;
+      this.quantity = newValue;
+    }
+
+    /**
+     * Add product to cart
+     */
+    addToCart() {
+      const quantity = parseInt(document.getElementById('quantity').value);
+
+      if (quantity <= 0 || quantity > this.product.stock) {
+        alert('Invalid quantity');
+        return;
+      }
+
+      // Create cart item
+      const cartItem = {
+        id: this.product.id,
+        name: this.product.name,
+        price: this.product.price,
+        quantity: quantity,
+        image: this.product.image,
+        category: this.product.category,
+      };
+
+      // Get existing cart from localStorage
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+      // Check if product already in cart
+      const existingItem = cart.find((item) => item.id === this.product.id);
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push(cartItem);
+      }
+
+      // Save to localStorage
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      // Show success message
+      this.showCartNotification(quantity);
+
+      // Reset quantity
+      document.getElementById('quantity').value = 1;
+      this.quantity = 1;
+    }
+
+    /**
+     * Show cart notification
+     */
+    showCartNotification(quantity) {
+      const notification = document.createElement('div');
+      notification.className =
+        'fixed bottom-6 right-6 bg-success text-white px-6 py-4 rounded-lg shadow-lg flex items-center gap-2 z-50 animate-pulse';
+      notification.innerHTML = `
+        <span class="material-symbols-outlined">check_circle</span>
+        <span>${quantity} item${quantity > 1 ? 's' : ''} added to cart!</span>
+      `;
+
+      document.body.appendChild(notification);
+
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+
+    /**
+     * Toggle wishlist
+     */
+    toggleWishlist() {
+      const icon = document.getElementById('wishlist-icon');
+      const isWishlisted = icon.textContent === 'favorite';
+
+      icon.textContent = isWishlisted ? 'favorite_border' : 'favorite';
+
+      // Save to localStorage
+      let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      if (isWishlisted) {
+        wishlist = wishlist.filter((id) => id !== this.product.id);
+      } else {
+        wishlist.push(this.product.id);
+      }
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+    }
+
+    /**
+     * Load related products
+     */
+    loadRelatedProducts() {
+      try {
+        const related = productService.getRelated(this.product.id, 4);
+
+        const relatedContainer = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-4.gap-6');
+        relatedContainer.innerHTML = related
+          .map(
+            (product) => `
+          <a href="#/product?id=${product.id}" class="group cursor-pointer">
+            <div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-md group-hover:shadow-lg transition-shadow h-64 mb-4 flex items-center justify-center">
+              <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <p class="font-semibold text-text-primary dark:text-text-primary-dark group-hover:text-primary transition-colors line-clamp-2">${product.name}</p>
+            <p class="text-primary font-bold mt-2">$${product.price.toFixed(2)}</p>
+          </a>
+        `
+          )
+          .join('');
+      } catch (error) {
+        console.error('Error loading related products:', error);
+      }
+    }
+
+    /**
+     * Switch between tabs
+     */
+    switchTab(tabIndex) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach((tab) => {
+        tab.classList.add('hidden');
+      });
+
+      // Show selected tab
+      document.getElementById(`tab-${tabIndex}`).classList.remove('hidden');
+
+      // Update tab button states
+      document.querySelectorAll('[role="tab"]').forEach((btn, idx) => {
+        if (idx === tabIndex) {
+          btn.classList.add('text-primary', 'border-primary');
+          btn.classList.remove('text-text-secondary', 'dark:text-text-secondary-dark', 'border-transparent');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          btn.classList.remove('text-primary', 'border-primary');
+          btn.classList.add('text-text-secondary', 'dark:text-text-secondary-dark', 'border-transparent');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+  }
+
+  // Initialize on page load
+  const productDetailController = new ProductDetailController();
+  window.productDetailController = productDetailController;
+</script>
+</div>
+</body>
+</html>

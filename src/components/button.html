@@ -1,0 +1,205 @@
+<!-- ========================================
+     BUTTON COMPONENT
+     Reusable button with multiple variants
+     Features:
+     - Primary, secondary, and outline variants
+     - Size options (sm, md, lg)
+     - Icon support
+     - Loading state
+     - Disabled state
+     ======================================== -->
+
+<template id="button-template">
+  <button class="btn" data-variant="primary" data-size="md">
+    <span class="material-symbols-outlined" style="display: none;">button_icon</span>
+    <span data-button-text>Click Me</span>
+  </button>
+</template>
+
+<style>
+  /* Button Variants */
+  .btn {
+    font-family: var(--font-family-display);
+    font-weight: var(--font-weight-bold);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: none;
+    position: relative;
+  }
+
+  /* Primary Button */
+  .btn[data-variant="primary"] {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(238, 43, 108, 0.2);
+  }
+
+  .btn[data-variant="primary"]:hover:not(:disabled) {
+    background-color: rgba(238, 43, 108, 0.9);
+    transform: translateY(-2px);
+  }
+
+  .btn[data-variant="primary"]:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  /* Secondary Button */
+  .btn[data-variant="secondary"] {
+    background-color: var(--color-surface-light);
+    color: var(--color-text-primary);
+    border: 1px solid #e6dbdf;
+  }
+
+  .btn[data-variant="secondary"]:hover:not(:disabled) {
+    background-color: #f9f8f8;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  /* Outline Button */
+  .btn[data-variant="outline"] {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+  }
+
+  .btn[data-variant="outline"]:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+  }
+
+  /* Danger Button */
+  .btn[data-variant="danger"] {
+    background-color: var(--color-danger);
+    color: white;
+  }
+
+  .btn[data-variant="danger"]:hover:not(:disabled) {
+    background-color: #dc2626;
+  }
+
+  /* Button Sizes */
+  .btn[data-size="sm"] {
+    font-size: var(--font-size-sm);
+    padding: 0.5rem 1rem;
+  }
+
+  .btn[data-size="md"] {
+    font-size: var(--font-size-base);
+    padding: 0.75rem 1.5rem;
+  }
+
+  .btn[data-size="lg"] {
+    font-size: var(--font-size-lg);
+    padding: 1rem 2rem;
+  }
+
+  /* Disabled State */
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Loading State */
+  .btn.loading {
+    pointer-events: none;
+  }
+
+  .btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+</style>
+
+<script>
+/**
+ * Button Component
+ * Reusable button with variants and states
+ */
+class Button {
+  constructor(options = {}) {
+    this.options = {
+      variant: 'primary',
+      size: 'md',
+      text: 'Click Me',
+      icon: null,
+      disabled: false,
+      onClick: null,
+      ...options
+    };
+    
+    this.element = this.create();
+  }
+
+  /**
+   * Create button element
+   * @returns {HTMLElement}
+   */
+  create() {
+    const template = document.querySelector('#button-template');
+    const button = template ? template.content.cloneNode(true).querySelector('.btn') : document.createElement('button');
+    
+    button.className = 'btn';
+    button.dataset.variant = this.options.variant;
+    button.dataset.size = this.options.size;
+    button.textContent = this.options.text;
+    
+    if (this.options.disabled) {
+      button.disabled = true;
+    }
+    
+    if (this.options.onClick) {
+      button.addEventListener('click', this.options.onClick);
+    }
+    
+    if (this.options.icon) {
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'material-symbols-outlined';
+      iconSpan.textContent = this.options.icon;
+      button.insertBefore(iconSpan, button.firstChild);
+    }
+    
+    return button;
+  }
+
+  /**
+   * Set loading state
+   * @param {boolean} isLoading
+   */
+  setLoading(isLoading) {
+    if (isLoading) {
+      this.element.classList.add('loading');
+      this.element.disabled = true;
+    } else {
+      this.element.classList.remove('loading');
+      this.element.disabled = false;
+    }
+  }
+
+  /**
+   * Render button to DOM
+   * @param {HTMLElement} container
+   */
+  render(container) {
+    container.appendChild(this.element);
+    return this.element;
+  }
+}
+</script>

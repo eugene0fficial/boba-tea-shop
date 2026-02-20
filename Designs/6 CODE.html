@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Boba Royal - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&amp;family=Noto+Sans:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec9213",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221a10",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#181511] dark:text-gray-100 font-display min-h-screen flex flex-col">
+<!-- Minimal Header -->
+<header class="w-full px-6 py-4 flex items-center justify-between absolute top-0 left-0 z-10 lg:px-10">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">local_cafe</span>
+</div>
+<h2 class="text-[#181511] dark:text-white text-lg font-bold tracking-tight">Boba Royal</h2>
+</div>
+<a class="text-sm font-medium hover:text-primary transition-colors text-[#181511] dark:text-gray-200" href="#">
+            Back to Home
+        </a>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex items-center justify-center p-4 py-20">
+<!-- Auth Card -->
+<div class="bg-white dark:bg-[#1e1e1e] w-full max-w-[1000px] min-h-[600px] rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row relative">
+<!-- Left Side: Image & Aesthetic -->
+<div class="hidden md:flex w-1/2 relative bg-gray-100 flex-col justify-end p-10 group overflow-hidden">
+<!-- Background Image -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 hover:scale-105" data-alt="Close up of a milk tea with tapioca pearls and ice in a plastic cup" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAETCohsXd_DEBsnBFrH4gNtoQv6ojwlQWY5IOhpg3hTqJuTlMDh7XGTFtmC6rAovM3my1SLkzsxKSKes9-1Dt0uEVMOKlrR9mYOYvFNikMXMMWousFlp0L4f-JX5rYaOfyMZ1ODtovmIDdCKztrJMeoQn9g6fIxeQEG-KrNaBS5bUg1sL8rNq0vpwjlPH5lJWY-e1xghqNvpyZNG4H1nBLhzcrft4Spdr8Vj_e94veqqZoIc0AEAMYtvXi7yob-XTJ_WdLtwZqTEI');">
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+<!-- Content over image -->
+<div class="relative z-10 text-white">
+<div class="mb-4">
+<span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold border border-white/30">
+                            New Collection
+                        </span>
+</div>
+<h2 class="text-3xl font-bold leading-tight mb-2">Brew happiness at home.</h2>
+<p class="text-white/80 text-sm font-medium leading-relaxed max-w-sm">
+                        Discover our premium selection of tea leaves, tapioca pearls, and syrups crafted for the perfect sip.
+                    </p>
+</div>
+</div>
+<!-- Right Side: Form -->
+<div class="w-full md:w-1/2 flex flex-col p-8 lg:p-12 justify-center">
+<div class="max-w-[400px] mx-auto w-full">
+<!-- Heading -->
+<div class="mb-8 text-center md:text-left">
+<h1 class="text-3xl font-bold text-[#181511] dark:text-white mb-2">Welcome Back</h1>
+<p class="text-[#897961] dark:text-gray-400 text-sm">Please enter your details to sign in.</p>
+</div>
+<!-- Tabs -->
+<div class="flex border-b border-[#e6e1db] dark:border-gray-700 mb-8">
+<button class="flex-1 pb-3 border-b-[3px] border-primary text-[#181511] dark:text-white font-bold text-sm tracking-wide transition-colors">
+                            Log In
+                        </button>
+<button class="flex-1 pb-3 border-b-[3px] border-transparent text-[#897961] dark:text-gray-500 hover:text-[#181511] dark:hover:text-gray-300 font-bold text-sm tracking-wide transition-colors">
+                            Sign Up
+                        </button>
+</div>
+<!-- Form Inputs -->
+<form class="flex flex-col gap-5">
+<!-- Email Field -->
+<div class="flex flex-col gap-2">
+<label class="text-[#181511] dark:text-gray-200 text-sm font-semibold" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">mail</span>
+<input class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-[#e6e1db] dark:border-gray-600 bg-white dark:bg-[#2a2a2a] text-[#181511] dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary placeholder:text-gray-400 transition-all text-sm font-medium" id="email" placeholder="hello@bobalover.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="text-[#181511] dark:text-gray-200 text-sm font-semibold" for="password">Password</label>
+<a class="text-primary text-xs font-bold hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">lock</span>
+<input class="w-full pl-11 pr-12 py-3.5 rounded-xl border border-[#e6e1db] dark:border-gray-600 bg-white dark:bg-[#2a2a2a] text-[#181511] dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary placeholder:text-gray-400 transition-all text-sm font-medium" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-3.5 rounded-xl bg-primary hover:bg-[#d68310] active:scale-[0.98] text-[#181511] dark:text-white font-bold text-sm tracking-wide shadow-lg shadow-primary/20 transition-all mt-2" type="submit">
+                            Sign In
+                        </button>
+</form>
+<!-- Divider -->
+<div class="relative flex py-6 items-center">
+<div class="flex-grow border-t border-[#e6e1db] dark:border-gray-700"></div>
+<span class="flex-shrink mx-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Or continue with</span>
+<div class="flex-grow border-t border-[#e6e1db] dark:border-gray-700"></div>
+</div>
+<!-- Social Login -->
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-[#e6e1db] dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-[#333] transition-colors group">
+<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.8055 10.0415H21V10H12V14H17.6515C16.827 16.3285 14.6115 18 12 18C8.6865 18 6 15.3135 6 12C6 8.6865 8.6865 6 12 6C13.5295 6 14.921 6.577 15.9805 7.5195L18.809 4.691C17.023 3.0265 14.634 2 12 2C6.4775 2 2 6.4775 2 12C2 17.5225 6.4775 22 12 22C17.5225 22 22 17.5225 22 12C22 11.3295 21.931 10.675 21.8055 10.0415Z" fill="#FFC107"></path>
+<path d="M3.15295 7.3455L6.4385 9.755C7.3275 7.554 9.4805 6 12 6C13.5295 6 14.921 6.577 15.9805 7.5195L18.809 4.691C17.023 3.0265 14.634 2 12 2C8.1585 2 4.828 4.1685 3.15295 7.3455Z" fill="#FF3D00"></path>
+<path d="M12 22C14.6605 22 17.071 20.9625 18.8585 19.2745L15.6815 16.8475C14.663 17.6025 13.38 18 12 18C9.3765 18 7.151 16.3155 6.336 13.974L3.0625 16.5295C4.757 19.7825 8.113 22 12 22Z" fill="#4CAF50"></path>
+<path d="M21.8055 10.0415H21V10H12V14H17.6515C17.257 15.108 16.546 16.076 15.6815 16.8475L18.8585 19.2745C18.497 19.6105 22 17 22 12C22 11.3295 21.931 10.675 21.8055 10.0415Z" fill="#1976D2"></path>
+</svg>
+<span class="text-sm font-bold text-[#181511] dark:text-gray-200">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-[#e6e1db] dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-[#333] transition-colors group">
+<svg class="w-5 h-5 dark:fill-white" fill="black" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.05 20.28C16.5 21.09 15.9 21.89 15.01 21.89C14.15 21.89 13.88 21.36 12.87 21.36C11.87 21.36 11.56 21.87 10.74 21.89C9.88 21.91 9.21 21.02 8.65 20.21C7.51 18.57 6.64 15.82 7.82 13.78C8.4 12.76 9.44 12.12 10.61 12.11C11.45 12.1 12.25 12.67 12.75 12.67C13.25 12.67 14.2 12.06 15.19 12.11C15.6 12.13 16.76 12.26 17.5 13.34C17.43 13.38 15.96 14.24 15.98 16.08C16 18.27 17.92 19 18 19.04C17.97 19.14 17.66 20.2 17.05 20.28ZM15.03 9.43C15.48 8.88 15.78 8.12 15.7 7.37C15 7.4 14.17 7.87 13.65 8.48C13.18 9 12.84 9.8 12.93 10.53C13.73 10.59 14.57 10.02 15.03 9.43Z"></path>
+</svg>
+<span class="text-sm font-bold text-[#181511] dark:text-gray-200">Apple</span>
+</button>
+</div>
+<!-- Bottom Link -->
+<div class="mt-8 text-center">
+<p class="text-sm text-[#897961] dark:text-gray-400">
+                            Don't have an account? 
+                            <a class="font-bold text-primary hover:text-[#d68310] transition-colors ml-1" href="#">Sign Up</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Text -->
+<div class="absolute bottom-6 w-full text-center text-xs text-[#897961] dark:text-gray-500">
+<p>© 2024 Boba Royal. All rights reserved.</p>
+<div class="flex justify-center gap-4 mt-2">
+<a class="hover:underline" href="#">Privacy Policy</a>
+<a class="hover:underline" href="#">Terms of Service</a>
+</div>
+</div>
+</main>
+</body></html>
