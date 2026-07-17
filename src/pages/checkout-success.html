@@ -36,15 +36,14 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+  <link rel="icon" type="image/jpeg" href="../assets/icons/bobaroyal-logo.jpg" />
 </head>
 <body class="bg-background-light dark:bg-background-dark text-[#181113] dark:text-white font-display">
   <header class="sticky top-0 z-50 bg-white/80 dark:bg-[#181113]/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <div class="flex items-center gap-3">
-          <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+          <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-8 w-8 rounded-full object-cover border border-primary/20" />
           <a href="../../index.html" class="text-xl font-bold">Boba Royal</a>
         </div>
         <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
@@ -67,6 +66,7 @@
               <div>
                 <h1 class="text-2xl font-bold">Thank you! Your order is confirmed.</h1>
                 <p id="order-id" class="mt-1 text-slate-600 dark:text-slate-400">Order: —</p>
+                <p id="order-status" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Status: pending</p>
               </div>
             </div>
 
@@ -94,10 +94,14 @@
               <div id="items" class="space-y-4"></div>
             </div>
 
-            <div class="mt-8 flex gap-3">
+            <div class="mt-8 flex flex-col sm:flex-row gap-3">
               <a href="../../index.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold px-5 py-3 rounded-lg shadow">
                 <span class="material-symbols-outlined">storefront</span>
                 Continue Shopping
+              </a>
+              <a id="track-order-link" href="track-order.html" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-3 rounded-lg shadow">
+                <span class="material-symbols-outlined">local_shipping</span>
+                Track Order
               </a>
               <a href="cart.html" class="inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-5 py-3 rounded-lg shadow">
                 <span class="material-symbols-outlined">shopping_cart</span>
@@ -123,22 +127,26 @@
     </div>
   </main>
 
-  <script>
+  <script type="module">
+    import authService from '../utils/authService.js';
+    import orderService from '../utils/orderService.js';
+
     function getParam(name) {
       const params = new URLSearchParams(window.location.search);
       return params.get(name);
     }
     function formatMoney(n) { return `₵${Number(n).toFixed(2)}`; }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const orderId = getParam('order');
-      document.getElementById('order-id').textContent = orderId ? `Order: ${orderId}` : 'Order: —';
-      let order = null;
-      try {
-        const raw = localStorage.getItem('boba_royal_last_order');
-        if (raw) order = JSON.parse(raw);
-      } catch (e) {
-        console.warn('Could not read order from localStorage', e);
+    function renderOrder(order, fallbackOrderNumber) {
+      const orderIdEl = document.getElementById('order-id');
+      const orderStatusEl = document.getElementById('order-status');
+      const trackLink = document.getElementById('track-order-link');
+
+      const displayOrderNumber = order?.orderNumber || fallbackOrderNumber || order?.id;
+      orderIdEl.textContent = displayOrderNumber ? `Order: ${displayOrderNumber}` : 'Order: —';
+      orderStatusEl.textContent = `Status: ${order?.orderStatus || 'pending'}`;
+      if (displayOrderNumber) {
+        trackLink.href = `track-order.html?order=${encodeURIComponent(displayOrderNumber)}`;
       }
 
       if (!order) {
@@ -146,14 +154,14 @@
         return;
       }
 
-      const c = order.customer || {};
+      const c = order.customer || order.shippingInfo || {};
       document.getElementById('ship-name').textContent = `${c.firstName || ''} ${c.lastName || ''}`.trim() || '—';
-      document.getElementById('ship-email').textContent = c.email || '—';
+      document.getElementById('ship-email').textContent = c.email || order.email || '—';
       document.getElementById('ship-address1').textContent = c.address1 || '—';
       document.getElementById('ship-address2').textContent = c.address2 || '';
-      document.getElementById('ship-city').textContent = `${c.city || ''}, ${c.state || ''} ${c.zip || ''}`.trim();
+      document.getElementById('ship-city').textContent = `${c.city || ''}, ${c.state || ''}`.trim();
 
-      const t = order.totals || { subtotal:0, shipping:0, total:0 };
+      const t = order.totals || { subtotal: order.subtotal || 0, shipping: order.shipping || 0, total: order.total || 0 };
       document.getElementById('sum-subtotal').textContent = formatMoney(t.subtotal);
       document.getElementById('sum-shipping').textContent = t.shipping === 0 ? 'Free' : formatMoney(t.shipping);
       document.getElementById('sum-total').textContent = formatMoney(t.total);
@@ -172,6 +180,44 @@
           <div class="font-semibold">${formatMoney(item.price * item.quantity)}</div>
         </div>
       `).join('');
+    }
+
+    async function loadOrder() {
+      const orderParam = getParam('order');
+
+      let fallbackOrder = null;
+      try {
+        const raw = localStorage.getItem('boba_royal_last_order');
+        if (raw) fallbackOrder = JSON.parse(raw);
+      } catch (e) {
+        console.warn('Could not read order from localStorage', e);
+      }
+
+      if (!orderParam) {
+        renderOrder(fallbackOrder, null);
+        return;
+      }
+
+      await authService.whenReady();
+      const currentUser = authService.getCurrentUser();
+      if (!currentUser) {
+        renderOrder(fallbackOrder, orderParam);
+        return;
+      }
+
+      const orders = await orderService.getUserOrders(currentUser.uid);
+      const order = orders.find(entry => (entry.orderNumber || entry.id) === orderParam);
+      renderOrder(order || fallbackOrder, orderParam);
+    }
+
+    authService.subscribe((user, loading) => {
+      if (loading) return;
+      if (!user) {
+        const redirect = encodeURIComponent('checkout-success.html');
+        window.location.assign(`auth.html?redirect=${redirect}`);
+        return;
+      }
+      loadOrder();
     });
   </script>
 </body>

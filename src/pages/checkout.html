@@ -47,9 +47,17 @@
     }
   </script>
 
+  <style>
+    .whatsapp-preview {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+
   <!-- Auth UI & Route Protection -->
   <script type="module" src="../utils/authUI.js"></script>
   <script type="module" src="../utils/routeProtection.js"></script>
+  <script src="../utils/whatsappCheckout.js"></script>
 
   <!-- Styles -->
   <link href="../styles/variables.css" rel="stylesheet" />
@@ -86,8 +94,7 @@
   </style>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+  <link rel="icon" type="image/jpeg" href="../assets/icons/bobaroyal-logo.jpg" />
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
@@ -97,10 +104,10 @@
     class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
-          <a href="../../index.html" class="text-lg font-bold">Boba Royal</a>
-        </div>
+        <a href="../../index.html" class="flex items-center gap-2" aria-label="Boba Royal Home">
+          <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-9 w-9 rounded-full object-cover border border-primary/20" />
+          <span class="text-lg font-bold">Boba Royal</span>
+        </a>
         <div class="flex items-center gap-2 sm:gap-3 text-gray-500 dark:text-gray-400">
           <span class="material-symbols-outlined text-base hidden sm:inline">lock</span>
           <span class="text-sm hidden sm:inline">Secure Checkout</span>
@@ -173,33 +180,37 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                <div class="sm:col-span-5">
+                <div class="sm:col-span-6">
                   <label class="block text-sm font-medium mb-1.5">City</label>
                   <input id="city"
                     class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
-                    type="text" placeholder="San Francisco" required />
+                    type="text" placeholder="Kumasi" required />
                   <div class="error-message" data-error="city">City is required</div>
                 </div>
-                <div class="sm:col-span-4">
-                  <label class="block text-sm font-medium mb-1.5">State</label>
+                <div class="sm:col-span-6">
+                  <label class="block text-sm font-medium mb-1.5">Region</label>
                   <select id="state"
                     class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
                     required>
                     <option value="">Select</option>
-                    <option value="CA">CA</option>
-                    <option value="NY">NY</option>
-                    <option value="TX">TX</option>
-                    <option value="WA">WA</option>
-                    <option value="FL">FL</option>
+                    <option value="Ahafo">Ahafo</option>
+                    <option value="Ashanti">Ashanti</option>
+                    <option value="Bono">Bono</option>
+                    <option value="Bono East">Bono East</option>
+                    <option value="Central">Central</option>
+                    <option value="Eastern">Eastern</option>
+                    <option value="Greater Accra">Greater Accra</option>
+                    <option value="North East">North East</option>
+                    <option value="Northern">Northern</option>
+                    <option value="Oti">Oti</option>
+                    <option value="Savannah">Savannah</option>
+                    <option value="Upper East">Upper East</option>
+                    <option value="Upper West">Upper West</option>
+                    <option value="Volta">Volta</option>
+                    <option value="Western">Western</option>
+                    <option value="Western North">Western North</option>
                   </select>
-                  <div class="error-message" data-error="state">State is required</div>
-                </div>
-                <div class="sm:col-span-3">
-                  <label class="block text-sm font-medium mb-1.5">Zip</label>
-                  <input id="zip"
-                    class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
-                    type="text" placeholder="94103" required />
-                  <div class="error-message" data-error="zip">Valid 5-digit zip is required</div>
+                  <div class="error-message" data-error="state">Region is required</div>
                 </div>
               </div>
 
@@ -207,8 +218,8 @@
                 <label class="block text-sm font-medium mb-1.5">Phone Number</label>
                 <input id="phone"
                   class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
-                  type="tel" placeholder="(555) 123-4567" required />
-                <div class="error-message" data-error="phone">Valid phone number is required</div>
+                  type="tel" placeholder="+233 50 123 4567" required />
+                <div class="error-message" data-error="phone">Enter a Ghana number starting with +233</div>
               </div>
 
               <div class="flex items-center gap-2 pt-2">
@@ -245,24 +256,64 @@
             <p class="text-sm text-slate-500 mb-4">Payment processing is simulated for demo purposes.</p>
             <div class="space-y-4">
               <div>
-                <label class="block text-sm font-medium mb-1.5">Card Number</label>
-                <input
-                  class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
-                  type="text" placeholder="4242 4242 4242 4242" name="cardNumber" id="card-number" />
+                <label class="block text-sm font-medium mb-2">Payment Method</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="mtn_momo" class="text-primary" />
+                    <img src="../assets/icons/mtn-seeklogo.png" alt="MTN" class="w-6 h-6" />
+                    <span class="text-sm font-semibold">MTN Mobile Money</span>
+                  </label>
+                  <label class="flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="telecel_cash" class="text-primary" />
+                    <img src="../assets/icons/telecel%20cash.webp" alt="Telecel" class="w-6 h-6" />
+                    <span class="text-sm font-semibold">Telecel Cash</span>
+                  </label>
+                  <label class="flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="airteltigo_money" class="text-primary" />
+                    <img src="../assets/icons/airtel-seeklogo.png" alt="AirtelTigo" class="w-6 h-6" />
+                    <span class="text-sm font-semibold">AirtelTigo Money</span>
+                  </label>
+                  <label class="flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="visa" class="text-primary" />
+                    <img src="../assets/icons/visa.png" alt="Visa" class="w-6 h-6" />
+                    <span class="text-sm font-semibold">Visa Card</span>
+                  </label>
+                </div>
+                <div class="error-message" data-error="paymentMethod">Select a payment method</div>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+              <div id="momo-fields" class="hidden space-y-4">
                 <div>
-                  <label class="block text-sm font-medium mb-1.5">Expiry Date</label>
-                  <input
+                  <label class="block text-sm font-medium mb-1.5">Mobile Money Number</label>
+                  <input id="momo-number"
                     class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
-                    type="text" placeholder="MM/YY" name="expiryDate" id="expiry-date" />
+                    type="tel" placeholder="+233 24 123 4567" />
+                  <div class="error-message" data-error="momo-number">Enter a valid Ghana number</div>
                 </div>
+              </div>
+
+              <div id="visa-fields" class="hidden space-y-4">
                 <div>
-                  <label class="block text-sm font-medium mb-1.5">CVV</label>
-                  <input
+                  <label class="block text-sm font-medium mb-1.5">Card Number</label>
+                  <input id="card-number"
                     class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
-                    type="text" placeholder="123" name="cvv" id="cvv" />
+                    type="text" placeholder="4242 4242 4242 4242" name="cardNumber" />
                 </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium mb-1.5">Expiry Date</label>
+                    <input
+                      class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                      type="text" placeholder="MM/YY" name="expiryDate" id="expiry-date" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium mb-1.5">CVV</label>
+                    <input
+                      class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-900 px-3 py-2 text-sm"
+                      type="text" placeholder="123" name="cvv" id="cvv" />
+                  </div>
+                </div>
+                <div class="error-message" data-error="card">Enter valid Visa card details</div>
               </div>
             </div>
           </div>
@@ -324,6 +375,18 @@
                 <span class="text-slate-600 dark:text-slate-400">Tax</span>
                 <span id="summary-tax" class="text-slate-900 dark:text-white font-medium">₵0.00</span>
               </div>
+            </div>
+
+            <!-- WhatsApp Preview -->
+            <div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/40 dark:bg-emerald-950/20 p-4">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div>
+                  <p class="text-sm font-semibold text-emerald-800 dark:text-emerald-200">WhatsApp Preview</p>
+                  <p class="text-xs text-emerald-700/80 dark:text-emerald-300/80">This is the message that will open in WhatsApp.</p>
+                </div>
+                <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-300">chat</span>
+              </div>
+              <pre id="whatsapp-preview" class="whatsapp-preview text-xs leading-6 text-slate-700 dark:text-slate-200 bg-white/70 dark:bg-slate-900/60 rounded-lg border border-emerald-100 dark:border-emerald-900/40 p-3 max-h-72 overflow-auto">Loading preview...</pre>
             </div>
 
             <!-- Total -->
@@ -469,30 +532,77 @@
         stateError.classList.remove('show');
       }
 
-      // Zip
-      const zip = document.getElementById('zip');
-      const zipError = document.querySelector('[data-error="zip"]');
-      const zipPattern = /^\d{5}$/;
-      if (!zip.value.trim() || !zipPattern.test(zip.value.trim())) {
-        zip.classList.add('error');
-        zipError.classList.add('show');
-        isValid = false;
-      } else {
-        zip.classList.remove('error');
-        zipError.classList.remove('show');
-      }
-
       // Phone
       const phone = document.getElementById('phone');
       const phoneError = document.querySelector('[data-error="phone"]');
-      const phonePattern = /^[\d\s\(\)\-\+]+$/;
-      if (!phone.value.trim() || !phonePattern.test(phone.value.trim()) || phone.value.trim().replace(/\D/g, '').length < 10) {
+      const phoneNormalized = normalizeGhanaPhone(phone.value);
+      const phonePattern = /^\+233\d{9}$/;
+      if (!phoneNormalized || !phonePattern.test(phoneNormalized)) {
         phone.classList.add('error');
         phoneError.classList.add('show');
         isValid = false;
       } else {
+        phone.value = phoneNormalized;
         phone.classList.remove('error');
         phoneError.classList.remove('show');
+      }
+
+      return isValid;
+    }
+
+    function getSelectedPaymentMethod() {
+      return document.querySelector('input[name="paymentMethod"]:checked')?.value || '';
+    }
+
+    function updatePaymentFields() {
+      const method = getSelectedPaymentMethod();
+      const momoFields = document.getElementById('momo-fields');
+      const visaFields = document.getElementById('visa-fields');
+
+      momoFields?.classList.toggle('hidden', !method || method === 'visa');
+      visaFields?.classList.toggle('hidden', method !== 'visa');
+    }
+
+    function validatePaymentDetails() {
+      let isValid = true;
+      const method = getSelectedPaymentMethod();
+      const methodError = document.querySelector('[data-error="paymentMethod"]');
+
+      if (!method) {
+        methodError?.classList.add('show');
+        isValid = false;
+      } else {
+        methodError?.classList.remove('show');
+      }
+
+      if (method === 'visa') {
+        const cardNumber = document.getElementById('card-number');
+        const expiry = document.getElementById('expiry-date');
+        const cvv = document.getElementById('cvv');
+        const cardError = document.querySelector('[data-error="card"]');
+        const cardNumberClean = cardNumber.value.replace(/\s+/g, '');
+        const expiryPattern = /^(0[1-9]|1[0-2])\/\d{2}$/;
+        const cvvPattern = /^\d{3,4}$/;
+
+        if (!/^\d{13,19}$/.test(cardNumberClean) || !expiryPattern.test(expiry.value.trim()) || !cvvPattern.test(cvv.value.trim())) {
+          cardError?.classList.add('show');
+          isValid = false;
+        } else {
+          cardError?.classList.remove('show');
+        }
+      }
+
+      if (method && method !== 'visa') {
+        const momoNumber = document.getElementById('momo-number');
+        const momoError = document.querySelector('[data-error="momo-number"]');
+        const normalized = normalizeGhanaPhone(momoNumber.value);
+        if (!/^\+233\d{9}$/.test(normalized)) {
+          momoError?.classList.add('show');
+          isValid = false;
+        } else {
+          momoNumber.value = normalized;
+          momoError?.classList.remove('show');
+        }
       }
 
       return isValid;
@@ -524,8 +634,7 @@
           address1: document.getElementById('address1').value.trim(),
           city: document.getElementById('city').value.trim(),
           state: document.getElementById('state').value,
-          zip: document.getElementById('zip').value.trim(),
-          phone: document.getElementById('phone').value.trim(),
+          phone: normalizeGhanaPhone(document.getElementById('phone').value),
           sameBilling: document.getElementById('sameBilling').checked
         };
         localStorage.setItem('boba_royal_shipping_info', JSON.stringify(shippingInfo));
@@ -549,6 +658,44 @@
           }
         });
       });
+    }
+
+    function normalizeGhanaPhone(value) {
+      if (!value) return '';
+      const digits = value.replace(/\D/g, '');
+
+      if (digits.startsWith('233') && digits.length === 12) {
+        return `+${digits}`;
+      }
+
+      if (digits.startsWith('0') && digits.length === 10) {
+        return `+233${digits.slice(1)}`;
+      }
+
+      if (digits.startsWith('233') && digits.length === 11) {
+        return `+${digits}`;
+      }
+
+      if (digits.length === 9) {
+        return `+233${digits}`;
+      }
+
+      if (value.trim().startsWith('+233')) {
+        return value.trim().replace(/\s+/g, '');
+      }
+
+      return value.trim();
+    }
+
+    function getCheckoutShippingDetails() {
+      return {
+        firstName: document.getElementById('firstName')?.value.trim() || '',
+        lastName: document.getElementById('lastName')?.value.trim() || '',
+        address1: document.getElementById('address1')?.value.trim() || '',
+        city: document.getElementById('city')?.value.trim() || '',
+        state: document.getElementById('state')?.value || '',
+        phone: normalizeGhanaPhone(document.getElementById('phone')?.value || ''),
+      };
     }
 
     // Render order summary from cart
@@ -611,79 +758,47 @@
         document.getElementById('summary-tax').textContent = `₵${tax.toFixed(2)}`;
         document.getElementById('summary-total').textContent = `₵${total.toFixed(2)}`;
       }
+
+      const previewElement = document.getElementById('whatsapp-preview');
+      if (previewElement) {
+        previewElement.textContent = window.buildWhatsAppMessage ? window.buildWhatsAppMessage(cart, getCheckoutShippingDetails()) : 'Preview unavailable.';
+      }
     }
 
-    import orderService from '../utils/orderService.js';
+
+    async function initiateHubtelPayment(orderPayload) {
+      const firebaseUser = authService.getFirebaseUser?.();
+      if (!firebaseUser) {
+        throw new Error('Authentication required to initiate payment.');
+      }
+
+      const token = await firebaseUser.getIdToken();
+      const response = await fetch('https://us-central1-boba-royal.cloudfunctions.net/initiateHubtelPayment', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(orderPayload)
+      });
+
+      if (!response.ok) {
+        throw new Error('Payment initialization failed.');
+      }
+
+      return response.json();
+    }
 
     async function handlePlaceOrder() {
-      const btn = document.getElementById('place-order-btn');
-      const originalText = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<span class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> Processing...`;
+      const cart = cartService.getCart();
 
-      try {
-        const currentUser = authService.getCurrentUser();
-        if (!currentUser) {
-          alert('You must be logged in to place an order.');
-          btn.disabled = false;
-          btn.innerHTML = originalText;
-          return;
-        }
-
-        const cart = cartService.getCart();
-        if (cart.length === 0) {
-          alert('Cart is empty.');
-          window.location.href = 'shop.html';
-          return;
-        }
-
-        const totals = cartService.calculateTotals();
-        const taxRate = 0.08;
-        const tax = totals.subtotal * taxRate;
-        const total = totals.subtotal + totals.shipping + tax;
-
-        const shippingInfo = {
-          firstName: document.getElementById('firstName').value.trim(),
-          lastName: document.getElementById('lastName').value.trim(),
-          address1: document.getElementById('address1').value.trim(),
-          city: document.getElementById('city').value.trim(),
-          state: document.getElementById('state').value,
-          zip: document.getElementById('zip').value.trim(),
-          phone: document.getElementById('phone').value.trim(),
-        };
-
-        const orderData = {
-          customer_id: currentUser.uid,
-          customerName: currentUser.displayName || shippingInfo.firstName + ' ' + shippingInfo.lastName,
-          email: currentUser.email,
-          items: cart,
-          shippingInfo: shippingInfo,
-          subtotal: totals.subtotal,
-          shipping: totals.shipping,
-          tax: tax,
-          total: total,
-          orderStatus: 'pending',
-          createdAt: new Date(), // Client side timestamp, server will overwrite with serverTimestamp
-        };
-
-        const result = await orderService.createOrder(orderData);
-
-        if (result.success) {
-          cartService.clearCart();
-          alert('Order placed successfully! 🧋\nOrder ID: ' + result.id);
-          window.location.href = 'shop.html';
-        } else {
-          alert('Failed to place order: ' + result.error);
-          btn.disabled = false;
-          btn.innerHTML = originalText;
-        }
-
-      } catch (error) {
-        console.error(error);
-        alert('An unexpected error occurred.');
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+      if (cart.length === 0) {
+        alert('Cart is empty.');
+        window.location.href = 'shop.html';
+        return;
       }
+
+      window.handleWhatsAppCheckout?.(cart, getCheckoutShippingDetails());
     }
 
     function initializeCheckoutFlow() {
@@ -701,7 +816,6 @@
         document.getElementById('address1').value = info.address1 || '';
         document.getElementById('city').value = info.city || '';
         document.getElementById('state').value = info.state || '';
-        document.getElementById('zip').value = info.zip || '';
         document.getElementById('phone').value = info.phone || '';
         document.getElementById('sameBilling').checked = info.sameBilling !== false;
       }
@@ -712,6 +826,38 @@
 
       document.getElementById('continue-payment-btn')?.addEventListener('click', handleContinueToPayment);
       document.getElementById('place-order-btn')?.addEventListener('click', handlePlaceOrder);
+
+      const phoneInput = document.getElementById('phone');
+      phoneInput?.addEventListener('blur', () => {
+        phoneInput.value = normalizeGhanaPhone(phoneInput.value);
+        renderSummary();
+      });
+      phoneInput?.addEventListener('input', () => {
+        if (phoneInput.value.trim().startsWith('+233')) return;
+        if (phoneInput.value.trim().startsWith('0')) {
+          phoneInput.value = normalizeGhanaPhone(phoneInput.value);
+        }
+        renderSummary();
+      });
+
+      const momoInput = document.getElementById('momo-number');
+      momoInput?.addEventListener('blur', () => {
+        momoInput.value = normalizeGhanaPhone(momoInput.value);
+      });
+
+      document.querySelectorAll('#shipping-form input, #shipping-form select').forEach(input => {
+        input.addEventListener('input', renderSummary);
+        input.addEventListener('change', renderSummary);
+      });
+
+      document.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
+        input.addEventListener('change', () => {
+          updatePaymentFields();
+          document.querySelector('[data-error="paymentMethod"]')?.classList.remove('show');
+        });
+      });
+
+      updatePaymentFields();
     }
 
     // Initialize

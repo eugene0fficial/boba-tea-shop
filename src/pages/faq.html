@@ -52,8 +52,7 @@
     </style>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+    <link rel="icon" type="image/jpeg" href="../assets/icons/bobaroyal-logo.jpg" />
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
@@ -63,7 +62,7 @@
         class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
         <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+                <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-9 w-9 rounded-full object-cover border border-primary/20" />
                 <a href="../../index.html" class="text-xl font-bold tracking-tight text-[#181113] dark:text-white">Boba
                     Royal</a>
             </div>
@@ -102,7 +101,7 @@
     <nav id="mobile-nav-drawer" class="mobile-nav-drawer md:hidden">
         <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+                <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-8 w-8 rounded-full object-cover border border-primary/20" />
                 <span class="font-bold">Boba Royal</span>
             </div>
             <button onclick="closeMobileNav()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close menu">
@@ -117,7 +116,10 @@
             <a href="faq.html" class="block px-4 py-3 rounded-lg bg-primary/10 text-primary font-medium">FAQ</a>
             <a href="loyalty.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Rewards</a>
             <hr class="my-4 border-gray-200 dark:border-gray-700">
-            <a href="auth.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">Sign In</a>
+            <a id="mobile-auth-link" href="auth.html" class="block px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">
+                <span id="mobile-auth-icon" class="material-symbols-outlined text-lg align-middle mr-2">person</span>
+                <span id="mobile-auth-text">Sign In</span>
+            </a>
         </div>
     </nav>
 
@@ -203,10 +205,22 @@
     </main>
 
     <footer class="py-10 text-center text-xs text-gray-400">
-        &copy; 2024 Boba Royal. FAQ Section.
+        &copy; 2024 Boba Royal. All rights reserved.
+        <div class="mt-4 mx-auto w-full rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-white to-primary/5 dark:from-primary/15 dark:via-background-dark dark:to-transparent p-4 text-sm text-gray-700 dark:text-gray-200 flex flex-col sm:flex-row items-center justify-center gap-2 shadow-md ring-1 ring-primary/10">
+            <a href="https://www.tiktok.com/@bobaroyalgh" target="_blank" rel="noopener noreferrer" class="hover:text-primary inline-flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-white/70 dark:hover:bg-gray-900 transition-colors">
+                <img src="../assets/icons/tiktok.png" alt="TikTok" class="w-4 h-4" />@bobaroyalgh
+            </a>
+            <a href="https://wa.me/233533481958" target="_blank" rel="noopener noreferrer" class="hover:text-primary inline-flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-white/70 dark:hover:bg-gray-900 transition-colors">
+                <img src="../assets/icons/whatsapp.png" alt="WhatsApp" class="w-4 h-4" />WhatsApp
+            </a>
+            <a href="tel:+233533481958" class="hover:text-primary inline-flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-white/70 dark:hover:bg-gray-900 transition-colors">
+                <img src="../assets/icons/telephone-call.png" alt="Call" class="w-4 h-4" />Call
+            </a>
+        </div>
     </footer>
 
     <script src="../utils/cartService.js"></script>
+    <script type="module" src="../utils/authUI.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const updateCartBadge = () => {

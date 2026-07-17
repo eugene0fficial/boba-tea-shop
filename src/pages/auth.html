@@ -43,8 +43,7 @@
   <link rel="stylesheet" href="../styles/common.css" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+  <link rel="icon" type="image/jpeg" href="../assets/icons/bobaroyal-logo.jpg" />
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
@@ -53,10 +52,10 @@
   <header
     class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
     <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
-        <a href="../../index.html" class="text-xl font-bold">Boba Royal</a>
-      </div>
+      <a href="../../index.html" class="flex items-center gap-2" aria-label="Boba Royal Home">
+        <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-10 w-10 rounded-full object-cover border border-primary/20" />
+        <span class="text-xl font-bold">Boba Royal</span>
+      </a>
       <nav class="hidden md:flex items-center gap-8">
         <a class="text-sm font-medium hover:text-primary transition-colors" href="../../index.html">Home</a>
         <a class="text-sm font-medium hover:text-primary transition-colors" href="shop.html">Shop</a>
@@ -78,10 +77,10 @@
   <!-- Mobile Navigation Drawer -->
   <nav id="mobile-nav-drawer" class="mobile-nav-drawer md:hidden">
     <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+      <a href="../../index.html" class="flex items-center gap-2" aria-label="Boba Royal Home">
+        <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-8 w-8 rounded-full object-cover border border-primary/20" />
         <span class="font-bold">Boba Royal</span>
-      </div>
+      </a>
       <button onclick="closeMobileNav()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close menu">
         <span class="material-symbols-outlined">close</span>
       </button>
@@ -125,6 +124,10 @@
       <!-- Right Column: Auth Form -->
       <div class="flex-1 flex flex-col justify-center">
         <div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-8 shadow-lg">
+
+          <div class="flex justify-center mb-5">
+            <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-16 w-16 rounded-full object-cover border-2 border-primary/30 shadow-sm" />
+          </div>
 
           <!-- Header -->
           <h1 class="text-3xl font-black mb-2">Welcome Back</h1>
@@ -174,6 +177,16 @@
               class="w-full bg-primary hover:bg-primary/90 text-white py-2.5 rounded-full font-bold transition-colors mt-6">
               Sign In
             </button>
+
+            <button type="button" id="resend-verification-btn"
+              class="w-full text-sm font-semibold text-primary hover:underline mt-3 hidden">
+              Resend verification email
+            </button>
+
+            <button type="button" id="check-verification-btn"
+              class="w-full text-sm font-semibold text-primary hover:underline mt-2 hidden">
+              I have verified my email
+            </button>
           </form>
 
           <!-- Signup Form (Hidden) -->
@@ -198,6 +211,18 @@
                   class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50"
                   required />
               </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <label class="block text-sm font-semibold mb-2">Phone Number</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-3 text-gray-400 text-xl">call</span>
+                <input id="signup-phone" type="tel" placeholder="+233 53 348 1958" name="phone"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  required />
+              </div>
+              <p class="text-xs text-gray-500 mt-1">Use a valid Ghana number. We will send an email verification link to complete signup.</p>
             </div>
 
             <!-- Password -->
@@ -247,21 +272,12 @@
 
           <!-- Social Buttons -->
           <div class="flex gap-3">
-            <button
+            <button id="google-signin-btn"
               class="flex-1 flex items-center justify-center gap-2 py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-              <svg class="w-5 h-5" viewBox="0 0 24 24">
-                <path fill="#EA4335"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                <path fill="#34A853"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                <path fill="#FBBC05"
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                <path fill="#4285F4"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-              </svg>
+              <img src="../assets/icons/google.png" alt="Google" class="w-5 h-5" />
               Google
             </button>
-            <button
+            <button id="apple-signin-btn"
               class="flex-1 flex items-center justify-center gap-2 py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -328,10 +344,16 @@
     <div class="max-w-[1440px] mx-auto px-4 md:px-10 py-6">
       <div class="flex flex-col md:flex-row items-center justify-between gap-4">
         <p class="text-sm text-gray-600 dark:text-gray-400">© 2024 Boba Royal. All rights reserved.</p>
-        <div class="flex gap-6 text-sm text-gray-600 dark:text-gray-400">
-          <a href="#" class="hover:text-primary">Privacy Policy</a>
-          <a href="#" class="hover:text-primary">Terms of Service</a>
-          <a href="#" class="hover:text-primary">Support</a>
+        <div class="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-white to-primary/5 dark:from-primary/15 dark:via-background-dark dark:to-transparent p-4 text-sm text-gray-700 dark:text-gray-200 flex flex-col sm:flex-row gap-2 shadow-md ring-1 ring-primary/10">
+          <a href="https://www.tiktok.com/@bobaroyalgh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-white/70 dark:hover:bg-gray-900 hover:text-primary transition-colors">
+            <img src="../assets/icons/tiktok.png" alt="TikTok" class="w-4 h-4" />@bobaroyalgh
+          </a>
+          <a href="https://wa.me/233533481958" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-white/70 dark:hover:bg-gray-900 hover:text-primary transition-colors">
+            <img src="../assets/icons/whatsapp.png" alt="WhatsApp" class="w-4 h-4" />WhatsApp
+          </a>
+          <a href="tel:+233533481958" class="inline-flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-white/70 dark:hover:bg-gray-900 hover:text-primary transition-colors">
+            <img src="../assets/icons/telephone-call.png" alt="Call" class="w-4 h-4" />Call
+          </a>
         </div>
       </div>
     </div>
@@ -430,12 +452,14 @@
   </script>
 
   <script type="module">
-    import authService from '../utils/authService.js';
+    import authService from '../utils/authService.js?v=20260322-1';
 
     window.__authModuleReady = true;
 
     const loginForm = document.getElementById('login-form');
     const signupForm = document.getElementById('signup-form');
+    const googleButton = document.getElementById('google-signin-btn');
+    const appleButton = document.getElementById('apple-signin-btn');
 
     // Forgot password modal
     const forgotBtn = document.getElementById('forgot-password-btn');
@@ -495,7 +519,7 @@
       forgotSendBtn.textContent = 'Sending...';
 
       // Ensure the reset email brings the user back to our in-app reset page
-      const continueUrl = new URL('reset-password.html', window.location.href).toString();
+      const continueUrl = buildSafeAuthUrl('reset-password.html');
       const result = await authService.sendPasswordResetEmail(email, continueUrl);
 
       if (result.success) {
@@ -532,15 +556,19 @@
       password: document.getElementById('login-password'),
     };
 
+    const resendVerificationButton = document.getElementById('resend-verification-btn');
+    const checkVerificationButton = document.getElementById('check-verification-btn');
+
     const signupInputs = {
       name: document.getElementById('signup-name'),
       email: document.getElementById('signup-email'),
+      phone: document.getElementById('signup-phone'),
       password: document.getElementById('signup-password'),
       confirm: document.getElementById('signup-confirm'),
     };
 
     const loginState = { email: '', password: '' };
-    const signupState = { name: '', email: '', password: '', confirm: '' };
+    const signupState = { name: '', email: '', phone: '', password: '', confirm: '' };
 
     function renderLoginInputs() {
       loginInputs.email.value = loginState.email;
@@ -550,6 +578,7 @@
     function renderSignupInputs() {
       signupInputs.name.value = signupState.name;
       signupInputs.email.value = signupState.email;
+      signupInputs.phone.value = signupState.phone;
       signupInputs.password.value = signupState.password;
       signupInputs.confirm.value = signupState.confirm;
     }
@@ -563,6 +592,7 @@
     function resetSignupState() {
       signupState.name = '';
       signupState.email = '';
+      signupState.phone = '';
       signupState.password = '';
       signupState.confirm = '';
       renderSignupInputs();
@@ -571,6 +601,8 @@
     function resetMessages() {
       hideMessage(loginMessage);
       hideMessage(signupMessage);
+      resendVerificationButton?.classList.add('hidden');
+      checkVerificationButton?.classList.add('hidden');
     }
 
     function setLoading(button, isLoading, label) {
@@ -590,7 +622,13 @@
 
     Object.entries(signupInputs).forEach(([key, input]) => {
       input.addEventListener('input', () => {
-        signupState[key] = input.value;
+        if (key === 'phone') {
+          const formatted = normalizeGhanaPhone(input.value);
+          input.value = formatted;
+          signupState[key] = formatted;
+        } else {
+          signupState[key] = input.value;
+        }
         resetMessages();
       });
     });
@@ -624,10 +662,61 @@
       el.textContent = '';
     }
 
+    function normalizeGhanaPhone(value) {
+      const cleaned = value.replace(/[^\d+]/g, '');
+      if (!cleaned) return '';
+      if (cleaned.startsWith('+233')) return cleaned;
+      if (cleaned.startsWith('0')) {
+        return `+233${cleaned.slice(1)}`;
+      }
+      if (cleaned.startsWith('233')) {
+        return `+${cleaned}`;
+      }
+      if (cleaned.length === 9) {
+        return `+233${cleaned}`;
+      }
+      return cleaned.startsWith('+') ? cleaned : `+${cleaned}`;
+    }
+
+    function isValidGhanaPhone(value) {
+      return /^\+233\d{9}$/.test(value);
+    }
+
     function getRedirectUrl() {
       const urlParams = new URLSearchParams(window.location.search);
       const redirect = urlParams.get('redirect');
       return redirect ? decodeURIComponent(redirect) : 'shop.html';
+    }
+
+    function isSafeAuthHost() {
+      return ['localhost', '127.0.0.1', 'boba-royal.web.app', 'bobaroyalgh.com', 'www.bobaroyalgh.com'].includes(window.location.hostname);
+    }
+
+    function buildSafeAuthUrl(relativePath) {
+      if (!isSafeAuthHost()) return null;
+      return new URL(relativePath, window.location.href).toString();
+    }
+
+    function getHomeUrl() {
+      const isInPages = window.location.pathname.includes('/src/pages/');
+      const homePath = isInPages ? '../../index.html' : 'index.html';
+      return new URL(homePath, window.location.href).toString();
+    }
+
+    function getVerifiedReturnUrl() {
+      const isInPages = window.location.pathname.includes('/src/pages/');
+      const authPath = isInPages ? 'auth.html?verified=1' : 'src/pages/auth.html?verified=1';
+      return buildSafeAuthUrl(authPath);
+    }
+
+    function shouldShowVerifyNotice() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('verify') === '1';
+    }
+
+    function shouldShowVerifiedNotice() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('verified') === '1';
     }
 
     // Guard: missing Firebase config
@@ -653,22 +742,19 @@
 
       setLoading(loginButton, true, 'Signing in...');
 
-      let result = await authService.signIn(email, password);
-
-      // Auto-create admin account if it doesn't exist
-      if (!result.success && email === 'admin@bobaroyal.com') {
-        console.log('Admin login failed, attempting to create admin account...');
-        const signupResult = await authService.signUp(email, password, 'Admin');
-        if (signupResult.success) {
-          console.log('Admin account created successfully');
-          result = signupResult; // Use the success result
-        }
-      }
+      const continueUrl = getVerifiedReturnUrl();
+      let result = await authService.signIn(email, password, continueUrl);
 
       if (!isActive) return;
       if (!result.success) {
         setLoading(loginButton, false, 'Signing in...');
-        showMessage(loginMessage, result.error, true);
+        if (result.requiresEmailVerification) {
+          showMessage(loginMessage, result.error, true);
+          resendVerificationButton?.classList.remove('hidden');
+          checkVerificationButton?.classList.remove('hidden');
+        } else {
+          showMessage(loginMessage, result.error, true);
+        }
         return;
       }
 
@@ -691,16 +777,28 @@
 
       const name = signupState.name.trim();
       const email = signupState.email.trim().toLowerCase();
+      const phone = signupState.phone.trim();
       const password = signupState.password;
       const confirm = signupState.confirm;
+      const normalizedPhone = normalizeGhanaPhone(phone);
 
-      if (!name || !email || !password || !confirm) {
+      if (!name || !email || !phone || !password || !confirm) {
         showMessage(signupMessage, 'Please complete all fields.', true);
+        return;
+      }
+
+      if (!isValidGhanaPhone(normalizedPhone)) {
+        showMessage(signupMessage, 'Enter a valid Ghana phone number in the format +233XXXXXXXXX.', true);
         return;
       }
 
       if (password.length < 6) {
         showMessage(signupMessage, 'Password must be at least 6 characters.', true);
+        return;
+      }
+
+      if (!/[A-Z]/.test(password)) {
+        showMessage(signupMessage, 'Password must include at least one uppercase letter.', true);
         return;
       }
 
@@ -711,18 +809,66 @@
 
       setLoading(signupButton, true, 'Creating account...');
 
-      const result = await authService.signUp(email, password, name);
+      const continueUrl = getVerifiedReturnUrl();
+      const result = await authService.signUp(email, password, name, continueUrl, normalizedPhone || phone);
       if (!isActive) return;
       if (!result.success) {
         setLoading(signupButton, false, 'Creating account...');
-        showMessage(signupMessage, result.error, true);
+        const errorText = result.code ? `${result.error} (${result.code})` : result.error;
+        showMessage(signupMessage, errorText, true);
         return;
       }
 
       resetSignupState();
       resetMessages();
       setLoading(signupButton, false, 'Creating account...');
-      window.location.assign(getRedirectUrl());
+      switchToLogin();
+      showMessage(loginMessage, 'Account created! Please verify your email before signing in.', false);
+    });
+
+    async function handleProviderSignIn(handler, button, label) {
+      hideMessage(loginMessage);
+      hideMessage(signupMessage);
+      resendVerificationButton?.classList.add('hidden');
+
+      button.disabled = true;
+      const previousText = button.textContent;
+      button.textContent = label;
+
+      const result = await handler();
+      if (!isActive) return;
+
+      button.disabled = false;
+      button.textContent = previousText;
+
+      if (!result.success) {
+        showMessage(loginMessage, result.error, true);
+        return;
+      }
+
+      const user = result.user;
+      if (user && !user.emailVerified) {
+        showMessage(loginMessage, 'Please verify your email to continue. We sent you a link.', true);
+        resendVerificationButton?.classList.remove('hidden');
+        checkVerificationButton?.classList.remove('hidden');
+        return;
+      }
+
+      if (user && user.email === 'admin@bobaroyal.com') {
+        window.location.assign('admin.html');
+      } else {
+        window.location.assign(getRedirectUrl());
+      }
+    }
+
+    googleButton?.addEventListener('click', async () => {
+      const continueUrl = getVerifiedReturnUrl();
+      await handleProviderSignIn(() => authService.signInWithGoogle(continueUrl), googleButton, 'Signing in...');
+    });
+
+    appleButton?.addEventListener('click', async () => {
+      const continueUrl = getVerifiedReturnUrl();
+      await handleProviderSignIn(() => authService.signInWithApple(continueUrl), appleButton, 'Signing in...');
     });
 
     // Mobile Navigation
@@ -741,6 +887,60 @@
     // Make functions globally accessible
     window.openMobileNav = openMobileNav;
     window.closeMobileNav = closeMobileNav;
+
+    if (shouldShowVerifyNotice()) {
+      showMessage(loginMessage, 'Please verify your email to access this page.', true);
+      resendVerificationButton?.classList.remove('hidden');
+      checkVerificationButton?.classList.remove('hidden');
+    }
+
+    if (shouldShowVerifiedNotice()) {
+      showMessage(loginMessage, 'Email verified! Please sign in to continue.', false);
+    }
+
+    resendVerificationButton?.addEventListener('click', async () => {
+      hideMessage(loginMessage);
+      resendVerificationButton.disabled = true;
+      resendVerificationButton.textContent = 'Sending...';
+
+      const continueUrl = getVerifiedReturnUrl();
+      const result = await authService.sendVerificationEmail(continueUrl);
+      if (!isActive) return;
+
+      resendVerificationButton.disabled = false;
+      resendVerificationButton.textContent = 'Resend verification email';
+
+      if (!result.success) {
+        showMessage(loginMessage, result.error, true);
+        return;
+      }
+
+      showMessage(loginMessage, result.message, false);
+    });
+
+    checkVerificationButton?.addEventListener('click', async () => {
+      hideMessage(loginMessage);
+      checkVerificationButton.disabled = true;
+      checkVerificationButton.textContent = 'Checking...';
+
+      const verified = await authService.refreshEmailVerificationStatus();
+      if (!isActive) return;
+
+      checkVerificationButton.disabled = false;
+      checkVerificationButton.textContent = 'I have verified my email';
+
+      if (!verified) {
+        showMessage(loginMessage, 'Still not verified. Please check your inbox and try again.', true);
+        return;
+      }
+
+      const user = authService.getFirebaseUser();
+      if (user && user.email === 'admin@bobaroyal.com') {
+        window.location.assign('admin.html');
+      } else {
+        window.location.assign(getRedirectUrl());
+      }
+    });
   </script>
 
 </body>

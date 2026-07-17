@@ -8,11 +8,12 @@ const mobileAuthIcon = document.getElementById('mobile-auth-icon');
 const mobileAuthText = document.getElementById('mobile-auth-text');
 
 function updateNavbar(user, loading) {
-  if (loading || (!authProfileLink && !mobileAuthLink)) {
+  if (!authProfileLink && !mobileAuthLink) {
     return;
   }
 
-  if (user) {
+  const isSignedIn = !!user;
+  if (isSignedIn) {
     // User is logged in: show profile icon and link to profile
     if (authProfileLink && authProfileIcon) {
       authProfileLink.href = getProfilePageUrl();
@@ -27,7 +28,7 @@ function updateNavbar(user, loading) {
       mobileAuthIcon.textContent = 'person';
       mobileAuthText && (mobileAuthText.textContent = 'Profile');
     }
-  } else {
+  } else if (!loading) {
     // User is logged out: show login icon and link to auth
     if (authProfileLink && authProfileIcon) {
       authProfileLink.href = getAuthPageUrl();

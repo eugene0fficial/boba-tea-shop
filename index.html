@@ -14,6 +14,18 @@
   <meta name="description" content="Boba Royal - Premium boba tea ingredients and kits for home brewing" />
   <meta name="keywords" content="boba tea, tapioca pearls, tea leaves, boba kits, premium ingredients" />
   <meta name="author" content="Boba Royal Team" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://bobaroyalgh.com/" />
+  
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Boba Royal - Premium Boba Ingredients" />
+  <meta property="og:description" content="Premium boba tea ingredients and kits for home brewing in Ghana." />
+  <meta property="og:url" content="https://bobaroyalgh.com/" />
+  <meta property="og:site_name" content="Boba Royal" />
+  
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Boba Royal - Premium Boba Ingredients" />
+  <meta name="twitter:description" content="Premium boba tea ingredients and kits for home brewing in Ghana." />
   <title>Boba Royal - Premium Boba Ingredients</title>
 
   <!-- ===== PRECONNECT ===== -->
@@ -21,10 +33,8 @@
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
 
   <!-- ===== FONTS ===== -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
-    rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 
   <!-- ===== CSS ===== -->
   <!-- Layout Normalization (Must load first) -->
@@ -33,7 +43,7 @@
   <!-- Global CSS Variables and Base Styles -->
   <link href="src/styles/variables.css" rel="stylesheet" />
   
-  <!-- Common Styles (skeleton loading, etc.) -->
+  <!-- Common Styles -->
   <link href="src/styles/common.css" rel="stylesheet" />
 
   <!-- Tailwind CSS for utility classes -->
@@ -78,45 +88,67 @@
     }
 
     @keyframes spinSlow {
-      from {
-        transform: rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg);
-      }
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    /* Smooth scroll behavior */
     html {
       scroll-behavior: smooth;
     }
 
-    /* Base body transitions for theme switching */
     body {
       transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
+    }
+
+    /* Mobile Drawer Structural Layout Mechanics */
+    .mobile-nav-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms ease-in-out;
+    }
+    .mobile-nav-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-nav-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: -100%;
+      width: 85%;
+      max-width: 320px;
+      background-color: var(--surface-light, #ffffff);
+      z-index: 50;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+      transition: left 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    html.dark .mobile-nav-drawer {
+      background-color: #331822;
+    }
+    .mobile-nav-drawer.active {
+      left: 0;
     }
   </style>
 
   <!-- ===== FAVICON ===== -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+  <link rel="icon" type="image/jpeg" href="src/assets/icons/bobaroyal-logo.jpg" />
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white overflow-x-hidden">
 
-  <!-- ========================================
-       MAIN APPLICATION STRUCTURE
-       ======================================== -->
-
-  <!-- Navigation -->
-  <header
-    class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
     <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
       <!-- Logo Section -->
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-3xl rotate-boba-icon">local_drink</span>
+      <a href="index.html" class="flex items-center gap-2" aria-label="Boba Royal Home">
+        <img src="src/assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-10 w-10 rounded-full object-cover border border-primary/20" />
         <h1 class="text-xl font-bold tracking-tight text-[#181113] dark:text-white">Boba Royal</h1>
-      </div>
+      </a>
 
       <!-- Desktop Navigation Links -->
       <nav class="hidden md:flex items-center gap-8">
@@ -124,81 +156,67 @@
         <a class="text-sm font-medium hover:text-primary transition-colors" href="src/pages/shop.html">Shop</a>
         <a class="text-sm font-medium hover:text-primary transition-colors" href="src/pages/about.html">About</a>
         <a class="text-sm font-medium hover:text-primary transition-colors" href="src/pages/contact.html">Contact</a>
-        <a class="text-sm font-medium hover:text-primary transition-colors" href="src/pages/faq.html">FAQ</a>
         <a class="text-sm font-medium hover:text-primary transition-colors" href="src/pages/loyalty.html">Rewards</a>
       </nav>
 
       <!-- Actions -->
       <div class="flex items-center gap-2 sm:gap-4">
         <!-- Search Bar (Desktop) -->
-        <div
-          class="hidden lg:flex flex-col bg-background-light dark:bg-background-dark rounded-full px-3 py-2 w-64 border border-transparent focus-within:border-primary/50 transition-all relative">
+        <div class="hidden lg:flex flex-col bg-background-light dark:bg-background-dark rounded-full px-3 py-2 w-64 border border-transparent focus-within:border-primary/50 transition-all relative">
           <div class="flex items-center w-full">
             <span class="material-symbols-outlined text-gray-400 text-xl">search</span>
-            <input
-              class="bg-transparent border-none focus:ring-0 text-sm w-full text-[#181113] dark:text-white placeholder-gray-400"
-              placeholder="Search ingredients..." type="text" name="search" id="search-main" />
+            <input class="bg-transparent border-none focus:ring-0 text-sm w-full text-[#181113] dark:text-white placeholder-gray-400" placeholder="Search ingredients..." type="text" name="search" id="search-main" />
           </div>
-          <div id="search-results"
-            class="absolute left-0 right-0 top-full mt-2 bg-white dark:bg-surface-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden hidden z-50">
-          </div>
+          <div id="search-results" class="absolute left-0 right-0 top-full mt-2 bg-white dark:bg-surface-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden hidden z-50"></div>
         </div>
 
+        <!-- Light/Dark Mode Toggle Switch Button -->
+        <button onclick="toggleTheme()" class="p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors flex items-center justify-center" aria-label="Toggle visual theme">
+          <span class="material-symbols-outlined block dark:hidden">dark_mode</span>
+          <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+        </button>
+
         <!-- Icon Buttons -->
-        <button
-          class="p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors lg:hidden"
-          aria-label="Search" onclick="toggleMobileSearchMain()">
+        <button class="p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors lg:hidden flex items-center justify-center" aria-label="Search" onclick="toggleMobileSearchMain()">
           <span class="material-symbols-outlined">search</span>
         </button>
-        <a id="auth-profile-link" href="src/pages/auth.html"
-          class="hidden sm:flex p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors"
-          aria-label="Sign in">
+        <a id="auth-profile-link" href="src/pages/auth.html" class="hidden sm:flex p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors flex items-center justify-center" aria-label="Sign in">
           <span id="auth-profile-icon" class="material-symbols-outlined">person</span>
         </a>
-        <a href="src/pages/cart.html"
-          class="relative p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors group">
+        <a href="src/pages/cart.html" class="relative p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors group flex items-center justify-center">
           <span class="material-symbols-outlined group-hover:text-primary transition-colors">shopping_cart</span>
-          <span
-            class="navbar-cart-badge absolute top-0 right-0 flex h-5 w-5 items-center justify-center bg-primary text-white text-xs font-bold rounded-full"
-            style="display: none;">
-            0
-          </span>
+          <span class="navbar-cart-badge absolute top-0 right-0 flex h-5 w-5 items-center justify-center bg-primary text-white text-[10px] font-bold rounded-full" style="display: none;">0</span>
         </a>
         
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors" aria-label="Open menu">
+        <button id="mobile-menu-btn" class="md:hidden p-2 hover:bg-background-light dark:hover:bg-background-dark rounded-full transition-colors flex items-center justify-center" aria-label="Open menu">
           <span class="material-symbols-outlined">menu</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Search (Home) -->
+  <!-- Mobile Search -->
   <div id="mobile-search-main" class="hidden lg:hidden bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
-    <div class="max-w-[1440px] mx-auto px-4 md:px-10 py-3">
+    <div class="max-w-[1440px] mx-auto px-4 py-3">
       <div class="relative">
         <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
-        <input id="search-main-mobile" type="text" placeholder="Search ingredients..."
-          class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50" />
-        <div id="search-results-mobile"
-          class="absolute left-0 right-0 top-full mt-2 bg-white dark:bg-surface-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden hidden z-50">
-        </div>
+        <input id="search-main-mobile" type="text" placeholder="Search ingredients..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50 text-[#181113] dark:text-white" />
+        <div id="search-results-mobile" class="absolute left-0 right-0 top-full mt-2 bg-white dark:bg-surface-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden hidden z-50"></div>
       </div>
     </div>
   </div>
 
-  <!-- Mobile Navigation Overlay -->
+  <!-- Mobile Navigation Overlay & Drawer -->
   <div id="mobile-nav-overlay" class="mobile-nav-overlay md:hidden" onclick="closeMobileNav()"></div>
-  
-  <!-- Mobile Navigation Drawer -->
   <nav id="mobile-nav-drawer" class="mobile-nav-drawer md:hidden">
     <div class="p-6">
       <div class="flex items-center justify-between mb-8">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
-          <span class="font-bold text-lg">Boba Royal</span>
-        </div>
-        <button onclick="closeMobileNav()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full" aria-label="Close menu">
+        <a href="index.html" class="flex items-center gap-2" aria-label="Boba Royal Home">
+          <img src="src/assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-8 w-8 rounded-full object-cover border border-primary/20" />
+          <span class="font-bold text-lg text-[#181113] dark:text-white">Boba Royal</span>
+        </a>
+        <button onclick="closeMobileNav()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full flex items-center justify-center" aria-label="Close menu">
           <span class="material-symbols-outlined">close</span>
         </button>
       </div>
@@ -206,23 +224,20 @@
         <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-primary font-bold" href="index.html">
           <span class="material-symbols-outlined">home</span> Home
         </a>
-        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="src/pages/shop.html">
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-[#181113] dark:text-gray-200" href="src/pages/shop.html">
           <span class="material-symbols-outlined">storefront</span> Shop
         </a>
-        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="src/pages/about.html">
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-[#181113] dark:text-gray-200" href="src/pages/about.html">
           <span class="material-symbols-outlined">info</span> About
         </a>
-        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="src/pages/contact.html">
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-[#181113] dark:text-gray-200" href="src/pages/contact.html">
           <span class="material-symbols-outlined">mail</span> Contact
         </a>
-        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="src/pages/faq.html">
-          <span class="material-symbols-outlined">help</span> FAQ
-        </a>
-        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="src/pages/loyalty.html">
+        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-[#181113] dark:text-gray-200" href="src/pages/loyalty.html">
           <span class="material-symbols-outlined">card_giftcard</span> Rewards
         </a>
         <hr class="my-4 border-gray-200 dark:border-gray-700">
-        <a id="mobile-auth-link" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="src/pages/auth.html">
+        <a id="mobile-auth-link" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-[#181113] dark:text-gray-200" href="src/pages/auth.html">
           <span id="mobile-auth-icon" class="material-symbols-outlined">person</span>
           <span id="mobile-auth-text">Sign In / Register</span>
         </a>
@@ -230,30 +245,26 @@
     </div>
   </nav>
 
-  <!-- Main Content -->
+  <!-- Main View Frame Section -->
   <main class="flex-1 flex flex-col items-center w-full">
-
-    <!-- Hero Section -->
+    <!-- Hero Box -->
     <div class="w-full max-w-[1280px] px-4 md:px-10 py-12 md:py-20">
       <div class="flex flex-col-reverse md:flex-row gap-10 items-center">
-
-        <!-- Text Content -->
+        <!-- Main Promo Content Details -->
         <div class="flex flex-col gap-6 flex-1 text-center md:text-left items-center md:items-start">
           <h2 class="text-4xl md:text-6xl font-black leading-[1.1] tracking-tight text-[#181113] dark:text-white">
             Barista Quality Boba, <span class="text-primary">Right at Home.</span>
           </h2>
           <p class="text-lg text-gray-600 dark:text-gray-300 max-w-lg leading-relaxed">
-            Experience the joy of making authentic, premium brown sugar boba tea in your own kitchen. No experience
-            needed.
+            Experience the joy of making authentic, premium brown sugar boba tea in your own kitchen. No experience needed.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <a href="src/pages/shop.html"
-              class="bg-primary hover:bg-primary/90 text-white px-8 py-3.5 rounded-lg font-bold text-base transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-primary/25 text-center">
+            <a href="src/pages/shop.html" class="bg-primary hover:bg-primary/90 text-white px-8 py-3.5 rounded-lg font-bold text-base transition-all hover:scale-105 active:scale-95 shadow-lg shadow-primary/25 text-center">
               Get Your Boba
             </a>
           </div>
 
-          <!-- Trust badges -->
+          <!-- Trust Badges Grid Segment -->
           <div class="flex items-center gap-6 pt-4 text-sm font-medium text-gray-500 dark:text-gray-400">
             <div class="flex items-center gap-2">
               <span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
@@ -264,40 +275,35 @@
               <span>Ships Fast</span>
             </div>
           </div>
+          <div class="pt-2 opacity-80">
+            <img src="src/assets/icons/bobaroyal-logo.jpg" alt="Boba Royal mark" class="h-12 w-12 rounded-full object-cover ring-2 ring-primary/20" />
+          </div>
         </div>
 
-        <!-- Hero Image -->
+        <!-- Hero Graphic Container -->
         <div class="flex-1 w-full flex justify-center md:justify-end relative">
-          <div
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 rounded-full blur-3xl -z-10">
-          </div>
-          <div
-            class="relative w-full aspect-square max-w-[500px] rounded-2xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
-            <div class="w-full h-full bg-center bg-cover"
-              style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ6hDVH9tGa0tMI5c85GIfeSTt7c3ZXgzAKJiXxXsH-3mZ6QDCZmW2aIRuvLX4WRt5cmiD33ZV8UeLNHrgwnfL5JDlxPuh9yrkJoFdU_s1ZSD_WerOCzunDZbzkJgur9lBbp0jUL6ojKcY88zttpNdnG3RgObDXhO1ZD2N2nCiSzrcREyrNYC_C336IrwDgHilTIkWmoxvKvMntgNynutwjp7NEQs6Vv7BsnklH4lge1fkaWGb8VpARsVOlbN4SY098P_sILMSHgg');">
-            </div>
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 rounded-full blur-3xl -z-10"></div>
+          <div class="relative w-full aspect-square max-w-[500px] rounded-2xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div class="w-full h-full bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ6hDVH9tGa0tMI5c85GIfeSTt7c3ZXgzAKJiXxXsH-3mZ6QDCZmW2aIRuvLX4WRt5cmiD33ZV8UeLNHrgwnfL5JDlxPuh9yrkJoFdU_s1ZSD_WerOCzunDZbzkJgur9lBbp0jUL6ojKcY88zttpNdnG3RgObDXhO1ZD2N2nCiSzrcREyrNYC_C336IrwDgHilTIkWmoxvKvMntgNynutwjp7NEQs6Vv7BsnklH4lge1fkaWGb8VpARsVOlbN4SY098P_sILMSHgg');"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Best Sellers Section -->
-    <div
-      class="w-full max-w-[1280px] px-4 md:px-10 pt-10 pb-6 flex items-end justify-between border-b border-gray-100 dark:border-gray-800 mb-8">
+    <!-- Product Grid Navigation Header -->
+    <div class="w-full max-w-[1280px] px-4 md:px-10 pt-10 pb-6 flex items-end justify-between border-b border-gray-100 dark:border-gray-800 mb-8">
       <div class="flex flex-col gap-1">
         <span class="text-primary font-bold tracking-wider text-xs uppercase">Customer Favorites</span>
         <h2 class="text-3xl font-bold text-[#181113] dark:text-white tracking-tight">Best Sellers</h2>
       </div>
-      <a class="hidden sm:flex items-center gap-1 text-primary font-bold text-sm hover:underline"
-        href="src/pages/shop.html">
+      <a class="hidden sm:flex items-center gap-1 text-primary font-bold text-sm hover:underline" href="src/pages/shop.html">
         View All Products <span class="material-symbols-outlined text-lg">arrow_forward</span>
       </a>
     </div>
 
-    <!-- Featured Products Grid -->
+    <!-- Featured Products Dynamic Loader Box -->
     <div class="w-full max-w-[1280px] px-4 md:px-10 pb-20">
       <div id="featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 min-h-[300px]">
-        <!-- Loading State -->
         <div class="col-span-full flex flex-col items-center justify-center py-12 text-gray-400">
           <div class="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-2"></div>
           <p class="text-sm font-medium">Curating royal selection...</p>
@@ -305,67 +311,56 @@
       </div>
     </div>
 
-    <!-- How It Works Section -->
-    <div
-      class="w-full bg-surface-light dark:bg-surface-dark py-20 my-10 border-y border-[#f4f0f2] dark:border-[#4a2e36]">
+    <!-- Instructions / Guide Matrix Segment -->
+    <div class="w-full bg-surface-light dark:bg-surface-dark py-20 my-10 border-y border-[#f4f0f2] dark:border-[#4a2e36]">
       <div class="max-w-[960px] mx-auto px-4 md:px-10 flex flex-col items-center">
         <div class="text-center mb-12 max-w-2xl">
           <h3 class="text-3xl md:text-4xl font-black text-[#181113] dark:text-white mb-4">Boba Made Easy</h3>
-          <p class="text-lg text-gray-500 dark:text-gray-400">Making your favorite drink is simpler than you think. Just
-            three steps to happiness.</p>
+          <p class="text-lg text-gray-500 dark:text-gray-400">Making your favorite drink is simpler than you think. Just three steps to happiness.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
-
           <!-- Step 1 -->
-          <div
-            class="flex flex-col items-center text-center p-6 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-800 hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex flex-col items-center text-center p-6 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-800 hover:-translate-y-1 transition-transform duration-300">
             <div class="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary">
               <span class="material-symbols-outlined text-4xl">kettle</span>
             </div>
             <h4 class="text-xl font-bold mb-2 text-[#181113] dark:text-white">1. Boil</h4>
-            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Cook the pearls to chewy perfection in
-              just 5 minutes of boiling water.</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Cook the pearls to chewy perfection in just 5 minutes of boiling water.</p>
           </div>
 
           <!-- Step 2 -->
-          <div
-            class="flex flex-col items-center text-center p-6 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-800 hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex flex-col items-center text-center p-6 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-800 hover:-translate-y-1 transition-transform duration-300">
             <div class="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary">
               <span class="material-symbols-outlined text-4xl">local_cafe</span>
             </div>
             <h4 class="text-xl font-bold mb-2 text-[#181113] dark:text-white">2. Steep</h4>
-            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Brew your tea base. Make it strong for
-              that authentic robust flavor.</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Brew your tea base. Make it strong for that authentic robust flavor.</p>
           </div>
 
           <!-- Step 3 -->
-          <div
-            class="flex flex-col items-center text-center p-6 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-800 hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex flex-col items-center text-center p-6 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-800 hover:-translate-y-1 transition-transform duration-300">
             <div class="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary">
               <span class="material-symbols-outlined text-4xl">celebration</span>
             </div>
             <h4 class="text-xl font-bold mb-2 text-[#181113] dark:text-white">3. Enjoy</h4>
-            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Mix it all together, add ice, maybe some
-              extra topping, and sip away!</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Mix it all together, add ice, maybe some extra topping, and sip away!</p>
           </div>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer
-    class="w-full bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark pt-16 pb-8">
+  <!-- Global Site Footer -->
+  <footer class="w-full bg-surface-light dark:bg-surface-dark border-t border-gray-100 dark:border-gray-800 pt-16 pb-8">
     <div class="max-w-[1280px] mx-auto px-4 md:px-10">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
-        <div class="col-span-1 md:col-span-1">
+        <div class="col-span-1">
           <div class="flex items-center gap-2 mb-4">
-            <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+            <img src="src/assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-8 w-8 rounded-full object-cover border border-primary/20" />
             <h2 class="text-lg font-bold text-[#181113] dark:text-white">Boba Royal</h2>
           </div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Bringing the joy of boba to homes everywhere. Sip happy.
-          </p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Bringing the joy of boba to homes everywhere. Sip happy.</p>
         </div>
         <div>
           <h3 class="font-bold text-[#181113] dark:text-white mb-4">Shop</h3>
@@ -379,27 +374,41 @@
         <div>
           <h3 class="font-bold text-[#181113] dark:text-white mb-4">Support</h3>
           <ul class="flex flex-col gap-2 text-sm text-gray-500 dark:text-gray-400">
-            <li><a class="hover:text-primary transition-colors" href="#faq">FAQ</a></li>
-            <li><a class="hover:text-primary transition-colors" href="#shipping">Shipping</a></li>
-            <li><a class="hover:text-primary transition-colors" href="#returns">Returns</a></li>
-            <li><a class="hover:text-primary transition-colors" href="#contact">Contact Us</a></li>
+            <li><a class="hover:text-primary transition-colors" href="src/pages/contact.html">Contact Us</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="font-bold text-[#181113] dark:text-white mb-4">Stay in the loop</h3>
-          <div class="flex flex-col gap-3">
-            <input
-              class="w-full bg-background-light dark:bg-background-dark border-none rounded-lg px-4 py-2 text-sm focus:ring-1 focus:ring-primary"
-              placeholder="Enter your email" type="email" />
-            <button
-              class="bg-[#181113] dark:bg-surface-light text-white dark:text-[#181113] py-2 rounded-lg text-sm font-bold hover:opacity-90 transition-opacity">Subscribe</button>
+          <h3 class="font-bold text-[#181113] dark:text-white mb-4">Connect With Us</h3>
+          <div class="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-white to-primary/5 dark:from-primary/15 dark:via-background-dark dark:to-transparent p-4 shadow-md ring-1 ring-primary/10">
+            <div class="flex flex-col gap-2 text-sm text-gray-700 dark:text-gray-200">
+              <a href="https://www.tiktok.com/@bobaroyalgh" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-between gap-3 rounded-lg px-3 py-2 hover:bg-white/70 dark:hover:bg-surface-dark transition-colors">
+                <span class="inline-flex items-center gap-2">
+                  <img src="src/assets/icons/tiktok.png" alt="TikTok" class="w-4 h-4" />
+                  <span>@bobaroyalgh</span>
+                </span>
+                <span class="material-symbols-outlined text-sm text-gray-400 group-hover:text-primary transition-colors">open_in_new</span>
+              </a>
+              <a href="https://wa.me/233533481958" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-between gap-3 rounded-lg px-3 py-2 hover:bg-white/70 dark:hover:bg-surface-dark transition-colors">
+                <span class="inline-flex items-center gap-2">
+                  <img src="src/assets/icons/whatsapp.png" alt="WhatsApp" class="w-4 h-4" />
+                  <span>WhatsApp</span>
+                </span>
+                <span class="material-symbols-outlined text-sm text-gray-400 group-hover:text-primary transition-colors">open_in_new</span>
+              </a>
+              <a href="tel:+233533481958" class="group inline-flex items-center justify-between gap-3 rounded-lg px-3 py-2 hover:bg-white/70 dark:hover:bg-surface-dark transition-colors">
+                <span class="inline-flex items-center gap-2">
+                  <img src="src/assets/icons/telephone-call.png" alt="Call" class="w-4 h-4" />
+                  <span>Call: +233 533481958</span>
+                </span>
+                <span class="material-symbols-outlined text-sm text-gray-400 group-hover:text-primary transition-colors">call_made</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div
-        class="border-t border-border-light dark:border-border-dark pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
-        <p>© 2024 Boba Royal. All rights reserved.</p>
+      <div class="border-t border-gray-100 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+        <p>© 2026 Boba Royal. All rights reserved.</p>
         <div class="flex gap-4 mt-4 md:mt-0">
           <a href="#privacy" class="hover:text-primary transition-colors">Privacy Policy</a>
           <a href="#terms" class="hover:text-primary transition-colors">Terms of Service</a>
@@ -409,41 +418,21 @@
   </footer>
 
   <!-- ===== SCRIPTS ===== -->
-  <!-- Global utilities available to all pages -->
+  <!-- Clean asset path reference tracking -->
   <script type="module" src="src/utils/constants.js"></script>
   <script type="module" src="src/utils/helpers.js"></script>
-
-  <!-- Cart Service for cart management -->
   <script type="module" src="src/utils/cartService.js"></script>
+  <script type="module" src="src/utils/authService.js"></script>
 
-  <!-- Theme toggle functionality -->
+  <!-- Navigation, Theme Controls, Components Management Utilities -->
   <script>
-    /**
-     * Initialize cart badge on page load
-     */
-    function initializeCartBadge() {
-      const cartBadge = document.querySelector('.navbar-cart-badge');
-
-      // Update badge on initial load
-      updateCartBadgeCount();
-
-      // Subscribe to cart changes for real-time updates
-      if (typeof cartService !== 'undefined') {
-        cartService.subscribe((cartSummary) => {
-          updateCartBadgeCount();
-        });
-      }
-    }
-
-    /**
-     * Update cart badge count
-     */
     function updateCartBadgeCount() {
-      if (typeof cartService === 'undefined') return;
+      if (typeof cartService === 'undefined' || !cartService.getItemCount) return;
 
       const cartBadge = document.querySelector('.navbar-cart-badge');
+      if (!cartBadge) return;
+      
       const itemCount = cartService.getItemCount();
-
       if (itemCount > 0) {
         cartBadge.textContent = itemCount > 99 ? '99+' : itemCount;
         cartBadge.style.display = 'flex';
@@ -452,26 +441,21 @@
       }
     }
 
-    /**
-     * Simple theme toggle (optional)
-     * Demonstrates using CSS custom properties for theming
-     */
+    function initializeCartBadge() {
+      updateCartBadgeCount();
+      if (typeof cartService !== 'undefined' && cartService.subscribe) {
+        cartService.subscribe(() => {
+          updateCartBadgeCount();
+        });
+      }
+    }
+
     function toggleTheme() {
       const html = document.documentElement;
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
     }
 
-    // Initialize theme on page load
-    window.addEventListener('load', () => {
-      const theme = localStorage.getItem('theme') || 'light';
-      document.documentElement.classList.toggle('dark', theme === 'dark');
-
-      // Initialize cart badge
-      initializeCartBadge();
-    });
-    
-    // Mobile Navigation Functions
     function openMobileNav() {
       document.getElementById('mobile-nav-overlay').classList.add('active');
       document.getElementById('mobile-nav-drawer').classList.add('active');
@@ -483,9 +467,22 @@
       document.getElementById('mobile-nav-drawer').classList.remove('active');
       document.body.style.overflow = '';
     }
-    
-    // Setup mobile menu button
-    document.addEventListener('DOMContentLoaded', () => {
+
+    window.toggleMobileSearchMain = function () {
+      const panel = document.getElementById('mobile-search-main');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('search-main-mobile')?.focus();
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const theme = localStorage.getItem('theme') || 'light';
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+
+      initializeCartBadge();
+
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       if (mobileMenuBtn) {
         mobileMenuBtn.addEventListener('click', openMobileNav);
@@ -493,7 +490,7 @@
     });
   </script>
 
-  <!-- Featured Products Loader -->
+  <!-- Featured Products Loader Framework Matrix -->
   <script type="module">
     import productService from './src/utils/productService.js';
 
@@ -512,11 +509,9 @@
       container.innerHTML = matches.map((p) => {
         const price = new Intl.NumberFormat('en-GH', { style: 'currency', currency: 'GHS' }).format(p.price || 0);
         return `
-          <a href="src/pages/shop.html"
-             class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+          <a href="src/pages/shop.html" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
             <div class="w-10 h-10 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 shrink-0">
-              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover"
-                   onerror="this.src='https://via.placeholder.com/80x80/f8f8f8/ee2b6c?text=Boba'" />
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/80x80/f8f8f8/ee2b6c?text=Boba'" />
             </div>
             <div class="flex-1 min-w-0">
               <p class="text-sm font-semibold text-[#181113] dark:text-white truncate">${p.name}</p>
@@ -581,7 +576,6 @@
       const container = document.getElementById('featured-products');
       if (!container) return;
 
-      // Take top 4 items
       const featured = products.slice(0, 4);
 
       if (featured.length === 0) {
@@ -592,8 +586,7 @@
       container.innerHTML = featured.map(p => {
         const price = new Intl.NumberFormat('en-GH', { style: 'currency', currency: 'GHS' }).format(p.price);
         return `
-            <a href="src/pages/shop.html"
-              class="group flex flex-col gap-3 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/10 cursor-pointer">
+            <a href="src/pages/shop.html" class="group flex flex-col gap-3 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/10 cursor-pointer">
               <div class="relative w-full aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 img-loading">
                 <img src="${p.image}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-0" 
                      onload="this.classList.remove('opacity-0'); this.classList.add('img-loaded'); this.parentElement.classList.remove('img-loading');"
@@ -612,37 +605,20 @@
       }).join('');
     }
 
-    // Subscribe to real-time product updates
     let unsubscribe = null;
-    document.addEventListener('DOMContentLoaded', () => {
-      console.log('📦 Home: Subscribing to products...');
-      unsubscribe = productService.subscribe((products) => {
-        console.log(`✅ Home: Received ${products.length} products via real-time subscription`);
-        allProducts = products;
-        renderFeatured(products);
-      });
+    window.addEventListener('DOMContentLoaded', () => {
+      if (productService && productService.subscribe) {
+        unsubscribe = productService.subscribe((products) => {
+          allProducts = products;
+          renderFeatured(products);
+        });
+      }
       setupSearch();
     });
 
-    // Mobile search toggle (home)
-    window.toggleMobileSearchMain = function () {
-      const panel = document.getElementById('mobile-search-main');
-      if (!panel) return;
-      panel.classList.toggle('hidden');
-      if (!panel.classList.contains('hidden')) {
-        document.getElementById('search-main-mobile')?.focus();
-      }
-    };
-
-    // Clean up subscription on page unload
     window.addEventListener('beforeunload', () => {
       if (unsubscribe) unsubscribe();
     });
   </script>
-
-  <!-- Auth UI -->
-  <script type="module" src="src/utils/authUI.js"></script>
-
 </body>
-
 </html>

@@ -27,6 +27,14 @@ function protectRoute() {
       const isInPages = window.location.pathname.includes('/src/pages/');
       const authUrl = isInPages ? 'auth.html' : 'src/pages/auth.html';
       window.location.href = `${authUrl}?redirect=${currentUrl}`;
+      return;
+    }
+
+    if (authService.isAuthenticated() && !authService.isEmailVerified() && isProtectedRoute()) {
+      const currentUrl = encodeURIComponent(window.location.href);
+      const isInPages = window.location.pathname.includes('/src/pages/');
+      const authUrl = isInPages ? 'auth.html' : 'src/pages/auth.html';
+      window.location.href = `${authUrl}?redirect=${currentUrl}&verify=1`;
     }
   }
 }

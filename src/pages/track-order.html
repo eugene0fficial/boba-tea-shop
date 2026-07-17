@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Boba Royal — Track Order</title>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles/normalize.css" />
+  <link rel="stylesheet" href="../styles/common.css" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ee2b6c",
+            "background-light": "#fdfbf7",
+            "background-dark": "#221016",
+            "surface-light": "#ffffff",
+            "surface-dark": "#331822",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+
+  <link rel="icon" type="image/jpeg" href="../assets/icons/bobaroyal-logo.jpg" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
+  <header class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
+    <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
+      <div class="flex items-center gap-2">
+        <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-9 w-9 rounded-full object-cover border border-primary/20" />
+        <a href="../../index.html" class="text-xl font-bold">Boba Royal</a>
+      </div>
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="../../index.html">Home</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="shop.html">Shop</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 md:px-10 py-12">
+    <div class="bg-surface-light dark:bg-surface-dark rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 md:p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="material-symbols-outlined text-primary text-3xl">local_shipping</span>
+        <div>
+          <h1 class="text-2xl md:text-3xl font-black">Track your order</h1>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Enter your order number to see the latest status.</p>
+        </div>
+      </div>
+
+      <form id="track-form" class="flex flex-col md:flex-row gap-3">
+        <input id="order-input" type="text" placeholder="GH-YYYYMMDD-12345"
+          class="flex-1 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 text-sm" required />
+        <button type="submit" class="bg-primary text-white font-bold px-6 py-3 rounded-lg hover:bg-primary/90">Track</button>
+      </form>
+      <div id="track-message" class="text-sm mt-4 hidden"></div>
+
+      <div id="track-result" class="mt-8 hidden">
+        <div class="rounded-xl border border-primary/20 bg-gradient-to-br from-primary/10 via-white to-primary/5 dark:from-primary/15 dark:via-surface-dark dark:to-transparent p-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <p class="text-xs text-gray-500">Order Number</p>
+              <p id="result-order-number" class="text-lg font-bold">—</p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500">Status</p>
+              <p id="result-status" class="text-lg font-bold">—</p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500">Placed on</p>
+              <p id="result-date" class="text-lg font-bold">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="text-lg font-bold mb-3">Order Items</h3>
+          <div id="result-items" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import authService from '../utils/authService.js';
+    import orderService from '../utils/orderService.js';
+
+    const form = document.getElementById('track-form');
+    const orderInput = document.getElementById('order-input');
+    const message = document.getElementById('track-message');
+    const result = document.getElementById('track-result');
+    const resultOrderNumber = document.getElementById('result-order-number');
+    const resultStatus = document.getElementById('result-status');
+    const resultDate = document.getElementById('result-date');
+    const resultItems = document.getElementById('result-items');
+
+    function setMessage(text, type = 'error') {
+      message.textContent = text;
+      message.classList.remove('hidden', 'text-red-600', 'text-green-600');
+      message.classList.add(type === 'success' ? 'text-green-600' : 'text-red-600');
+    }
+
+    function clearMessage() {
+      message.classList.add('hidden');
+      message.textContent = '';
+    }
+
+    function formatDate(value) {
+      if (!value) return '—';
+      const date = value.toDate ? value.toDate() : new Date(value);
+      return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function renderOrder(order) {
+      resultOrderNumber.textContent = order.orderNumber || order.id || '—';
+      resultStatus.textContent = (order.orderStatus || 'pending').toString();
+      resultDate.textContent = formatDate(order.createdAt);
+      resultItems.innerHTML = '';
+
+      (order.items || []).forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-4 rounded-lg border border-gray-200 dark:border-gray-700 p-3';
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+              ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />` : ''}
+            </div>
+            <div>
+              <p class="text-sm font-semibold">${item.name}</p>
+              <p class="text-xs text-gray-500">Qty: ${item.quantity}</p>
+            </div>
+          </div>
+          <div class="text-sm font-semibold">₵${(item.price * item.quantity).toFixed(2)}</div>
+        `;
+        resultItems.appendChild(row);
+      });
+
+      result.classList.remove('hidden');
+    }
+
+    async function findOrderByNumber(orderNumber) {
+      clearMessage();
+      await authService.whenReady();
+      const currentUser = authService.getCurrentUser();
+      if (!currentUser) {
+        setMessage('Please sign in to track orders.');
+        return;
+      }
+
+      const orders = await orderService.getUserOrders(currentUser.uid);
+      const order = orders.find(entry => (entry.orderNumber || entry.id) === orderNumber);
+      if (!order) {
+        setMessage('No order found with that number.');
+        result.classList.add('hidden');
+        return;
+      }
+
+      renderOrder(order);
+    }
+
+    authService.subscribe((user, loading) => {
+      if (loading) return;
+      if (!user) {
+        const redirect = encodeURIComponent('track-order.html');
+        window.location.assign(`auth.html?redirect=${redirect}`);
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const value = orderInput.value.trim();
+      if (!value) {
+        setMessage('Enter your order number.');
+        return;
+      }
+      await findOrderByNumber(value);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const orderParam = params.get('order');
+    if (orderParam) {
+      orderInput.value = orderParam;
+      findOrderByNumber(orderParam);
+    }
+  </script>
+</body>
+</html>
+

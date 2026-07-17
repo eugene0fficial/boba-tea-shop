@@ -38,8 +38,7 @@
   <link rel="stylesheet" href="../styles/common.css" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+  <link rel="icon" type="image/jpeg" href="../assets/icons/bobaroyal-logo.jpg" />
 </head>
 
 <body class="bg-background-light dark:bg-background-dark min-h-screen text-[#181113] dark:text-white">
@@ -48,7 +47,7 @@
     <aside class="w-full lg:w-[280px] bg-surface-light dark:bg-surface-dark border-b lg:border-b-0 lg:border-r border-[#f4f0f2] dark:border-[#4a2e36] flex flex-col">
       <div class="p-6">
         <div class="flex items-center gap-2 mb-6">
-          <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+          <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-9 w-9 rounded-full object-cover border border-primary/20" />
           <a href="../../index.html" class="text-xl font-bold tracking-tight">Boba Royal</a>
         </div>
 
@@ -79,7 +78,7 @@
       </div>
 
       <div class="mt-auto p-6 border-t border-[#f4f0f2] dark:border-[#4a2e36]">
-        <button class="w-full flex items-center justify-center rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity" type="button">
+        <button id="edit-profile-btn" class="w-full flex items-center justify-center rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity" type="button">
           Edit Profile
         </button>
       </div>
@@ -119,6 +118,12 @@
                   <span class="material-symbols-outlined text-lg">mail</span>
                   <p id="user-email" class="text-base">Loading...</p>
                 </div>
+                <div class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-2 mt-2 text-gray-500 dark:text-white/60">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">call</span>
+                    <p id="user-phone" class="text-base">—</p>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -132,6 +137,38 @@
             <div class="flex flex-col gap-2 rounded-xl border border-[#f4f0f2] dark:border-[#4a2e36] bg-surface-light dark:bg-surface-dark p-6 shadow-sm">
               <p id="loyalty-points" class="text-primary tracking-tight text-4xl font-bold leading-tight">0</p>
               <p class="text-gray-600 dark:text-white/60 text-sm font-medium uppercase tracking-wider">Loyalty Points</p>
+            </div>
+          </section>
+
+          <!-- Connected Accounts -->
+          <section class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-[22px] font-bold leading-tight tracking-tight">Connected Accounts</h3>
+            </div>
+            <div class="rounded-xl border border-[#f4f0f2] dark:border-[#4a2e36] bg-surface-light dark:bg-surface-dark p-6 shadow-sm">
+              <div id="provider-message" class="text-sm hidden mb-4"></div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-center justify-between gap-4 rounded-lg border border-[#f4f0f2]/60 dark:border-white/10 p-4">
+                  <div>
+                    <p class="text-sm font-semibold">Google</p>
+                    <p id="provider-google-status" class="text-xs text-gray-500 dark:text-white/60">Not linked</p>
+                  </div>
+                  <button id="link-google-btn" type="button"
+                    class="rounded-full px-4 py-2 text-sm font-bold bg-primary text-white hover:opacity-90">
+                    Link Google
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-4 rounded-lg border border-[#f4f0f2]/60 dark:border-white/10 p-4">
+                  <div>
+                    <p class="text-sm font-semibold">Apple</p>
+                    <p id="provider-apple-status" class="text-xs text-gray-500 dark:text-white/60">Not linked</p>
+                  </div>
+                  <button id="link-apple-btn" type="button"
+                    class="rounded-full px-4 py-2 text-sm font-bold bg-primary text-white hover:opacity-90">
+                    Link Apple
+                  </button>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -158,10 +195,67 @@
     </main>
   </div>
 
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="fixed inset-0 z-[120] hidden" aria-labelledby="edit-profile-title" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-black/50" data-close-edit-profile></div>
+    <div class="relative min-h-full flex items-center justify-center p-4">
+      <div class="w-full max-w-lg bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-2xl border border-gray-200 dark:border-gray-700">
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <h2 id="edit-profile-title" class="text-xl font-black">Edit Profile</h2>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Update your name and profile photo.</p>
+          </div>
+          <button type="button" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close" data-close-edit-profile>
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <form id="edit-profile-form" class="space-y-4">
+          <div class="flex items-center gap-4">
+            <div id="edit-photo-preview" class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 border-2 border-white dark:border-[#331822] shadow flex items-center justify-center text-lg font-bold text-white bg-primary">BR</div>
+            <div class="flex-1">
+              <label class="block text-sm font-semibold mb-2">Profile Photo</label>
+              <input id="edit-photo-input" type="file" accept="image/*"
+                class="block w-full text-sm text-gray-600 file:mr-4 file:rounded-full file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:opacity-90" />
+              <p class="text-xs text-gray-500 mt-1">Max size 3MB. JPG/PNG recommended.</p>
+              <button id="edit-photo-remove" type="button" class="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-gray-600 dark:text-white/70 hover:text-primary">
+                <span class="material-symbols-outlined text-sm">delete</span>
+                Remove photo
+              </button>
+            </div>
+          </div>
+
+          <div id="edit-photo-cropper" class="hidden rounded-xl border border-[#f4f0f2] dark:border-white/10 bg-white/80 dark:bg-[#2a1821] p-4">
+            <div class="flex flex-col items-center gap-3">
+              <canvas id="edit-photo-canvas" width="260" height="260"
+                class="rounded-full bg-gray-100 dark:bg-[#1b0f14] shadow-inner"></canvas>
+              <input id="edit-photo-zoom" type="range" min="1" max="3" step="0.01" value="1" class="w-full" />
+              <p class="text-xs text-gray-500 dark:text-white/60">Drag to position. Use the slider to zoom.</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">Full Name</label>
+            <input id="edit-name-input" type="text" placeholder="Your name"
+              class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/50" />
+          </div>
+
+          <div id="edit-profile-message" class="text-sm hidden"></div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button id="edit-profile-cancel" type="button" class="rounded-full px-5 py-2 text-sm font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10">Cancel</button>
+            <button id="edit-profile-save" type="submit" class="rounded-full px-5 py-2 text-sm font-bold bg-primary text-white hover:opacity-90">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import authService from '../utils/authService.js';
-    import { db } from '../utils/firebase.js';
+    import { db, storage } from '../utils/firebase.js';
     import { collection, query, where, orderBy, getDocs } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+    import { ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js';
     import '../utils/routeProtection.js';
     import '../utils/cartService.js';
 
@@ -175,6 +269,12 @@
     const totalOrders = document.getElementById('total-orders');
     const loyaltyPoints = document.getElementById('loyalty-points');
 
+    const providerMessage = document.getElementById('provider-message');
+    const providerGoogleStatus = document.getElementById('provider-google-status');
+    const providerAppleStatus = document.getElementById('provider-apple-status');
+    const linkGoogleButton = document.getElementById('link-google-btn');
+    const linkAppleButton = document.getElementById('link-apple-btn');
+
     const avatarSmall = document.getElementById('avatar-small');
     const avatarLarge = document.getElementById('avatar-large');
     const userNameSmall = document.getElementById('user-name-small');
@@ -182,10 +282,39 @@
     const userName = document.getElementById('user-name');
     const userEmail = document.getElementById('user-email');
     const memberSince = document.getElementById('member-since');
+    const userPhone = document.getElementById('user-phone');
+
+    const editProfileButton = document.getElementById('edit-profile-btn');
+    const editProfileModal = document.getElementById('edit-profile-modal');
+    const editProfileForm = document.getElementById('edit-profile-form');
+    const editProfileMessage = document.getElementById('edit-profile-message');
+    const editProfileCancel = document.getElementById('edit-profile-cancel');
+    const editProfileSave = document.getElementById('edit-profile-save');
+    const editNameInput = document.getElementById('edit-name-input');
+    const editPhotoInput = document.getElementById('edit-photo-input');
+    const editPhotoPreview = document.getElementById('edit-photo-preview');
+    const editPhotoRemove = document.getElementById('edit-photo-remove');
+    const editPhotoCropper = document.getElementById('edit-photo-cropper');
+    const editPhotoCanvas = document.getElementById('edit-photo-canvas');
+    const editPhotoZoom = document.getElementById('edit-photo-zoom');
 
     const signOutButton = document.getElementById('sign-out-btn');
 
     let isActive = true;
+    let activeUser = null;
+    let pendingAvatarPreviewUrl = null;
+    let pendingAvatarBlob = null;
+    let pendingAvatarObjectUrl = null;
+    let removeAvatarRequested = false;
+    let cropState = {
+      image: null,
+      scale: 1,
+      offsetX: 0,
+      offsetY: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+    };
     let unsubscribeAuth = null;
     window.addEventListener('beforeunload', () => {
       isActive = false;
@@ -222,6 +351,17 @@
       return parts.slice(0, 2).map(part => part[0].toUpperCase()).join('');
     }
 
+    function setAvatar(element, photoUrl, initials) {
+      if (!element) return;
+      if (photoUrl) {
+        element.style.backgroundImage = `url("${photoUrl}")`;
+        element.textContent = '';
+      } else {
+        element.style.backgroundImage = '';
+        element.textContent = initials;
+      }
+    }
+
     function setLoadingState(isLoading) {
       profileLoading.classList.toggle('hidden', !isLoading);
       profileContent.classList.toggle('hidden', isLoading);
@@ -235,21 +375,200 @@
       profileError.classList.remove('hidden');
     }
 
+    function setProviderMessage(text, type = 'error') {
+      if (!providerMessage) return;
+      providerMessage.textContent = text;
+      providerMessage.classList.remove('hidden', 'text-red-600', 'text-green-600');
+      providerMessage.classList.add(type === 'success' ? 'text-green-600' : 'text-red-600');
+    }
+
+    function clearProviderMessage() {
+      if (!providerMessage) return;
+      providerMessage.classList.add('hidden');
+      providerMessage.textContent = '';
+    }
+
+    function renderProviders() {
+      const providers = authService.getLinkedProviders();
+      const hasGoogle = providers.includes('google.com');
+      const hasApple = providers.includes('apple.com');
+
+      providerGoogleStatus.textContent = hasGoogle ? 'Linked' : 'Not linked';
+      providerAppleStatus.textContent = hasApple ? 'Linked' : 'Not linked';
+
+      linkGoogleButton.disabled = hasGoogle;
+      linkAppleButton.disabled = hasApple;
+
+      linkGoogleButton.classList.toggle('opacity-60', hasGoogle);
+      linkAppleButton.classList.toggle('opacity-60', hasApple);
+
+      linkGoogleButton.textContent = hasGoogle ? 'Linked' : 'Link Google';
+      linkAppleButton.textContent = hasApple ? 'Linked' : 'Link Apple';
+    }
+
     function renderUser(user) {
+      activeUser = user;
       const displayName = user.displayName || user.email?.split('@')[0] || 'Boba Royal';
       const email = user.email || '';
+      const phoneNumber = user.phoneNumber || '';
       const initials = getInitials(displayName);
+      const avatarUrl = user.avatarUrl || user.photoURL || '';
       const memberSinceText = user.createdAt ? formatMonthYear(user.createdAt) : '—';
 
-      avatarSmall.textContent = initials;
-      avatarLarge.textContent = initials;
+      setAvatar(avatarSmall, avatarUrl, initials);
+      setAvatar(avatarLarge, avatarUrl, initials);
       userNameSmall.textContent = displayName;
       userEmailSmall.textContent = email;
       userName.textContent = displayName;
       userEmail.textContent = email;
+      if (userPhone) {
+        userPhone.textContent = phoneNumber || '—';
+      }
       if (memberSince) {
         memberSince.textContent = `Member since ${memberSinceText}`;
       }
+    }
+
+    function setEditProfileMessage(text, type = 'error') {
+      if (!editProfileMessage) return;
+      editProfileMessage.textContent = text;
+      editProfileMessage.classList.remove('hidden', 'text-red-600', 'text-green-600');
+      editProfileMessage.classList.add(type === 'success' ? 'text-green-600' : 'text-red-600');
+    }
+
+    function clearEditProfileMessage() {
+      if (!editProfileMessage) return;
+      editProfileMessage.classList.add('hidden');
+      editProfileMessage.textContent = '';
+    }
+
+    function openEditProfileModal() {
+      if (!editProfileModal || !activeUser) return;
+      pendingAvatarPreviewUrl = null;
+      pendingAvatarBlob = null;
+      removeAvatarRequested = false;
+      resetCropper();
+      editNameInput.value = activeUser.displayName || activeUser.email?.split('@')[0] || '';
+      const initials = getInitials(editNameInput.value);
+      const avatarUrl = activeUser.avatarUrl || activeUser.photoURL || '';
+      setAvatar(editPhotoPreview, avatarUrl, initials);
+      clearEditProfileMessage();
+      editProfileModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEditProfileModal() {
+      if (!editProfileModal) return;
+      editProfileModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      editProfileForm?.reset?.();
+      pendingAvatarPreviewUrl = null;
+      pendingAvatarBlob = null;
+      removeAvatarRequested = false;
+      resetCropper();
+    }
+
+    function resetCropper() {
+      if (pendingAvatarObjectUrl) {
+        URL.revokeObjectURL(pendingAvatarObjectUrl);
+        pendingAvatarObjectUrl = null;
+      }
+      cropState = {
+        image: null,
+        scale: 1,
+        offsetX: 0,
+        offsetY: 0,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+      };
+      if (editPhotoZoom) {
+        editPhotoZoom.value = '1';
+      }
+      editPhotoCropper?.classList.add('hidden');
+      clearEditProfileMessage();
+    }
+
+    function getDrawMetrics(size) {
+      const image = cropState.image;
+      if (!image) return null;
+      const baseScale = Math.max(size / image.width, size / image.height);
+      const scale = baseScale * cropState.scale;
+      const drawWidth = image.width * scale;
+      const drawHeight = image.height * scale;
+      const offsetScale = size / (editPhotoCanvas?.width || size);
+      const offsetX = cropState.offsetX * offsetScale;
+      const offsetY = cropState.offsetY * offsetScale;
+      const dx = (size - drawWidth) / 2 + offsetX;
+      const dy = (size - drawHeight) / 2 + offsetY;
+      return { dx, dy, drawWidth, drawHeight, baseScale };
+    }
+
+    function clampOffsets() {
+      if (!editPhotoCanvas || !cropState.image) return;
+      const size = editPhotoCanvas.width;
+      const metrics = getDrawMetrics(size);
+      if (!metrics) return;
+      const maxX = Math.max(0, (metrics.drawWidth - size) / 2);
+      const maxY = Math.max(0, (metrics.drawHeight - size) / 2);
+      cropState.offsetX = Math.min(maxX, Math.max(-maxX, cropState.offsetX));
+      cropState.offsetY = Math.min(maxY, Math.max(-maxY, cropState.offsetY));
+    }
+
+    function drawCropper() {
+      if (!editPhotoCanvas) return;
+      const ctx = editPhotoCanvas.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, editPhotoCanvas.width, editPhotoCanvas.height);
+
+      if (!cropState.image) return;
+
+      const size = editPhotoCanvas.width;
+      clampOffsets();
+      const metrics = getDrawMetrics(size);
+      if (!metrics) return;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(cropState.image, metrics.dx, metrics.dy, metrics.drawWidth, metrics.drawHeight);
+      ctx.restore();
+
+      updatePreviewFromCanvas();
+    }
+
+    function updatePreviewFromCanvas() {
+      if (!editPhotoCanvas) return;
+      const initials = getInitials(editNameInput.value.trim());
+      pendingAvatarPreviewUrl = editPhotoCanvas.toDataURL('image/png');
+      setAvatar(editPhotoPreview, pendingAvatarPreviewUrl, initials);
+    }
+
+    async function getCroppedAvatarBlob() {
+      if (!cropState.image) return null;
+      const outputSize = 512;
+      const canvas = document.createElement('canvas');
+      canvas.width = outputSize;
+      canvas.height = outputSize;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+
+      const metrics = getDrawMetrics(outputSize);
+      if (!metrics) return null;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(outputSize / 2, outputSize / 2, outputSize / 2, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(cropState.image, metrics.dx, metrics.dy, metrics.drawWidth, metrics.drawHeight);
+      ctx.restore();
+
+      return new Promise(resolve => {
+        canvas.toBlob((blob) => resolve(blob), 'image/png', 0.92);
+      });
     }
 
     function renderOrders(orders) {
@@ -266,7 +585,7 @@
       ordersEmpty.classList.add('hidden');
 
       orders.forEach(order => {
-        const status = (order.status || 'Processing').toString();
+        const status = (order.orderStatus || order.status || 'Processing').toString();
         const statusClass = status.toLowerCase() === 'delivered'
           ? 'bg-green-100 text-green-700'
           : 'bg-primary/10 text-primary';
@@ -286,7 +605,7 @@
               <p class="text-lg font-bold">Order #${orderId}</p>
               <p class="text-sm text-gray-500 dark:text-white/60">Ordered on ${formatDate(createdAt)} • ${formatCurrency(total)}</p>
             </div>
-            <button class="flex items-center justify-center rounded-lg h-9 px-5 bg-background-light dark:bg-white/5 text-[#181113] dark:text-white hover:bg-primary/10 hover:text-primary transition-all text-sm font-bold gap-2 w-fit" type="button">
+            <button class="view-order-btn flex items-center justify-center rounded-lg h-9 px-5 bg-background-light dark:bg-white/5 text-[#181113] dark:text-white hover:bg-primary/10 hover:text-primary transition-all text-sm font-bold gap-2 w-fit" type="button" data-order-number="${orderId}">
               <span class="material-symbols-outlined text-[18px]">visibility</span>
               <span class="truncate">View Order</span>
             </button>
@@ -307,11 +626,21 @@
 
       try {
         const ordersRef = collection(db, 'orders');
-        const ordersQuery = query(ordersRef, where('userId', '==', userId), orderBy('createdAt', 'desc'));
-        const snapshot = await getDocs(ordersQuery);
+        const primaryQuery = query(ordersRef, where('customer_id', '==', userId));
+        const legacyQuery = query(ordersRef, where('userId', '==', userId));
+        const [primarySnapshot, legacySnapshot] = await Promise.all([getDocs(primaryQuery), getDocs(legacyQuery)]);
         if (!isActive) return;
 
-        const orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        const orderMap = new Map();
+        [...primarySnapshot.docs, ...legacySnapshot.docs].forEach(doc => {
+          orderMap.set(doc.id, { id: doc.id, ...doc.data() });
+        });
+
+        const orders = Array.from(orderMap.values()).sort((a, b) => {
+          const aTime = a.createdAt?.toMillis?.() || a.createdAt?.seconds * 1000 || 0;
+          const bTime = b.createdAt?.toMillis?.() || b.createdAt?.seconds * 1000 || 0;
+          return bTime - aTime;
+        });
         renderOrders(orders);
       } catch (error) {
         if (!isActive) return;
@@ -336,8 +665,16 @@
           return;
         }
 
+        if (!authService.isEmailVerified()) {
+          const redirectUrl = encodeURIComponent('/src/pages/profile.html');
+          await authService.logout();
+          window.location.assign(`auth.html?redirect=${redirectUrl}&verify=1`);
+          return;
+        }
+
         try {
           renderUser(user);
+          renderProviders();
           setLoadingState(false);
           await loadOrders(user.uid);
         } catch (error) {
@@ -366,7 +703,222 @@
       window.location.assign('auth.html');
     });
 
+    ordersList?.addEventListener('click', (event) => {
+      const button = event.target.closest('.view-order-btn');
+      if (!button) return;
+      const orderNumber = button.getAttribute('data-order-number');
+      if (!orderNumber) return;
+      window.location.assign(`track-order.html?order=${encodeURIComponent(orderNumber)}`);
+    });
+
+    editProfileButton?.addEventListener('click', () => {
+      openEditProfileModal();
+    });
+
+    editProfileCancel?.addEventListener('click', () => {
+      closeEditProfileModal();
+    });
+
+    editProfileModal?.querySelectorAll('[data-close-edit-profile]')?.forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeEditProfileModal();
+      });
+    });
+
+    editPhotoInput?.addEventListener('change', () => {
+      clearEditProfileMessage();
+      const file = editPhotoInput.files?.[0];
+      if (!file) return;
+
+      removeAvatarRequested = false;
+
+      if (!file.type.startsWith('image/')) {
+        setEditProfileMessage('Please select a valid image file.');
+        editPhotoInput.value = '';
+        return;
+      }
+
+      const maxBytes = 3 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        setEditProfileMessage('Image is too large. Max size is 3MB.');
+        editPhotoInput.value = '';
+        return;
+      }
+
+      resetCropper();
+      pendingAvatarObjectUrl = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        cropState.image = image;
+        cropState.scale = 1;
+        cropState.offsetX = 0;
+        cropState.offsetY = 0;
+        if (editPhotoZoom) {
+          editPhotoZoom.value = '1';
+        }
+        editPhotoCropper?.classList.remove('hidden');
+        drawCropper();
+      };
+      image.onerror = () => {
+        setEditProfileMessage('Unable to read the image. Please try another file.');
+        editPhotoInput.value = '';
+      };
+      image.src = pendingAvatarObjectUrl;
+    });
+
+    editPhotoZoom?.addEventListener('input', () => {
+      if (!cropState.image || !editPhotoZoom) return;
+      cropState.scale = Number(editPhotoZoom.value);
+      drawCropper();
+    });
+
+    editPhotoCanvas?.addEventListener('pointerdown', (event) => {
+      if (!cropState.image) return;
+      cropState.dragging = true;
+      cropState.lastX = event.clientX;
+      cropState.lastY = event.clientY;
+      editPhotoCanvas.setPointerCapture(event.pointerId);
+    });
+
+    editPhotoCanvas?.addEventListener('pointermove', (event) => {
+      if (!cropState.dragging) return;
+      const deltaX = event.clientX - cropState.lastX;
+      const deltaY = event.clientY - cropState.lastY;
+      cropState.lastX = event.clientX;
+      cropState.lastY = event.clientY;
+      cropState.offsetX += deltaX;
+      cropState.offsetY += deltaY;
+      drawCropper();
+    });
+
+    editPhotoCanvas?.addEventListener('pointerup', (event) => {
+      cropState.dragging = false;
+      editPhotoCanvas.releasePointerCapture(event.pointerId);
+    });
+
+    editPhotoCanvas?.addEventListener('pointerleave', () => {
+      cropState.dragging = false;
+    });
+
+    editPhotoRemove?.addEventListener('click', () => {
+      removeAvatarRequested = true;
+      pendingAvatarPreviewUrl = null;
+      pendingAvatarBlob = null;
+      resetCropper();
+      if (editPhotoInput) {
+        editPhotoInput.value = '';
+      }
+      const initials = getInitials(editNameInput.value.trim());
+      setAvatar(editPhotoPreview, '', initials);
+      setEditProfileMessage('Photo will be removed when you save.', 'success');
+    });
+
+    editNameInput?.addEventListener('input', () => {
+      if (!editPhotoPreview) return;
+      const initials = getInitials(editNameInput.value.trim());
+      const avatarUrl = pendingAvatarPreviewUrl || activeUser?.avatarUrl || activeUser?.photoURL || '';
+      setAvatar(editPhotoPreview, avatarUrl, initials);
+    });
+
+    editProfileForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearEditProfileMessage();
+
+      const name = editNameInput.value.trim();
+      if (!name) {
+        setEditProfileMessage('Please enter your name.');
+        return;
+      }
+
+      editProfileSave.disabled = true;
+      editProfileSave.textContent = 'Saving...';
+
+      let uploadedAvatarUrl = null;
+      if (cropState.image && !removeAvatarRequested) {
+        pendingAvatarBlob = await getCroppedAvatarBlob();
+      }
+
+      if (removeAvatarRequested && activeUser?.uid) {
+        try {
+          const avatarRef = storageRef(storage, `profile-photos/${activeUser.uid}/avatar.png`);
+          await deleteObject(avatarRef);
+        } catch (error) {
+          // Ignore if file does not exist or user hasn't uploaded one yet.
+        }
+      }
+
+      if (pendingAvatarBlob && activeUser?.uid) {
+        const avatarRef = storageRef(storage, `profile-photos/${activeUser.uid}/avatar.png`);
+        const uploadResult = await uploadBytes(avatarRef, pendingAvatarBlob, {
+          contentType: 'image/png',
+          cacheControl: 'public,max-age=31536000'
+        });
+        uploadedAvatarUrl = await getDownloadURL(uploadResult.ref);
+      }
+
+      const result = await authService.updateUserProfile({
+        displayName: name,
+        avatarUrl: removeAvatarRequested ? null : (uploadedAvatarUrl || undefined)
+      });
+
+      if (!isActive) return;
+
+      editProfileSave.disabled = false;
+      editProfileSave.textContent = 'Save Changes';
+
+      if (!result.success) {
+        setEditProfileMessage(result.error || 'Unable to update profile right now.');
+        return;
+      }
+
+      setEditProfileMessage('Profile updated successfully.', 'success');
+      renderUser({
+        ...activeUser,
+        displayName: name,
+        avatarUrl: removeAvatarRequested
+          ? ''
+          : (uploadedAvatarUrl || pendingAvatarPreviewUrl || activeUser.avatarUrl || activeUser.photoURL || '')
+      });
+      setTimeout(() => closeEditProfileModal(), 900);
+    });
+
+    linkGoogleButton?.addEventListener('click', async () => {
+      clearProviderMessage();
+      linkGoogleButton.disabled = true;
+      linkGoogleButton.textContent = 'Linking...';
+
+      const result = await authService.linkWithGoogle();
+      if (!isActive) return;
+
+      if (!result.success) {
+        setProviderMessage(result.error || 'Unable to link Google right now.');
+      } else {
+        setProviderMessage('Google account linked successfully.', 'success');
+      }
+
+      renderProviders();
+    });
+
+    linkAppleButton?.addEventListener('click', async () => {
+      clearProviderMessage();
+      linkAppleButton.disabled = true;
+      linkAppleButton.textContent = 'Linking...';
+
+      const result = await authService.linkWithApple();
+      if (!isActive) return;
+
+      if (!result.success) {
+        setProviderMessage(result.error || 'Unable to link Apple right now.');
+      } else {
+        setProviderMessage('Apple account linked successfully.', 'success');
+      }
+
+      renderProviders();
+    });
+
     initializeProfile();
   </script>
 </body>
 </html>
+

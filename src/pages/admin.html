@@ -5,6 +5,7 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>BOBA ROYAL — Admin Dashboard</title>
+  <base href="/src/pages/" />
 
   <!-- Fonts & Icons -->
   <link href="https://fonts.googleapis.com" rel="preconnect" />
@@ -107,8 +108,7 @@
   </style>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+  <link rel="icon" type="image/jpeg" href="../assets/icons/bobaroyal-logo.jpg" />
 </head>
 
 <body class="bg-bg-main font-display text-text-dark antialiased">
@@ -556,15 +556,6 @@
     import customerService from '../utils/customerService.js';
     import authService from '../utils/authService.js';
 
-    // Strict Admin Check
-    (async function enforceAdmin() {
-      const user = await authService.getCurrentUser();
-      // Note: getCurrentUser depends on auth state being resolved. 
-      // If null initially, the subscription below handles 'loading'.
-      // But to avoid flicker, we can keep the body hidden primarily via CSS or check immediately if possible.
-    })();
-
-
     // State
     let products = [];
     let isEditing = false;
@@ -589,6 +580,7 @@
 
     // Auth & Init
     async function checkAuth() {
+      await authService.whenReady();
       authService.subscribe((user, loading) => {
         if (!loading) {
           if (!user || user.email !== 'admin@bobaroyal.com') {
@@ -752,11 +744,11 @@
           recentActivityList.innerHTML = recentOrders.map(o => `
                   <div class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-2xl transition-colors cursor-pointer" onclick="switchView('orders')">
                     <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs uppercase">
-                       ${o.customer_name ? o.customer_name.charAt(0) : 'G'}
+                       ${(o.customer_name || o.customerName) ? (o.customer_name || o.customerName).charAt(0) : 'G'}
                     </div>
                     <div class="flex-1 min-w-0">
                       <p class="text-sm font-bold text-slate-900 truncate">New Order #${o.id.substr(0, 6)}</p>
-                      <p class="text-xs text-slate-500 truncate">${o.customer_email || 'Guest User'}</p>
+                      <p class="text-xs text-slate-500 truncate">${o.customer_email || o.email || 'Guest User'}</p>
                     </div>
                     <div class="text-right">
                         <span class="block text-sm font-bold text-primary">₵${(o.total || 0).toFixed(2)}</span>
@@ -922,7 +914,7 @@
       ordersTableBody.innerHTML = orders.map(o => `
           <tr class="hover:bg-slate-50">
              <td class="pl-8 pr-4 py-4 font-bold text-xs text-slate-500">#${o.id.substr(0, 8)}</td>
-             <td class="px-4 py-4 text-sm font-bold text-slate-900">${o.customer_name || 'Guest'}</td>
+           <td class="px-4 py-4 text-sm font-bold text-slate-900">${o.customer_name || o.customerName || 'Guest'}</td>
              <td class="px-4 py-4 text-xs font-bold text-slate-500">${o.createdAt.toLocaleDateString()}</td>
              <td class="px-4 py-4 text-sm font-bold text-primary">₵${(o.total || 0).toFixed(2)}</td>
              <td class="px-4 py-4"><span class="px-2 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded-lg uppercase">${o.orderStatus}</span></td>
@@ -953,6 +945,7 @@
       let uploadSucceeded = false;
       
       // Check auth status
+      await authService.whenReady();
       const currentUser = authService.getCurrentUser();
       if (!currentUser) {
         console.error('❌ NOT AUTHENTICATED - User is null');

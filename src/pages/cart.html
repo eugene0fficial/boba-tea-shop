@@ -43,8 +43,7 @@
   <link rel="stylesheet" href="../styles/common.css" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23ee2b6c'>🧋</text></svg>" />
+  <link rel="icon" type="image/jpeg" href="../assets/icons/bobaroyal-logo.jpg" />
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-[#181113] dark:text-white">
@@ -54,7 +53,7 @@
     class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#f4f0f2] dark:border-[#4a2e36]">
     <div class="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1440px] mx-auto">
       <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-3xl">local_drink</span>
+        <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-9 w-9 rounded-full object-cover border border-primary/20" />
         <a href="../../index.html" class="text-xl font-bold">Boba Royal</a>
       </div>
       <nav class="hidden md:flex items-center gap-8">
@@ -88,7 +87,7 @@
     <div class="p-6">
       <div class="flex items-center justify-between mb-8">
         <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary text-2xl">local_drink</span>
+          <img src="../assets/icons/bobaroyal-logo.jpg" alt="Boba Royal logo" class="h-8 w-8 rounded-full object-cover border border-primary/20" />
           <span class="font-bold text-lg">Boba Royal</span>
         </div>
         <button onclick="closeMobileNav()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full" aria-label="Close menu">
@@ -115,8 +114,9 @@
           <span class="material-symbols-outlined">card_giftcard</span> Rewards
         </a>
         <hr class="my-4 border-gray-200 dark:border-gray-700">
-        <a class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="auth.html">
-          <span class="material-symbols-outlined">person</span> Sign In / Register
+        <a id="mobile-auth-link" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800" href="auth.html">
+          <span id="mobile-auth-icon" class="material-symbols-outlined">person</span>
+          <span id="mobile-auth-text">Sign In / Register</span>
         </a>
       </div>
     </div>
@@ -200,7 +200,7 @@
           </div>
 
           <!-- Checkout Button -->
-          <button type="button" id="checkout-button" onclick="window.location.href='checkout.html'"
+          <button type="button" id="checkout-button" onclick="window.handleWhatsAppCheckout(window.cartService.getCart())"
             class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 px-4 rounded-lg transition-all flex items-center justify-center gap-2 mb-3"
             disabled>
             <span>Proceed to Checkout</span>
@@ -233,6 +233,7 @@
 
   <!-- Scripts -->
   <script src="../utils/cartService.js"></script>
+  <script src="../utils/whatsappCheckout.js"></script>
   <script type="module">
       // Wrap in async IIFE
       (async function () {

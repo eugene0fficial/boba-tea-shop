@@ -1,0 +1,7 @@
+{
+  "name": "boba-royal",
+  "private": true,
+  "scripts": {
+    "deploy": "firebase deploy --only hosting"
+  }
+}

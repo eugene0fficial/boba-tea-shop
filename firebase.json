@@ -1,0 +1,66 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": {
+    "source": "functions"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "scripts/**",
+      "functions/**",
+      "Designs/**",
+      "Guides and Instructions/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "upgrade-insecure-requests; block-all-mixed-content"
+          },
+          {
+            "key": "Strict-Transport-Security",
+            "value": "max-age=31536000; includeSubDomains"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/admin",
+        "destination": "/src/pages/admin.html"
+      },
+      {
+        "source": "/shop",
+        "destination": "/src/pages/shop.html"
+      },
+      {
+        "source": "/about",
+        "destination": "/src/pages/about.html"
+      },
+      {
+        "source": "/contact",
+        "destination": "/src/pages/contact.html"
+      },
+      {
+        "source": "/loyalty",
+        "destination": "/src/pages/loyalty.html"
+      },
+      {
+        "source": "/cart",
+        "destination": "/src/pages/cart.html"
+      }
+    ]
+  }
+} 
